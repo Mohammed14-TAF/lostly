@@ -1,6 +1,6 @@
 # Three-person implementation plan
 
-The repository contains a shared starter, not the finished application. Invitations are deferred. Each member owns Java logic, XML screens, integration, and tests for their feature.
+The repository contains a shared starter, not the finished application. The owner invites teammates as collaborators. Each member owns Java logic, XML screens, integration, and tests for their feature.
 
 | Member | Owned package | First PR | Follow-up work | Reviewer |
 | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Do not add fields independently: agree on the model and update validation, rules
 ## First integration milestone
 
 1. All three clone and run the same starter.
-2. Connect one Spark Firebase project and deploy its rules.
+2. ~~Connect one Spark Firebase project and deploy its rules.~~ Done: `lostly-72eb3`, rules published (see [Firebase setup](FIREBASE_SETUP.md)). Each member gets `google-services.json` from the owner.
 3. Member 1 signs in on device A.
 4. Member 2 submits a lost report on device A.
 5. Member 3 displays that report on device B signed in as a different user.
@@ -39,8 +39,8 @@ Do not add fields independently: agree on the model and update validation, rules
 
 ## Branches and review
 
-One branch per small task, based on current `main`: `feature/login-validation`, `feature/lost-form`, `feature/found-list`. The starter is proposed on `codex/android-starter`. Do not create long-lived personal copies of the application.
+One branch per small task, based on current `main`: `feature/login-validation`, `feature/lost-form`, `feature/found-list`. The starter is merged into `main`. Do not create long-lived personal copies of the application.
 
-Open a PR, describe acceptance criteria and testing, and request the reviewer in the table. Merge only after review and the Android check passes. Branch protection is a team convention until configured in GitHub. Shared files (`MainActivity`, `data`, Gradle, theme, rules) need coordination before editing.
+Open a PR, describe acceptance criteria and testing, and request the reviewer in the table. Merge only after review and the Android check passes. `main` is protected in GitHub: pull request, one approving review, and passing checks. Shared files (`MainActivity`, `data`, Gradle, theme, rules) need coordination before editing.
 
-Each member uses their own Firebase/GitHub account. Owner invites teammates later; never share passwords. Until invited, teammates can clone for reading and use forks for contributions.
+Each member uses their own Firebase/GitHub account. The owner invites teammates as collaborators; never share passwords.
