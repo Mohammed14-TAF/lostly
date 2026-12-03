@@ -9,7 +9,7 @@ A Java/XML Android starter for a three-person campus lost-and-found project.
 - A shared validated report draft and Firestore repository for create/read/update/delete.
 - Owner-only write rules, automated rules tests, Java validation tests, and Android CI.
 
-Lost/found forms, report lists, search, profile, and contact screens are team tasks, not completed features. Without Firebase configuration, the app opens in a clearly labeled starter mode. No paid services, photo uploads, or live backend are provisioned by this repository.
+Lost/found forms, report lists, search, profile, and contact screens are team tasks, not completed features. Without Firebase configuration, the app opens in a clearly labeled starter mode. The team's live Firebase project is described in [Firebase setup](docs/FIREBASE_SETUP.md); no paid services or photo uploads are used.
 
 ## Stack
 
@@ -27,9 +27,9 @@ git clone https://github.com/Mohammed14-TAF/lostly.git
 cd lostly
 ```
 
-3. Until the starter PR is merged, switch to `codex/android-starter`.
+3. Get the team's `google-services.json` privately from the project owner and put it in the `app/` folder. It is ignored by Git — never commit it. Without it the app still builds and opens in starter mode.
 4. Let Gradle sync, select an Android 8.0+ emulator/device, and run `app`.
-5. Follow [Firebase setup](docs/FIREBASE_SETUP.md) to connect the team's free project. The app remains buildable without `app/google-services.json`.
+5. Open the Account tab, register a test account, and confirm the owner sees it in Firebase Console → Authentication → Users. See [Firebase setup](docs/FIREBASE_SETUP.md).
 
 The Gradle wrapper is committed and its distribution is checksum-pinned. Initial sync downloads build dependencies. Android Studio writes the local SDK path to ignored `local.properties`.
 
@@ -77,9 +77,9 @@ git pull --ff-only origin main
 git switch -c feature/lost-form
 ```
 
-Commit only intended files, push the branch, and open a PR into `main`. Include screenshots and testing evidence. A different member reviews; merge after review and passing checks. Branch protection is not configured yet.
+Commit only intended files, push the branch, and open a PR into `main`. Include screenshots and testing evidence. A different member reviews; merge after review and passing checks. `main` is protected in GitHub: changes reach it only through a pull request with one approving review and passing checks.
 
-Collaborator invitations remain deferred. Anyone can clone; direct push requires collaborator access. Until invited, use a fork to contribute. No teammate passwords should be shared.
+The owner invites each teammate as a collaborator. Accept the invitation (GitHub email or https://github.com/Mohammed14-TAF/lostly/invitations), then push feature branches to this repository. Anyone can clone; pushing requires collaborator access. No teammate passwords should be shared.
 
 ## Free-plan boundary
 
