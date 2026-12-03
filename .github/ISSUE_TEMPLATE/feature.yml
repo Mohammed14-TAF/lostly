@@ -1,0 +1,22 @@
+name: Team task
+description: One small task with an owner and acceptance criteria
+title: '[Feature] '
+body:
+  - type: input
+    id: owner
+    attributes:
+      label: Team member
+      description: Member 1, 2, or 3; add a GitHub assignee after invitations.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and acceptance criteria
+      description: Describe the screen, behavior, error states, and how to demonstrate it.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Shared files or dependencies
