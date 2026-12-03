@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
+    function validItem(d) {
+      return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
+        && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
+        && d.ownerId is string && d.type in ['lost', 'found']
+        && text(d.title, 100) && text(d.description, 2000)
+        && text(d.category, 50) && text(d.location, 120)
+        && d.eventDate is string && d.eventDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.status in ['open', 'returned'] && d.createdAt is timestamp;
+    }
+    match /items/{itemId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validItem(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
+        && validItem(request.resource.data)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.type == resource.data.type;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+    // All other collections are denied until their access model is reviewed.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

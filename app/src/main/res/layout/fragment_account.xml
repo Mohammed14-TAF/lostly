@@ -1,0 +1,12 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_title" android:textSize="28sp" android:textStyle="bold" android:accessibilityHeading="true" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_body" android:layout_marginTop="16dp" />
+        <EditText android:id="@+id/email" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/email" android:inputType="textEmailAddress" android:autofillHints="emailAddress" />
+        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/password" android:inputType="textPassword" android:autofillHints="password" android:saveEnabled="false" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sign_in" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sign_in" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/register" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/register" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/sign_out" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sign_out" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite" />
+    </LinearLayout>
+</ScrollView>

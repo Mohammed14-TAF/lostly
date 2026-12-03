@@ -1,90 +1,92 @@
 # Lostly
 
-Lostly is a planned Android app that helps students report, find, and recover lost belongings on their university campus. Built collaboratively by a three-person team.
+A Java/XML Android starter for a three-person campus lost-and-found project.
 
-## Project status
+## What works in this starter
 
-Planning and repository setup only. There is no runnable Android app yet.
+- Home, Lost, Found, and Account navigation with separate feature packages.
+- Registration, sign-in, and sign-out wiring, enabled after Firebase configuration.
+- A shared validated report draft and Firestore repository for create/read/update/delete.
+- Owner-only write rules, automated rules tests, Java validation tests, and Android CI.
 
-| Decision | Status |
-| --- | --- |
-| Language: Java or Kotlin | Undecided |
-| UI: XML or Jetpack Compose | Undecided |
-| Database, authentication, and photo storage | Undecided |
-| Minimum Android version and application ID | Undecided |
+Lost/found forms, report lists, search, profile, and contact screens are team tasks, not completed features. Without Firebase configuration, the app opens in a clearly labeled starter mode. No paid services, photo uploads, or live backend are provisioned by this repository.
 
-The team must confirm these choices before generating the shared Android Studio project.
+## Stack
 
-## Planned first version
+Java 17, XML layouts, Material Components, View Binding, ViewModel/LiveData, Firebase Authentication (email/password), and Cloud Firestore on the free Spark plan. Android 8.0+ (API 26), compile/target API 35. Application ID: `com.lostly.campus`.
 
-- Account registration and sign-in.
-- Report lost or found items with a description, category, location, date, and optional photo.
-- Browse reports and search or filter items.
-- View item details and contact the reporter through a method agreed by the team.
-- Edit or remove your own reports and mark items as returned.
+Build baseline: Android Gradle Plugin 8.9.2 and Gradle 8.11.1. Versions are pinned for reproducibility, not claimed to be the latest. No Kotlin or Compose source is required.
 
-## Three-person task plan
+## Run the shared project
 
-Each member owns their feature from screen design through implementation and testing, once the stack is agreed. Names will be assigned when collaborators join.
-
-| Member | Feature ownership | Example task branch | Reviewer |
-| --- | --- | --- | --- |
-| 1 | Accounts, home, navigation, profile | feature/accounts-navigation | Member 2 |
-| 2 | Lost-item reporting, photos, lost list, own-report editing | feature/lost-reports | Member 3 |
-| 3 | Found-item reporting, search, filters, details, contact and return flow | feature/found-search | Member 1 |
-
-Shared responsibilities: agree on the item model and data access contracts, review each other's work, integrate features, test the complete journey, and prepare the demo. Split larger features into small tasks and rebalance work at each team check-in. Coordinate changes to shared navigation and models before editing them.
-
-## Clone the repository
+1. Install Android Studio with Android SDK Platform 35 and Build Tools 35.0.0. Use JDK 17 for Gradle.
+2. Clone the repository and open its root directory in Android Studio:
 
 ```sh
 git clone https://github.com/Mohammed14-TAF/lostly.git
 cd lostly
 ```
 
-Alternatively, clone this URL through Android Studio's version-control project option. Until the Android project is added, this is a documentation repository and cannot be built or run.
+3. Until the starter PR is merged, switch to `codex/android-starter`.
+4. Let Gradle sync, select an Android 8.0+ emulator/device, and run `app`.
+5. Follow [Firebase setup](docs/FIREBASE_SETUP.md) to connect the team's free project. The app remains buildable without `app/google-services.json`.
 
-Collaborator invitations are deferred. Everyone can clone this public repository; direct pushes require collaborator access. Until invited, contributors can fork the repository and open pull requests from their fork.
+The Gradle wrapper is committed and its distribution is checksum-pinned. Initial sync downloads build dependencies. Android Studio writes the local SDK path to ignored `local.properties`.
 
-## Branch and pull-request workflow
+## Build and check
 
-1. Agree on one small task and record its owner and acceptance criteria in a GitHub issue.
-2. Start from an up-to-date `main` and create a short-lived task branch:
+Windows:
+
+```bat
+gradlew.bat testDebugUnitTest lintDebug assembleDebug
+```
+
+macOS/Linux:
+
+```sh
+./gradlew testDebugUnitTest lintDebug assembleDebug
+```
+
+The Android GitHub Actions job runs these checks and retains the debug APK for three days. It does not need Firebase credentials. The separate Firestore job uses a local emulator with the fake project ID `demo-lostly`; no live database or billing is involved.
+
+To run rules tests locally, install Node.js 22 and Java 21, then:
+
+```sh
+cd tests/firestore
+npm ci
+npx firebase emulators:exec --config ../../firebase.json --project demo-lostly --only firestore "npm test"
+```
+
+## Divide the work
+
+| Member | Ownership | First task |
+| --- | --- | --- |
+| 1 | Accounts, profile, home, navigation | Finish account flow and error handling |
+| 2 | Lost reports, lost list, own-report editing/returned status | Build lost-report form |
+| 3 | Found reports, search, filters, details/contact | Build found-report form and list |
+
+See [the complete task plan and shared data contract](docs/TEAM_PLAN.md). Agree on shared-file changes before editing them. Each member implements and tests their own feature end to end.
+
+## Branch and PR workflow
+
+Create one small issue and one short-lived branch per task:
 
 ```sh
 git switch main
 git pull --ff-only origin main
-git switch -c feature/lost-report-form
+git switch -c feature/lost-form
 ```
 
-3. Make focused changes, review the diff, and test the affected behavior. Stage only intended files, then commit and push:
+Commit only intended files, push the branch, and open a PR into `main`. Include screenshots and testing evidence. A different member reviews; merge after review and passing checks. Branch protection is not configured yet.
 
-```sh
-git add <changed-files>
-git commit -m "Add lost report form"
-git push -u origin feature/lost-report-form
-```
+Collaborator invitations remain deferred. Anyone can clone; direct push requires collaborator access. Until invited, use a fork to contribute. No teammate passwords should be shared.
 
-Replace `<changed-files>` with the actual file paths. The push example assumes collaborator access.
+## Free-plan boundary
 
-4. Open a pull request into `main`. Describe the problem, changes, linked issue, testing performed, and screenshots for UI changes.
-5. Another member reviews it. Resolve comments and any conflicts on the feature branch, then rerun relevant checks.
-6. Merge after approval and successful checks; everyone updates their local `main` before starting another task.
+Keep Firebase on Spark with no billing account. Use email/password Auth and Firestore only. No Cloud Storage, Cloud Functions, phone/SMS authentication, or paid extensions. Category icons replace photos in the first version. Free quotas apply and can interrupt requests when exceeded. Email contact is a later opt-in feature; do not expose account emails automatically.
 
-Keep `main` stable. Use one branch per task rather than permanent personal branches. Do not force-push shared branches. This is the team's agreed workflow; automated branch protection and CI are not configured yet.
-
-## First milestones
-
-1. Confirm the technical stack, basic screen flow, item fields, and ownership rules together.
-2. Have one member generate a single Android Studio project on a setup branch and open a PR; the other members review it.
-3. After merging, all three pull the same project and verify it runs locally. Record exact setup and build instructions here.
-4. Implement a small end-to-end reporting and browsing flow, then add the remaining features in reviewed PRs.
-5. Test integration, prepare demo data, and document the final presentation.
-
-## Repository hygiene
-
-The Android `.gitignore` excludes generated files and local machine configuration. Keep signing keys, passwords, private service credentials, and real student data out of the repository. Commit the Gradle wrapper when the Android project is created.
+Never commit signing keys, passwords, admin credentials, real student data, or local configuration. The ignored Firebase app configuration must be supplied separately by the owner.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE).

@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Lostly</string>
+    <string name="home">Home</string>
+    <string name="lost">Lost</string>
+    <string name="found">Found</string>
+    <string name="account">Account</string>
+    <string name="home_title">Find your way back to what matters.</string>
+    <string name="home_body">Your campus lost-and-found, built together. Browse lost and found reports or manage your account using the tabs below.</string>
+    <string name="starter_status">Starter preview · No reports are loaded yet.</string>
+    <string name="firebase_missing">Firebase is not connected. Follow docs/FIREBASE_SETUP.md to connect the free Spark project.</string>
+    <string name="firebase_ready">Firebase configuration detected. Enable email/password sign-in and deploy the database rules before testing.</string>
+    <string name="lost_title">Lost something?</string>
+    <string name="lost_body">Member 2 owns this area: report a lost item, browse lost reports, edit your own reports, and mark items as returned.</string>
+    <string name="found_title">Found something?</string>
+    <string name="found_body">Member 3 owns this area: report a found item, browse and search reports, filter results, view details, and contact the reporter.</string>
+    <string name="feature_pending">Feature workspace — forms and report lists are the next team tasks. No sample report is presented as real data.</string>
+    <string name="account_title">Your campus account</string>
+    <string name="account_body">Member 1 owns sign-in, registration, profile, and shared navigation. The email/password connection below is ready for Firebase configuration.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="register">Create account</string>
+    <string name="sign_out">Sign out</string>
+    <string name="auth_working">Connecting…</string>
+    <string name="auth_failure">Could not complete sign-in. Check your details, connection, and Firebase setup.</string>
+    <string name="auth_invalid">Enter a valid email and a password of at least 6 characters.</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+</resources>
