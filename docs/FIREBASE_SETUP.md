@@ -2,7 +2,29 @@
 
 No paid services are required by this starter. Do not link a billing account, upgrade to Blaze, enable Cloud Storage, Cloud Functions, or phone authentication.
 
-## Project owner steps
+## Current status (set up 2026-12-03)
+
+| Item | Value |
+| --- | --- |
+| Project | Lostly — ID `lostly-72eb3`, owned by the repository owner's Google account |
+| Plan | Spark (no-cost), no billing account |
+| Android app | `com.lostly.campus` registered |
+| Authentication | Email/Password only |
+| Firestore | `(default)` database, Standard edition, `europe-west1` (Belgium), production mode |
+| Security rules | Root `firestore.rules`, published unchanged on 2026-12-03 |
+| Backups | Off (requires Blaze) |
+
+### For teammates
+
+1. Ask the owner for `google-services.json` through a private channel and place it in `app/`. It is ignored by Git; never commit or post it publicly.
+2. Build and run. In the Account tab, register with your own email and a test password, then sign in and out.
+3. You don't need Firebase Console access to develop. If the team wants it, the owner can add members under Project settings → Users and permissions; Firebase requires 2-step verification on Google accounts that use the console.
+
+### Changing the rules
+
+Edit `firestore.rules` together with `tests/firestore/rules.test.mjs` in a pull request. After it is merged, the owner copies the file into Firestore → Rules and publishes it. Never switch to permissive test rules to fix a permissions error.
+
+## How the project was set up (reference)
 
 1. Sign in at https://console.firebase.google.com/ with the Google account that should own the university project.
 2. Create a Firebase project named Lostly. Keep the Spark plan and disable optional Google Analytics for this starter.
@@ -13,7 +35,7 @@ No paid services are required by this starter. Do not link a billing account, up
 7. Publish the contents of the root `firestore.rules` in the Firestore Rules tab. Never switch to permissive test rules to fix a permissions error.
 8. Sync Gradle and run the app. The Account tab supports registration, sign-in, and sign-out after configuration. Confirm Firebase Console shows the test user.
 
-The creation of the live Firebase project and publication of rules are separate from committing these files. They have not happened merely because this document exists.
+These steps are already complete for `lostly-72eb3`; repeat them only if the project has to be recreated.
 
 ## Verification before team development
 
