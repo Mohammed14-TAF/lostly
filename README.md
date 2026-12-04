@@ -1,55 +1,115 @@
 # Lostly
 
-A Java/XML Android starter for a three-person campus lost-and-found project.
+A campus lost-and-found Android app, built by a team of three. Java + XML, with Firebase (free Spark plan) for login and data.
 
-## What works in this starter
+## Team
 
-- Home, Lost, Found, and Account navigation with separate feature packages.
-- Registration, sign-in, and sign-out wiring, enabled after Firebase configuration.
-- A shared validated report draft and Firestore repository for create/read/update/delete.
-- Owner-only write rules, automated rules tests, Java validation tests, and Android CI.
+| Member | Who | Works on | Task | Their PRs are reviewed by |
+| --- | --- | --- | --- | --- |
+| 1 | Mohammed ([@Mohammed14-TAF](https://github.com/Mohammed14-TAF)) — repo & Firebase owner | Login, register, profile, home screen, navigation | [#2](https://github.com/Mohammed14-TAF/lostly/issues/2) | Almouh |
+| 2 | Almouh ([@a-almouh](https://github.com/a-almouh)) | Lost reports: form, list, edit/delete own, mark returned | [#3](https://github.com/Mohammed14-TAF/lostly/issues/3) | Nur |
+| 3 | Nur ([@itsNur01](https://github.com/itsNur01)) | Found reports, search & filters, item details, contact | [#4](https://github.com/Mohammed14-TAF/lostly/issues/4) | Mohammed |
 
-Lost/found forms, report lists, search, profile, and contact screens are team tasks, not completed features. Without Firebase configuration, the app opens in a clearly labeled starter mode. The team's live Firebase project is described in [Firebase setup](docs/FIREBASE_SETUP.md); no paid services or photo uploads are used.
+Your code lives in your own folder under `app/src/main/java/com/lostly/campus/feature/`:
 
-## Stack
+- Mohammed → `account/` and `home/`
+- Almouh → `lost/`
+- Nur → `found/`
 
-Java 17, XML layouts, Material Components, View Binding, ViewModel/LiveData, Firebase Authentication (email/password), and Cloud Firestore on the free Spark plan. Android 8.0+ (API 26), compile/target API 35. Application ID: `com.lostly.campus`.
+## Getting started (once per person)
 
-Build baseline: Android Gradle Plugin 8.9.2 and Gradle 8.11.1. Versions are pinned for reproducibility, not claimed to be the latest. No Kotlin or Compose source is required.
+1. **Accept the GitHub invitation** (email, or https://github.com/Mohammed14-TAF/lostly/invitations).
+2. **Install** [Android Studio](https://developer.android.com/studio) and [Git](https://git-scm.com/). In Android Studio → SDK Manager, install **Android SDK Platform 35**.
+3. **Tell Git who you are** (once per computer):
 
-## Run the shared project
+   ```sh
+   git config --global user.name "Your Name"
+   git config --global user.email "your-github-email@example.com"
+   ```
 
-1. Install Android Studio with Android SDK Platform 35 and Build Tools 35.0.0. Use JDK 17 for Gradle.
-2. Clone the repository and open its root directory in Android Studio:
+4. **Clone the project:**
+
+   ```sh
+   git clone https://github.com/Mohammed14-TAF/lostly.git
+   ```
+
+5. **Add the Firebase file.** Mohammed sends you `google-services.json` privately. Put it in `lostly/app/`. Never commit it (Git already ignores it).
+6. **Open and run.** Android Studio → File → Open → `lostly`. Wait for Gradle sync, create an emulator (Device Manager → any Pixel, API 26+), press ▶ Run.
+7. **Check it works.** In the app's **Account** tab, register a test account and sign in.
+8. **Assign yourself** to your issue on GitHub (Assignees → yourself).
+
+The first time you push, Git opens a browser window to sign in to GitHub — accept it.
+
+## Everyday workflow
+
+One small task = one branch = one pull request.
 
 ```sh
-git clone https://github.com/Mohammed14-TAF/lostly.git
-cd lostly
+git switch main
+git pull                          # get everyone's latest work
+git switch -c feature/lost-form   # name it after your task
+# ... write code, run the app, test it ...
+git add .
+git commit -m "Add lost-report form"
+git push -u origin feature/lost-form
 ```
 
-3. Get the team's `google-services.json` privately from the project owner and put it in the `app/` folder. It is ignored by Git — never commit it. Without it the app still builds and opens in starter mode.
-4. Let Gradle sync, select an Android 8.0+ emulator/device, and run `app`.
-5. Open the Account tab, register a test account, and confirm the owner sees it in Firebase Console → Authentication → Users. See [Firebase setup](docs/FIREBASE_SETUP.md).
+Then on GitHub:
 
-The Gradle wrapper is committed and its distribution is checksum-pinned. Initial sync downloads build dependencies. Android Studio writes the local SDK path to ignored `local.properties`.
+1. Click **Compare & pull request**. Say what you did; add a screenshot for screens.
+2. Under **Reviewers**, pick your reviewer from the Team table.
+3. When the checks are green and the reviewer approves, click **Merge**.
+4. Everyone runs `git switch main` and `git pull` to get it.
 
-## Build and check
+`main` is protected: nothing reaches it without a pull request, one approval, and passing checks.
 
-Windows:
+## Team rules
+
+- Only edit files in **your own folder** (see Team). This avoids merge conflicts.
+- **Ask the group first** before changing shared files: `MainActivity`, `data/`, Gradle files, colors/theme, `firestore.rules`.
+- **Don't change the report fields alone.** The item model is fixed in [docs/TEAM_PLAN.md](docs/TEAM_PLAN.md); changes are agreed together and update validation, rules and tests in the same PR.
+- Keep PRs small — one screen or feature at a time.
+- Never commit `google-services.json`, passwords, keystores, or real student data. Never share passwords.
+
+## First team goal
+
+Prove the whole app works end to end before adding more screens:
+
+1. Mohammed: login works.
+2. Almouh: a lost report is posted from one phone/emulator.
+3. Nur: that report shows up on another device, signed in as a different user.
+4. The second user can read it but cannot edit or delete it.
+
+## Using AI (Codex, Claude Code, …)
+
+You can let an AI agent write code, but you must run it, test it, and understand it — your reviewer will check it, and you may need to explain it. Run the agent inside your clone of the repo, on your own feature branch, and give it one small step at a time. Example for Almouh:
+
+> Read `README.md` and `docs/TEAM_PLAN.md`. I'm Almouh (Member 2). Implement only the lost-report form from issue #3 in `feature/lost`, using `ItemDraft` and `ItemRepository.create`. Only change files in `feature/lost` and its layouts. Don't change the data model, `firestore.rules` or Gradle files. Explain what you changed.
+
+## What's already built
+
+- Bottom navigation with Home, Lost, Found and Account tabs, each in its own package.
+- Register, sign in and sign out (works once `google-services.json` is added).
+- A shared, validated report model (`ItemDraft`) and Firestore repository (`ItemRepository`) for create/read/update/delete.
+- Firestore security rules (signed-in users can read; only a report's owner can edit or delete it), with automated tests and GitHub CI.
+
+Lost/found forms, lists, search, profile and contact are the team's tasks. Without `google-services.json` the app still builds and opens in starter mode.
+
+## Tech stack
+
+Java 17, XML layouts, Material Components, View Binding, ViewModel/LiveData, Firebase Authentication (email/password), Cloud Firestore. Android 8.0+ (API 26), compile/target API 35. Application ID `com.lostly.campus`. Android Gradle Plugin 8.9.2, Gradle 8.11.1 (wrapper committed).
+
+Firebase project details: [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
+
+## Build and checks
 
 ```bat
 gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
 
-macOS/Linux:
+(macOS/Linux: `./gradlew testDebugUnitTest lintDebug assembleDebug`)
 
-```sh
-./gradlew testDebugUnitTest lintDebug assembleDebug
-```
-
-The Android GitHub Actions job runs these checks and retains the debug APK for three days. It does not need Firebase credentials. The separate Firestore job uses a local emulator with the fake project ID `demo-lostly`; no live database or billing is involved.
-
-To run rules tests locally, install Node.js 22 and Java 21, then:
+GitHub runs these checks plus the Firestore rules tests on every pull request. To run the rules tests locally, install Node.js 22 and Java 21, then:
 
 ```sh
 cd tests/firestore
@@ -57,35 +117,9 @@ npm ci
 npx firebase emulators:exec --config ../../firebase.json --project demo-lostly --only firestore "npm test"
 ```
 
-## Divide the work
+## Free-plan limits
 
-| Member | Ownership | First task |
-| --- | --- | --- |
-| 1 | Accounts, profile, home, navigation | Finish account flow and error handling |
-| 2 | Lost reports, lost list, own-report editing/returned status | Build lost-report form |
-| 3 | Found reports, search, filters, details/contact | Build found-report form and list |
-
-See [the complete task plan and shared data contract](docs/TEAM_PLAN.md). Agree on shared-file changes before editing them. Each member implements and tests their own feature end to end.
-
-## Branch and PR workflow
-
-Create one small issue and one short-lived branch per task:
-
-```sh
-git switch main
-git pull --ff-only origin main
-git switch -c feature/lost-form
-```
-
-Commit only intended files, push the branch, and open a PR into `main`. Include screenshots and testing evidence. A different member reviews; merge after review and passing checks. `main` is protected in GitHub: changes reach it only through a pull request with one approving review and passing checks.
-
-The owner invites each teammate as a collaborator. Accept the invitation (GitHub email or https://github.com/Mohammed14-TAF/lostly/invitations), then push feature branches to this repository. Anyone can clone; pushing requires collaborator access. No teammate passwords should be shared.
-
-## Free-plan boundary
-
-Keep Firebase on Spark with no billing account. Use email/password Auth and Firestore only. No Cloud Storage, Cloud Functions, phone/SMS authentication, or paid extensions. Category icons replace photos in the first version. Free quotas apply and can interrupt requests when exceeded. Email contact is a later opt-in feature; do not expose account emails automatically.
-
-Never commit signing keys, passwords, admin credentials, real student data, or local configuration. The ignored Firebase app configuration must be supplied separately by the owner.
+Firebase stays on the free Spark plan with no billing account. Use only email/password login and Firestore — no Cloud Storage (photos), Cloud Functions or phone/SMS login. Category icons replace photos for now. Free quotas apply; going over can pause requests until they reset. Contact by email is a later opt-in feature — don't show account emails automatically.
 
 ## License
 
