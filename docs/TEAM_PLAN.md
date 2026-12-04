@@ -2,11 +2,11 @@
 
 The repository contains a shared starter, not the finished application. The owner invites teammates as collaborators. Each member owns Java logic, XML screens, integration, and tests for their feature.
 
-| Member | Owned package | First PR | Follow-up work | Reviewer |
-| --- | --- | --- | --- | --- |
-| 1 | `feature/account`, `feature/home` | Complete login/registration validation, loading/error handling, and profile design | Password reset, logout behavior, navigation integration | Member 2 |
-| 2 | `feature/lost` | Lost-report form using `ItemDraft` and `ItemRepository.create` | Lost list, edit/delete own reports, returned status | Member 3 |
-| 3 | `feature/found` | Found-report form and found list using the same repository | Search/filter, item details, email contact | Member 1 |
+| Member | Owned package | First PR | Follow-up work |
+| --- | --- | --- | --- |
+| 1 — Mohammed | `feature/account`, `feature/home` | Complete login/registration validation, loading/error handling, and profile design | Password reset, logout behavior, navigation integration |
+| 2 — Almouh | `feature/lost` | Lost-report form using `ItemDraft` and `ItemRepository.create` | Lost list, edit/delete own reports, returned status |
+| 3 — Nur | `feature/found` | Found-report form and found list using the same repository | Search/filter, item details, email contact |
 
 ## Shared contract
 
@@ -41,6 +41,6 @@ Do not add fields independently: agree on the model and update validation, rules
 
 One branch per small task, based on current `main`: `feature/login-validation`, `feature/lost-form`, `feature/found-list`. The starter is merged into `main`. Do not create long-lived personal copies of the application.
 
-Open a PR, describe acceptance criteria and testing, and request the reviewer in the table. Merge only after review and the Android check passes. `main` is protected in GitHub: pull request, one approving review, and passing checks. Shared files (`MainActivity`, `data`, Gradle, theme, rules) need coordination before editing.
+Open a PR, describe what you did and how you tested it, and merge it yourself once the checks pass. Reviews are optional. `main` is protected in GitHub: changes need a pull request with passing checks, but no approval. Shared files (`MainActivity`, `data`, Gradle, theme, rules) need coordination before editing.
 
 Each member uses their own Firebase/GitHub account. The owner invites teammates as collaborators; never share passwords.
