@@ -4,11 +4,11 @@ A campus lost-and-found Android app, built by a team of three. Java + XML, with 
 
 ## Team
 
-| Member | Who | Works on | Task | Their PRs are reviewed by |
-| --- | --- | --- | --- | --- |
-| 1 | Mohammed ([@Mohammed14-TAF](https://github.com/Mohammed14-TAF)) — repo & Firebase owner | Login, register, profile, home screen, navigation | [#2](https://github.com/Mohammed14-TAF/lostly/issues/2) | Almouh |
-| 2 | Almouh ([@a-almouh](https://github.com/a-almouh)) | Lost reports: form, list, edit/delete own, mark returned | [#3](https://github.com/Mohammed14-TAF/lostly/issues/3) | Nur |
-| 3 | Nur ([@itsNur01](https://github.com/itsNur01)) | Found reports, search & filters, item details, contact | [#4](https://github.com/Mohammed14-TAF/lostly/issues/4) | Mohammed |
+| Member | Who | Works on | Task |
+| --- | --- | --- | --- |
+| 1 | Mohammed ([@Mohammed14-TAF](https://github.com/Mohammed14-TAF)) — repo & Firebase owner | Login, register, profile, home screen, navigation | [#2](https://github.com/Mohammed14-TAF/lostly/issues/2) |
+| 2 | Almouh ([@a-almouh](https://github.com/a-almouh)) | Lost reports: form, list, edit/delete own, mark returned | [#3](https://github.com/Mohammed14-TAF/lostly/issues/3) |
+| 3 | Nur ([@itsNur01](https://github.com/itsNur01)) | Found reports, search & filters, item details, contact | [#4](https://github.com/Mohammed14-TAF/lostly/issues/4) |
 
 Your code lives in your own folder under `app/src/main/java/com/lostly/campus/feature/`:
 
@@ -57,11 +57,10 @@ git push -u origin feature/lost-form
 Then on GitHub:
 
 1. Click **Compare & pull request**. Say what you did; add a screenshot for screens.
-2. Under **Reviewers**, pick your reviewer from the Team table.
-3. When the checks are green and the reviewer approves, click **Merge**.
-4. Everyone runs `git switch main` and `git pull` to get it.
+2. When the checks are green, click **Merge** yourself. No approval is needed — ask a teammate to look first only if you want a second opinion.
+3. Everyone runs `git switch main` and `git pull` to get it.
 
-`main` is protected: nothing reaches it without a pull request, one approval, and passing checks.
+`main` only accepts changes through pull requests whose checks (build and Firestore rules tests) pass. Approvals are not required.
 
 ## Team rules
 
@@ -82,7 +81,7 @@ Prove the whole app works end to end before adding more screens:
 
 ## Using AI (Codex, Claude Code, …)
 
-You can let an AI agent write code, but you must run it, test it, and understand it — your reviewer will check it, and you may need to explain it. Run the agent inside your clone of the repo, on your own feature branch, and give it one small step at a time. Example for Almouh:
+You can let an AI agent write code, but you must run it, test it, and understand it — nobody else reviews your code before it merges, and you may need to explain it. Run the agent inside your clone of the repo, on your own feature branch, and give it one small step at a time. Example for Almouh:
 
 > Read `README.md` and `docs/TEAM_PLAN.md`. I'm Almouh (Member 2). Implement only the lost-report form from issue #3 in `feature/lost`, using `ItemDraft` and `ItemRepository.create`. Only change files in `feature/lost` and its layouts. Don't change the data model, `firestore.rules` or Gradle files. Explain what you changed.
 
