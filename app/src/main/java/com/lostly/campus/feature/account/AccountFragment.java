@@ -1,54 +1,155 @@
 package com.lostly.campus.feature.account;
 
 import android.os.Bundle;
-import android.util.Patterns;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.databinding.FragmentAccountBinding;
 
+/** Sign in, create an account, reset a password, and see your own profile. */
 public class AccountFragment extends Fragment {
+    private FragmentAccountBinding binding;
+    private AccountViewModel model;
+
     public AccountFragment() { super(R.layout.fragment_account); }
-    @Override public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
-        FragmentAccountBinding binding = FragmentAccountBinding.bind(view);
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
+        binding = FragmentAccountBinding.bind(view);
         if (!FirebaseProvider.isConfigured(requireContext())) {
+            binding.signedInGroup.setVisibility(View.GONE);
+            binding.signedOutGroup.setVisibility(View.VISIBLE);
+            setFormEnabled(false);
             binding.status.setText(R.string.firebase_missing);
-            binding.signIn.setEnabled(false);
-            binding.register.setEnabled(false);
-            binding.signOut.setEnabled(false);
             return;
         }
-        AccountViewModel model = new ViewModelProvider(this).get(AccountViewModel.class);
-        model.status().observe(getViewLifecycleOwner(), status -> {
-            FirebaseUser user = model.currentUser();
-            boolean busy = status == AccountViewModel.Status.WORKING;
-            binding.signIn.setEnabled(!busy && user == null);
-            binding.register.setEnabled(!busy && user == null);
-            binding.signOut.setEnabled(!busy && user != null);
-            binding.email.setEnabled(!busy && user == null);
-            binding.password.setEnabled(!busy && user == null);
-            if (busy) binding.status.setText(R.string.auth_working);
-            else if (user != null) {
-                binding.password.setText("");
-                binding.status.setText(getString(R.string.signed_in_as, user.getEmail()));
-            } else binding.status.setText(status == AccountViewModel.Status.ERROR ? R.string.auth_failure : R.string.account_body);
-        });
-        binding.signIn.setOnClickListener(v -> authenticate(binding, model, false));
-        binding.register.setOnClickListener(v -> authenticate(binding, model, true));
+        model = new ViewModelProvider(this).get(AccountViewModel.class);
+        Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> render());
+        model.status().observe(getViewLifecycleOwner(), status -> render());
+
+        binding.signIn.setOnClickListener(v -> submit(false));
+        binding.register.setOnClickListener(v -> submit(true));
+        binding.forgotPassword.setOnClickListener(v -> resetPassword());
         binding.signOut.setOnClickListener(v -> model.signOut());
+        binding.email.addTextChangedListener(clearErrorWhenEdited(binding.emailLayout));
+        binding.password.addTextChangedListener(clearErrorWhenEdited(binding.passwordLayout));
     }
-    private void authenticate(FragmentAccountBinding binding, AccountViewModel model, boolean register) {
-        String email = binding.email.getText().toString().trim();
-        String password = binding.password.getText().toString();
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches() || password.length() < 6) {
-            binding.status.setText(R.string.auth_invalid);
-            return;
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
+    private void render() {
+        if (binding == null) return;
+        FirebaseUser user = Session.currentUser(requireContext());
+        AccountViewModel.Status status = model.status().getValue();
+        boolean busy = status == AccountViewModel.Status.WORKING;
+
+        binding.progress.setVisibility(busy ? View.VISIBLE : View.GONE);
+        binding.signedOutGroup.setVisibility(user == null ? View.VISIBLE : View.GONE);
+        binding.signedInGroup.setVisibility(user == null ? View.GONE : View.VISIBLE);
+        setFormEnabled(!busy);
+        binding.signOut.setEnabled(!busy);
+
+        if (user != null) {
+            binding.password.setText(null);
+            binding.profileEmail.setText(getString(R.string.signed_in_as, user.getEmail()));
+            binding.status.setText(null);
+        } else if (busy) {
+            binding.status.setText(R.string.auth_working);
+        } else if (status == AccountViewModel.Status.ERROR) {
+            binding.status.setText(messageFor(model.lastError()));
+        } else if (status == AccountViewModel.Status.RESET_SENT) {
+            binding.status.setText(R.string.account_reset_sent);
+        } else {
+            binding.status.setText(null);
         }
+    }
+
+    private void submit(boolean register) {
+        String email = text(binding.email).trim();
+        String password = text(binding.password);
+        // Check both fields so the user sees every problem at once.
+        boolean emailOk = showProblem(binding.emailLayout, AuthValidator.checkEmail(email));
+        boolean passwordOk = showProblem(binding.passwordLayout, AuthValidator.checkPassword(password));
+        if (!emailOk || !passwordOk) return;
+        hideKeyboard();
         model.authenticate(email, password, register);
+    }
+
+    private void resetPassword() {
+        String email = text(binding.email).trim();
+        binding.passwordLayout.setError(null);
+        if (!showProblem(binding.emailLayout, AuthValidator.checkEmail(email))) return;
+        hideKeyboard();
+        model.sendPasswordReset(email);
+    }
+
+    private void setFormEnabled(boolean enabled) {
+        binding.email.setEnabled(enabled);
+        binding.password.setEnabled(enabled);
+        binding.signIn.setEnabled(enabled);
+        binding.register.setEnabled(enabled);
+        binding.forgotPassword.setEnabled(enabled);
+    }
+
+    private boolean showProblem(TextInputLayout field, AuthValidator.Problem problem) {
+        field.setError(problem == AuthValidator.Problem.NONE ? null : getString(messageFor(problem)));
+        return problem == AuthValidator.Problem.NONE;
+    }
+
+    private void hideKeyboard() {
+        InputMethodManager keyboard = requireContext().getSystemService(InputMethodManager.class);
+        if (keyboard != null) keyboard.hideSoftInputFromWindow(binding.getRoot().getWindowToken(), 0);
+    }
+
+    @StringRes
+    static int messageFor(AuthValidator.Problem problem) {
+        switch (problem) {
+            case EMAIL_EMPTY: return R.string.error_email_empty;
+            case EMAIL_INVALID: return R.string.error_email_invalid;
+            case PASSWORD_EMPTY: return R.string.error_password_empty;
+            case PASSWORD_TOO_SHORT: return R.string.error_password_short;
+            default: return R.string.auth_error_unknown;
+        }
+    }
+
+    @StringRes
+    static int messageFor(AuthError error) {
+        switch (error) {
+            case INVALID_CREDENTIALS: return R.string.auth_error_invalid_credentials;
+            case EMAIL_IN_USE: return R.string.auth_error_email_in_use;
+            case WEAK_PASSWORD: return R.string.auth_error_weak_password;
+            case INVALID_EMAIL: return R.string.auth_error_invalid_email;
+            case ACCOUNT_DISABLED: return R.string.auth_error_disabled;
+            case TOO_MANY_REQUESTS: return R.string.auth_error_too_many;
+            case NETWORK: return R.string.auth_error_network;
+            default: return R.string.auth_error_unknown;
+        }
+    }
+
+    private static String text(EditText field) {
+        return field.getText() == null ? "" : field.getText().toString();
+    }
+
+    private static TextWatcher clearErrorWhenEdited(TextInputLayout field) {
+        return new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { field.setError(null); }
+            @Override public void afterTextChanged(Editable s) { }
+        };
     }
 }
