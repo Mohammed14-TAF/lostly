@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Report categories (Member 2). The keys are what Firestore stores, so Found filters can rely on them.
+    Proposed list, waiting for Member 3 (Found) to confirm. Keep both arrays in the same order.
+-->
+<resources>
+    <string-array name="lost_category_keys" translatable="false">
+        <item>electronics</item>
+        <item>keys</item>
+        <item>cards</item>
+        <item>wallet</item>
+        <item>bags</item>
+        <item>books</item>
+        <item>clothing</item>
+        <item>accessories</item>
+        <item>other</item>
+    </string-array>
+    <string-array name="lost_category_labels">
+        <item>Electronics</item>
+        <item>Keys</item>
+        <item>ID &amp; cards</item>
+        <item>Wallet &amp; money</item>
+        <item>Bags</item>
+        <item>Books &amp; notes</item>
+        <item>Clothing</item>
+        <item>Accessories</item>
+        <item>Other</item>
+    </string-array>
+</resources>
