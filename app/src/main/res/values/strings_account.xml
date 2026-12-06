@@ -27,4 +27,13 @@
     <string name="home_open_profile">Open my profile</string>
     <string name="home_open_lost">I lost something</string>
     <string name="home_open_found">I found something</string>
+    <string name="home_recent_title">Latest reports</string>
+    <string name="home_recent_empty">No reports yet. Be the first to post one.</string>
+    <string name="home_recent_error">Could not load the latest reports. Check your connection.</string>
+
+    <string name="account_verified">Email verified.</string>
+    <string name="account_not_verified">Your email is not verified yet. Open the link we sent to your inbox, then tap the button below.</string>
+    <string name="account_resend_verification">Resend verification email</string>
+    <string name="account_check_verification">I have verified it</string>
+    <string name="account_verification_sent">Verification email sent to %1$s. Check your inbox and spam folder.</string>
 </resources>

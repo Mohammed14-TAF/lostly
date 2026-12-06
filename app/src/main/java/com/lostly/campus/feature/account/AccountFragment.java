@@ -42,6 +42,8 @@ public class AccountFragment extends Fragment {
         binding.register.setOnClickListener(v -> submit(true));
         binding.forgotPassword.setOnClickListener(v -> resetPassword());
         binding.signOut.setOnClickListener(v -> model.signOut());
+        binding.resendVerification.setOnClickListener(v -> model.resendVerification());
+        binding.checkVerification.setOnClickListener(v -> model.refreshVerification());
         binding.email.addTextChangedListener(clearErrorWhenEdited(binding.emailLayout));
         binding.password.addTextChangedListener(clearErrorWhenEdited(binding.passwordLayout));
     }
@@ -67,13 +69,22 @@ public class AccountFragment extends Fragment {
         if (user != null) {
             binding.password.setText(null);
             binding.profileEmail.setText(getString(R.string.signed_in_as, user.getEmail()));
-            binding.status.setText(null);
-        } else if (busy) {
+            boolean verified = user.isEmailVerified();
+            binding.verificationStatus.setText(verified ? R.string.account_verified : R.string.account_not_verified);
+            binding.resendVerification.setVisibility(verified ? View.GONE : View.VISIBLE);
+            binding.checkVerification.setVisibility(verified ? View.GONE : View.VISIBLE);
+            binding.resendVerification.setEnabled(!busy);
+            binding.checkVerification.setEnabled(!busy);
+        }
+
+        if (busy) {
             binding.status.setText(R.string.auth_working);
         } else if (status == AccountViewModel.Status.ERROR) {
             binding.status.setText(messageFor(model.lastError()));
-        } else if (status == AccountViewModel.Status.RESET_SENT) {
+        } else if (status == AccountViewModel.Status.RESET_SENT && user == null) {
             binding.status.setText(R.string.account_reset_sent);
+        } else if (status == AccountViewModel.Status.VERIFICATION_SENT && user != null) {
+            binding.status.setText(getString(R.string.account_verification_sent, user.getEmail()));
         } else {
             binding.status.setText(null);
         }

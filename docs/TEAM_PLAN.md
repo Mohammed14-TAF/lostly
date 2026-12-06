@@ -37,6 +37,13 @@ Do not add fields independently: agree on the model and update validation, rules
 5. Member 3 displays that report on device B signed in as a different user.
 6. Confirm user B can read but cannot edit/delete user A's report.
 
+## Helpers from Member 1 (use them, don't copy them)
+
+- **Who is signed in:** `Session.isSignedIn(requireContext())` (package `feature.account`) before showing a post or edit form; `Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> ...)` to react when someone signs in or out.
+- **Send someone to another tab:** `Tabs.open(this, R.id.nav_account)` (package `feature.home`), e.g. a "Sign in to post" button. No `MainActivity` edits needed.
+- **Display text for a report:** `ReportLabels.category("bags")` → "Bags", `ReportLabels.date("2026-12-05", Locale.getDefault())` → "5 Dec 2026", `ReportLabels.join(...)` → "Lost · Bags · Library".
+- Put your own screen text in your own file (`strings_lost.xml`, `strings_found.xml`), like `strings_account.xml`, so `strings.xml` never causes merge conflicts.
+
 ## Branches and review
 
 One branch per small task, based on current `main`: `feature/login-validation`, `feature/lost-form`, `feature/found-list`. The starter is merged into `main`. Do not create long-lived personal copies of the application.
