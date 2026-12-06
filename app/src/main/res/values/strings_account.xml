@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text for the Account and Home screens (Member 1). Kept apart from strings.xml to avoid merge conflicts. -->
+<resources>
+    <string name="account_signed_out_body">Sign in or create an account to see and post lost and found reports.</string>
+    <string name="account_forgot_password">Forgot password?</string>
+    <string name="account_reset_sent">If an account exists for that email, a password reset link is on its way. Check your inbox and spam folder.</string>
+    <string name="account_profile_title">Your profile</string>
+    <string name="account_profile_note">Only you can see your email here. Other students see your reports, not your address.</string>
+
+    <string name="error_email_empty">Enter your email.</string>
+    <string name="error_email_invalid">Enter a valid email address, like name@university.edu.</string>
+    <string name="error_password_empty">Enter your password.</string>
+    <string name="error_password_short">Use at least 6 characters.</string>
+
+    <string name="auth_error_invalid_credentials">Email or password is incorrect.</string>
+    <string name="auth_error_email_in_use">An account with this email already exists. Sign in instead, or reset your password.</string>
+    <string name="auth_error_weak_password">That password is too weak. Use at least 6 characters with letters and numbers.</string>
+    <string name="auth_error_invalid_email">That email address is not valid.</string>
+    <string name="auth_error_disabled">This account has been disabled.</string>
+    <string name="auth_error_too_many">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="auth_error_network">No connection. Check your internet and try again.</string>
+    <string name="auth_error_unknown">Something went wrong. Try again in a moment.</string>
+
+    <string name="home_signed_in">Signed in as %1$s.</string>
+    <string name="home_signed_out">You are not signed in. Sign in to see and post reports.</string>
+    <string name="home_sign_in">Sign in or create account</string>
+    <string name="home_open_profile">Open my profile</string>
+    <string name="home_open_lost">I lost something</string>
+    <string name="home_open_found">I found something</string>
+</resources>
