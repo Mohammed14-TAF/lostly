@@ -6,10 +6,7 @@ import androidx.lifecycle.ViewModel;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.data.ItemRepository;
 
-/**
- * Saves a found report and keeps the form's picked values. It survives screen rotation,
- * so a report that is already being saved is never sent twice.
- */
+/** Shared state of the Found tab (list or form shown, picked values, saving); survives rotation so nothing is sent twice. */
 public class FoundViewModel extends ViewModel {
     public enum Status { IDLE, SAVING, SAVED, FAILED, SIGNED_OUT }
 
@@ -21,11 +18,20 @@ public class FoundViewModel extends ViewModel {
     String eventDate = "";
 
     /** True for "Browse" (the list), false for "Report found item" (the form). Kept across rotation. */
-    boolean browsing = true;
+    private final MutableLiveData<Boolean> browsing = new MutableLiveData<>(true);
 
     public LiveData<Status> status() { return status; }
 
     public boolean isSaving() { return status.getValue() == Status.SAVING; }
+
+    LiveData<Boolean> browsing() { return browsing; }
+
+    boolean isBrowsing() { return Boolean.TRUE.equals(browsing.getValue()); }
+
+    /** Switches between the list and the form. Ignores repeats, so the toggle and observer cannot loop. */
+    void setBrowsing(boolean value) {
+        if (isBrowsing() != value) browsing.setValue(value);
+    }
 
     /** Saves an already-validated draft. Does nothing while a save is running. */
     public void submit(ItemDraft draft) {
