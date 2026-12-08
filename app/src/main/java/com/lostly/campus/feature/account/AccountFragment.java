@@ -13,14 +13,23 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.databinding.FragmentAccountBinding;
+import com.lostly.campus.databinding.ItemHomeReportBinding;
+import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.feature.home.Tabs;
+import java.util.List;
+import java.util.Locale;
 
-/** Sign in, create an account, reset a password, and see your own profile. */
+/** Sign in, create an account, reset a password, and see your own profile and reports. */
 public class AccountFragment extends Fragment {
     private FragmentAccountBinding binding;
     private AccountViewModel model;
+    private ListenerRegistration myReportsListener;
+    private String myReportsOwner;
 
     public AccountFragment() { super(R.layout.fragment_account); }
 
@@ -50,8 +59,9 @@ public class AccountFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
-        super.onDestroyView();
+        stopMyReports();
         binding = null;
+        super.onDestroyView();
     }
 
     private void render() {
@@ -75,6 +85,9 @@ public class AccountFragment extends Fragment {
             binding.checkVerification.setVisibility(verified ? View.GONE : View.VISIBLE);
             binding.resendVerification.setEnabled(!busy);
             binding.checkVerification.setEnabled(!busy);
+            startMyReports(user.getUid());
+        } else {
+            stopMyReports();
         }
 
         if (busy) {
@@ -87,6 +100,54 @@ public class AccountFragment extends Fragment {
             binding.status.setText(getString(R.string.account_verification_sent, user.getEmail()));
         } else {
             binding.status.setText(null);
+        }
+    }
+
+    /** Listens to the signed-in student's own reports; does nothing if already listening for them. */
+    private void startMyReports(String uid) {
+        if (myReportsListener != null && uid.equals(myReportsOwner)) return;
+        stopMyReports();
+        myReportsOwner = uid;
+        showMyReportsMessage(R.string.account_my_reports_loading);
+        myReportsListener = MyReports.query(uid).addSnapshotListener((snapshot, error) -> {
+            if (binding == null) return;
+            if (error != null || snapshot == null) showMyReportsMessage(R.string.account_my_reports_error);
+            else showMyReports(MyReports.newestFirst(snapshot.getDocuments()));
+        });
+    }
+
+    private void stopMyReports() {
+        if (myReportsListener != null) myReportsListener.remove();
+        myReportsListener = null;
+        myReportsOwner = null;
+        if (binding != null) binding.myReportsList.removeAllViews();
+    }
+
+    private void showMyReportsMessage(@StringRes int message) {
+        binding.myReportsList.removeAllViews();
+        binding.myReportsMessage.setText(message);
+        binding.myReportsMessage.setVisibility(View.VISIBLE);
+    }
+
+    private void showMyReports(List<DocumentSnapshot> reports) {
+        if (reports.isEmpty()) {
+            showMyReportsMessage(R.string.account_my_reports_empty);
+            return;
+        }
+        binding.myReportsMessage.setVisibility(View.GONE);
+        binding.myReportsList.removeAllViews();
+        for (DocumentSnapshot report : reports) {
+            boolean lost = "lost".equals(report.getString("type"));
+            boolean returned = "returned".equals(report.getString("status"));
+            ItemHomeReportBinding row = ItemHomeReportBinding.inflate(getLayoutInflater(), binding.myReportsList, false);
+            row.reportTitle.setText(report.getString("title"));
+            row.reportDetails.setText(ReportLabels.join(
+                    getString(lost ? R.string.lost : R.string.found),
+                    ReportLabels.category(report.getString("category")),
+                    getString(returned ? R.string.report_status_returned : R.string.report_status_open),
+                    ReportLabels.date(report.getString("eventDate"), Locale.getDefault())));
+            row.getRoot().setOnClickListener(v -> Tabs.open(this, lost ? R.id.nav_lost : R.id.nav_found));
+            binding.myReportsList.addView(row.getRoot());
         }
     }
 
