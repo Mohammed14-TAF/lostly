@@ -50,7 +50,7 @@
         android:layout_marginTop="8dp"
         android:scrollbars="none">
 
-        <!-- "All" plus one chip per category, added by FoundBrowseFragment. -->
+        <!-- "All" plus one chip per category, added by FoundFilterBar. -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/category_chips"
             android:layout_width="wrap_content"

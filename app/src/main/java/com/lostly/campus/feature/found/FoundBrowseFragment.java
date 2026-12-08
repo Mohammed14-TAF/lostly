@@ -2,31 +2,28 @@ package com.lostly.campus.feature.found;
 
 import android.graphics.Rect;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.view.OneShotPreDrawListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import com.google.android.material.chip.Chip;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.ItemRepository;
 import com.lostly.campus.databinding.FragmentFoundBrowseBinding;
-import com.lostly.campus.databinding.ItemFoundFilterChipBinding;
 import com.lostly.campus.databinding.ItemFoundReportBinding;
 import com.lostly.campus.feature.account.Session;
-import com.lostly.campus.feature.home.ReportLabels;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** "Browse": lists found items from the 50 newest reports with search and filters, plus the "Thanks!" message. */
+/** "Browse": lists found items from the 50 newest reports with search and filters, plus the "Thanks!" message. Tapping a row opens its details. */
 public class FoundBrowseFragment extends Fragment {
     private FragmentFoundBrowseBinding binding;
     private FoundViewModel viewModel;
@@ -41,7 +38,8 @@ public class FoundBrowseFragment extends Fragment {
         binding = FragmentFoundBrowseBinding.bind(view);
         viewModel = new ViewModelProvider(requireParentFragment()).get(FoundViewModel.class);
         viewModel.status().observe(getViewLifecycleOwner(), this::showSaved);
-        setUpFilters();
+        // Filters live in FoundViewModel; changing one re-filters the last snapshot.
+        new FoundFilterBar(binding, viewModel, getLayoutInflater(), this::showFiltered);
 
         if (!FirebaseProvider.isConfigured(requireContext())) return;
         Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> {
@@ -71,54 +69,6 @@ public class FoundBrowseFragment extends Fragment {
         if (binding == null) return;
         View message = binding.savedMessage;
         message.requestRectangleOnScreen(new Rect(0, 0, message.getWidth(), message.getHeight()));
-    }
-
-    // ---- Filters: values live in FoundViewModel; changing one re-filters the last snapshot ----
-
-    private void setUpFilters() {
-        binding.searchInput.setText(viewModel.searchQuery);
-        binding.searchInput.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence text, int start, int count, int after) { }
-            @Override public void onTextChanged(CharSequence text, int start, int before, int count) { }
-            @Override public void afterTextChanged(Editable text) {
-                viewModel.searchQuery = text.toString();
-                showFiltered();
-            }
-        });
-
-        addCategoryChip("", getString(R.string.found_filter_all));
-        for (String key : FoundForm.CATEGORIES) addCategoryChip(key, ReportLabels.category(key));
-        binding.categoryChips.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) return;
-            viewModel.filterCategory = (String) group.findViewById(checkedIds.get(0)).getTag();
-            showFiltered();
-        });
-
-        binding.hideReturned.setChecked(viewModel.hideReturned);
-        binding.hideReturned.setOnCheckedChangeListener((button, checked) -> {
-            viewModel.hideReturned = checked;
-            showFiltered();
-        });
-
-        binding.clearFilters.setOnClickListener(v -> clearFilters());
-    }
-
-    /** The tag holds the category key ("" for All), so the checked chip tells which key is picked. */
-    private void addCategoryChip(String key, String label) {
-        Chip chip = ItemFoundFilterChipBinding.inflate(getLayoutInflater(), binding.categoryChips, false).getRoot();
-        chip.setId(View.generateViewId());
-        chip.setTag(key);
-        chip.setText(label);
-        binding.categoryChips.addView(chip);
-        if (key.equals(viewModel.filterCategory)) binding.categoryChips.check(chip.getId());
-    }
-
-    private void clearFilters() {
-        viewModel.clearFilters();
-        binding.searchInput.setText(null);
-        binding.categoryChips.check(binding.categoryChips.getChildAt(0).getId());
-        binding.hideReturned.setChecked(false);
-        showFiltered();
     }
 
     // ---- Found list: the 50 newest reports, keeping only found ones ----
@@ -207,6 +157,10 @@ public class FoundBrowseFragment extends Fragment {
         row.reportTitle.setText(report.title);
         row.reportDetails.setText(FoundList.details(report, locale));
         row.reportReturned.setVisibility(FoundList.isReturned(report) ? View.VISIBLE : View.GONE);
-        binding.foundList.addView(row.getRoot());
+        View root = row.getRoot();
+        root.setOnClickListener(v -> FoundDetailsSheet.show(getChildFragmentManager(), report));
+        ViewCompat.replaceAccessibilityAction(root, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.found_show_details), null);
+        binding.foundList.addView(root);
     }
 }

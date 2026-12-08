@@ -9,6 +9,10 @@
     <string name="found_list_empty">No found items yet</string>
     <string name="found_list_error">Could not load found items. Check your connection and try again.</string>
     <string name="found_returned">Returned</string>
+    <string name="found_show_details">Show details</string>
+
+    <string name="found_details_found">Found</string>
+    <string name="found_details_date">Found on %1$s</string>
 
     <string name="found_search_hint">Search title, description or place</string>
     <string name="found_filter_all">All</string>

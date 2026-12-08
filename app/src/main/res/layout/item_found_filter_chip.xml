@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One category chip in the Browse filters; FoundBrowseFragment sets its text and category key. -->
+<!-- One category chip in the Browse filters; FoundFilterBar sets its text and category key. -->
 <com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Widget.MaterialComponents.Chip.Choice"
     android:layout_width="wrap_content"
