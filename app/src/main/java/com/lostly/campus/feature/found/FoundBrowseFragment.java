@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.view.OneShotPreDrawListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -21,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** "Browse": lists found items from the 50 newest reports with search and filters, plus the "Thanks!" message. */
+/** "Browse": lists found items from the 50 newest reports with search and filters, plus the "Thanks!" message. Tapping a row opens its details. */
 public class FoundBrowseFragment extends Fragment {
     private FragmentFoundBrowseBinding binding;
     private FoundViewModel viewModel;
@@ -155,6 +157,10 @@ public class FoundBrowseFragment extends Fragment {
         row.reportTitle.setText(report.title);
         row.reportDetails.setText(FoundList.details(report, locale));
         row.reportReturned.setVisibility(FoundList.isReturned(report) ? View.VISIBLE : View.GONE);
-        binding.foundList.addView(row.getRoot());
+        View root = row.getRoot();
+        root.setOnClickListener(v -> FoundDetailsSheet.show(getChildFragmentManager(), report));
+        ViewCompat.replaceAccessibilityAction(root, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                getString(R.string.found_show_details), null);
+        binding.foundList.addView(root);
     }
 }
