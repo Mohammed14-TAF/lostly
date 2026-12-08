@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -11,7 +12,7 @@ import org.junit.Test;
 
 public class FoundListTest {
     private static FoundList.Report report(String id, String type, String status) {
-        return new FoundList.Report(id, type, "Black umbrella", "accessories", "Library", "2026-12-05", status);
+        return new FoundList.Report(id, type, "Black umbrella", "Wooden handle", "accessories", "Library", "2026-12-05", status);
     }
 
     @Test
@@ -58,10 +59,10 @@ public class FoundListTest {
 
     @Test
     public void details_leavesOutMissingParts() {
-        FoundList.Report noLocation = new FoundList.Report("a", "found", "Keys", "keys", null, "2026-12-05", "open");
+        FoundList.Report noLocation = new FoundList.Report("a", "found", "Keys", "Three keys", "keys", null, "2026-12-05", "open");
         assertEquals("Keys · 5 Dec 2026", FoundList.details(noLocation, Locale.ENGLISH));
 
-        FoundList.Report nothing = new FoundList.Report("b", "found", "Keys", null, null, null, "open");
+        FoundList.Report nothing = new FoundList.Report("b", "found", "Keys", null, null, null, null, "open");
         assertEquals("", FoundList.details(nothing, Locale.ENGLISH));
     }
 
@@ -70,5 +71,103 @@ public class FoundListTest {
         assertTrue(FoundList.isReturned(report("a", "found", "returned")));
         assertFalse(FoundList.isReturned(report("b", "found", "open")));
         assertFalse(FoundList.isReturned(report("c", "found", null)));
+    }
+
+    // ---- filter ----
+
+    private static final List<FoundList.Report> SAMPLE = Arrays.asList(
+            new FoundList.Report("phone", "found", "Black Phone", "Cracked screen", "electronics", "Library", "2026-12-01", "open"),
+            new FoundList.Report("keys", "found", "Car keys", "Toyota key ring", "keys", "Main gate", "2026-12-02", "returned"),
+            new FoundList.Report("bag", "found", "حقيبة زرقاء", "فيها كتب", "bags", "المكتبة", "2026-12-03", "open"),
+            new FoundList.Report("card", "found", "Student card", null, "cards", null, "2026-12-04", null));
+
+    private static List<String> ids(List<FoundList.Report> reports) {
+        List<String> ids = new ArrayList<>();
+        for (FoundList.Report report : reports) ids.add(report.id);
+        return ids;
+    }
+
+    private static List<String> search(String query) {
+        return ids(FoundList.filter(SAMPLE, query, "", false));
+    }
+
+    @Test
+    public void filter_emptyOrNullQueryKeepsEverythingInOrder() {
+        List<String> all = Arrays.asList("phone", "keys", "bag", "card");
+        assertEquals(all, search(""));
+        assertEquals(all, search(null));
+        assertEquals(all, ids(FoundList.filter(SAMPLE, null, null, false)));
+    }
+
+    @Test
+    public void filter_spacesOnlyMeansNoTextFilter() {
+        assertEquals(4, search("   ").size());
+        assertEquals(4, search("	 ").size());
+    }
+
+    @Test
+    public void filter_trimsTheQuery() {
+        assertEquals(Arrays.asList("phone"), search("  phone  "));
+    }
+
+    @Test
+    public void filter_ignoresCase() {
+        assertEquals(Arrays.asList("phone"), search("bLACK pHONE"));
+        assertEquals(Arrays.asList("phone"), search("LIBRARY"));
+    }
+
+    @Test
+    public void filter_matchesTitleDescriptionOrLocation() {
+        assertEquals(Arrays.asList("keys"), search("car keys"));
+        assertEquals(Arrays.asList("keys"), search("toyota"));
+        assertEquals(Arrays.asList("keys"), search("main gate"));
+    }
+
+    @Test
+    public void filter_doesNotMatchCategoryOrDate() {
+        assertTrue(search("electronics").isEmpty());
+        assertTrue(search("2026-12-01").isEmpty());
+    }
+
+    @Test
+    public void filter_matchesArabicText() {
+        assertEquals(Arrays.asList("bag"), search("حقيبة"));
+        assertEquals(Arrays.asList("bag"), search(" كتب "));
+        assertEquals(Arrays.asList("bag"), search("المكتبة"));
+    }
+
+    @Test
+    public void filter_missingFieldsDoNotCrash() {
+        assertEquals(Arrays.asList("card"), search("student"));
+    }
+
+    @Test
+    public void filter_byCategory() {
+        assertEquals(Arrays.asList("keys"), ids(FoundList.filter(SAMPLE, "", "keys", false)));
+        assertTrue(FoundList.filter(SAMPLE, "", "books", false).isEmpty());
+    }
+
+    @Test
+    public void filter_categoryAndTextTogether() {
+        assertEquals(Arrays.asList("phone"), ids(FoundList.filter(SAMPLE, "black", "electronics", false)));
+        assertTrue(FoundList.filter(SAMPLE, "black", "keys", false).isEmpty());
+    }
+
+    @Test
+    public void filter_hideReturned() {
+        assertEquals(Arrays.asList("phone", "bag", "card"), ids(FoundList.filter(SAMPLE, "", "", true)));
+        assertTrue(FoundList.filter(SAMPLE, "toyota", "", true).isEmpty());
+    }
+
+    @Test
+    public void filter_noMatches() {
+        assertTrue(search("umbrella").isEmpty());
+    }
+
+    @Test
+    public void filter_nullListOrNullRows() {
+        assertTrue(FoundList.filter(null, "x", "", false).isEmpty());
+        assertEquals(Arrays.asList("phone"),
+                ids(FoundList.filter(Arrays.asList(null, SAMPLE.get(0)), "", "", false)));
     }
 }
