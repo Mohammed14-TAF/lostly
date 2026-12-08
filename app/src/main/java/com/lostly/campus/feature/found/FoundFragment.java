@@ -10,6 +10,8 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.ListenerRegistration;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
@@ -17,7 +19,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.ItemDraft;
+import com.lostly.campus.data.ItemRepository;
 import com.lostly.campus.databinding.FragmentFoundBinding;
+import com.lostly.campus.databinding.ItemFoundReportBinding;
 import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.home.Tabs;
@@ -26,12 +30,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Member 3: the found-report form. Found list, search and details come in later PRs. */
+/**
+ * Member 3: the Found tab. "Browse" lists found reports, "Report found item" shows the form.
+ * Search and item details come in later PRs.
+ */
 public class FoundFragment extends Fragment {
     private static final String DATE_PICKER_TAG = "found_date_picker";
 
     private FragmentFoundBinding binding;
     private FoundViewModel viewModel;
+    private ListenerRegistration foundListener;
 
     public FoundFragment() { super(R.layout.fragment_found); }
 
@@ -44,27 +52,130 @@ public class FoundFragment extends Fragment {
         setUpCategory();
         setUpDate();
         binding.submit.setOnClickListener(v -> submit());
+        setUpModeToggle();
         viewModel.status().observe(getViewLifecycleOwner(), this::render);
 
         if (!FirebaseProvider.isConfigured(requireContext())) {
             binding.signedOutMessage.setText(R.string.firebase_missing);
             binding.signIn.setVisibility(View.GONE);
-            showForm(false);
+            showSignedIn(false);
             return;
         }
-        showForm(Session.isSignedIn(requireContext()));
-        Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> showForm(user != null));
+        showSignedIn(Session.isSignedIn(requireContext()));
+        Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> {
+            showSignedIn(user != null);
+            if (user != null) startFoundList();
+            else stopFoundList();
+        });
     }
 
     @Override
     public void onDestroyView() {
+        stopFoundList();
         binding = null;
         super.onDestroyView();
     }
 
-    private void showForm(boolean signedIn) {
-        binding.formGroup.setVisibility(signedIn ? View.VISIBLE : View.GONE);
+    private void showSignedIn(boolean signedIn) {
         binding.signedOutGroup.setVisibility(signedIn ? View.GONE : View.VISIBLE);
+        binding.modeToggle.setVisibility(signedIn ? View.VISIBLE : View.GONE);
+        if (signedIn) {
+            showMode();
+        } else {
+            binding.browseGroup.setVisibility(View.GONE);
+            binding.formGroup.setVisibility(View.GONE);
+        }
+    }
+
+    // ---- Browse / Report switch ----
+
+    private void setUpModeToggle() {
+        binding.modeToggle.check(viewModel.browsing ? R.id.mode_browse : R.id.mode_report);
+        binding.modeToggle.addOnButtonCheckedListener((group, buttonId, checked) -> {
+            if (!checked) return;
+            viewModel.browsing = buttonId == R.id.mode_browse;
+            showMode();
+        });
+    }
+
+    private void showMode() {
+        binding.browseGroup.setVisibility(viewModel.browsing ? View.VISIBLE : View.GONE);
+        binding.formGroup.setVisibility(viewModel.browsing ? View.GONE : View.VISIBLE);
+    }
+
+    private void showBrowse() {
+        viewModel.browsing = true;
+        binding.modeToggle.check(R.id.mode_browse);
+        showMode();
+    }
+
+    // ---- Found list: the 50 newest reports, keeping only found ones ----
+
+    /**
+     * Reports can only be read when signed in (see firestore.rules), so this runs only then.
+     * The guard stops a second listener when the signed-in user is reported again.
+     */
+    private void startFoundList() {
+        if (foundListener != null) return;
+        showListLoading();
+        foundListener = new ItemRepository().latest().addSnapshotListener((snapshot, error) -> {
+            if (binding == null) return;
+            if (error != null || snapshot == null) showListMessage(R.string.found_list_error);
+            else showReports(toReports(snapshot.getDocuments()));
+        });
+    }
+
+    private void stopFoundList() {
+        if (foundListener == null) return;
+        foundListener.remove();
+        foundListener = null;
+    }
+
+    private static List<FoundList.Report> toReports(List<DocumentSnapshot> documents) {
+        List<FoundList.Report> reports = new ArrayList<>();
+        for (DocumentSnapshot document : documents) {
+            reports.add(new FoundList.Report(
+                    document.getId(),
+                    document.getString("type"),
+                    document.getString("title"),
+                    document.getString("category"),
+                    document.getString("location"),
+                    document.getString("eventDate"),
+                    document.getString("status")));
+        }
+        return FoundList.onlyFound(reports);
+    }
+
+    private void showListLoading() {
+        binding.foundList.removeAllViews();
+        binding.listProgress.setVisibility(View.VISIBLE);
+        binding.listMessage.setText(R.string.found_list_loading);
+        binding.listMessage.setVisibility(View.VISIBLE);
+    }
+
+    private void showListMessage(@StringRes int message) {
+        binding.foundList.removeAllViews();
+        binding.listProgress.setVisibility(View.GONE);
+        binding.listMessage.setText(message);
+        binding.listMessage.setVisibility(View.VISIBLE);
+    }
+
+    private void showReports(List<FoundList.Report> reports) {
+        if (reports.isEmpty()) {
+            showListMessage(R.string.found_list_empty);
+            return;
+        }
+        binding.listProgress.setVisibility(View.GONE);
+        binding.listMessage.setVisibility(View.GONE);
+        binding.foundList.removeAllViews();
+        Locale locale = Locale.getDefault();
+        for (FoundList.Report report : reports) {
+            ItemFoundReportBinding row = ItemFoundReportBinding.inflate(getLayoutInflater(), binding.foundList, false);
+            row.reportTitle.setText(report.title);
+            row.reportDetails.setText(FoundList.details(report, locale));
+            row.reportReturned.setVisibility(FoundList.isReturned(report) ? View.VISIBLE : View.GONE);
+            binding.foundList.addView(row.getRoot());
+        }
     }
 
     // ---- Category: a fixed list of agreed keys, shown as readable labels ----
@@ -215,7 +326,10 @@ public class FoundFragment extends Fragment {
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED:
-                if (viewModel.takeClearForm()) clearForm();
+                if (viewModel.takeClearForm()) {
+                    clearForm();
+                    showBrowse();
+                }
                 binding.status.setText(R.string.found_saved);
                 break;
             case FAILED: binding.status.setText(R.string.found_failed); break;
