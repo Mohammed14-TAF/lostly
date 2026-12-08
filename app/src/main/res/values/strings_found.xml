@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Text for the Found screens (Member 3). Kept apart from strings.xml to avoid merge conflicts. -->
 <resources>
+    <string name="found_mode_browse">Browse</string>
+    <string name="found_mode_report">Report found item</string>
+
+    <string name="found_list_scope">Found items from the 50 most recent reports.</string>
+    <string name="found_list_loading">Loading found items…</string>
+    <string name="found_list_empty">No found items yet</string>
+    <string name="found_list_error">Could not load found items. Check your connection and try again.</string>
+    <string name="found_returned">Returned</string>
+
     <string name="found_form_intro">Tell others what you found and where. The owner can then recognise it.</string>
     <string name="found_signed_out">Sign in to post a found item.</string>
     <string name="found_sign_in">Sign in to post</string>

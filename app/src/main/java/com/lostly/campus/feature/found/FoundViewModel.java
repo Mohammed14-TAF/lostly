@@ -20,6 +20,9 @@ public class FoundViewModel extends ViewModel {
     String categoryKey = "";
     String eventDate = "";
 
+    /** True for "Browse" (the list), false for "Report found item" (the form). Kept across rotation. */
+    boolean browsing = true;
+
     public LiveData<Status> status() { return status; }
 
     public boolean isSaving() { return status.getValue() == Status.SAVING; }
