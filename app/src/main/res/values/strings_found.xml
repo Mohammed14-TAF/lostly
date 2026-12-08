@@ -10,6 +10,17 @@
     <string name="found_list_error">Could not load found items. Check your connection and try again.</string>
     <string name="found_returned">Returned</string>
 
+    <string name="found_search_hint">Search title, description or place</string>
+    <string name="found_filter_all">All</string>
+    <string name="found_filter_categories">Filter by category</string>
+    <string name="found_hide_returned">Hide returned items</string>
+    <plurals name="found_showing_count">
+        <item quantity="one">Showing %1$d of %2$d found item</item>
+        <item quantity="other">Showing %1$d of %2$d found items</item>
+    </plurals>
+    <string name="found_no_matches">No matching found items</string>
+    <string name="found_clear_filters">Clear filters</string>
+
     <string name="found_form_intro">Tell others what you found and where. The owner can then recognise it.</string>
     <string name="found_signed_out">Sign in to post a found item.</string>
     <string name="found_sign_in">Sign in to post</string>

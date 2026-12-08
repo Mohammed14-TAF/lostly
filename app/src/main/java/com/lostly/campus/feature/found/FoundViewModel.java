@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.data.ItemRepository;
 
-/** Shared state of the Found tab (list or form shown, picked values, saving); survives rotation so nothing is sent twice. */
+/** Shared state of the Found tab (list or form shown, filters, picked values, saving); survives rotation so nothing is sent twice. */
 public class FoundViewModel extends ViewModel {
     public enum Status { IDLE, SAVING, SAVED, FAILED, SIGNED_OUT }
 
@@ -16,6 +16,18 @@ public class FoundViewModel extends ViewModel {
     /** Picked values that are not plain text, kept here so rotation does not lose them. */
     String categoryKey = "";
     String eventDate = "";
+
+    /** Browse filters: search text, category key ("" = all) and the returned-items switch. Kept across rotation. */
+    String searchQuery = "";
+    String filterCategory = "";
+    boolean hideReturned;
+
+    /** Puts every Browse filter back to its default. */
+    void clearFilters() {
+        searchQuery = "";
+        filterCategory = "";
+        hideReturned = false;
+    }
 
     /** True for "Browse" (the list), false for "Report found item" (the form). Kept across rotation. */
     private final MutableLiveData<Boolean> browsing = new MutableLiveData<>(true);
