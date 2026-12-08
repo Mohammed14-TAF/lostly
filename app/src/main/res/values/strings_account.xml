@@ -36,4 +36,11 @@
     <string name="account_resend_verification">Resend verification email</string>
     <string name="account_check_verification">I have verified it</string>
     <string name="account_verification_sent">Verification email sent to %1$s. Check your inbox and spam folder.</string>
+
+    <string name="account_my_reports_title">My reports</string>
+    <string name="account_my_reports_loading">Loading your reports…</string>
+    <string name="account_my_reports_empty">You have not posted any reports yet.</string>
+    <string name="account_my_reports_error">Could not load your reports. Check your connection.</string>
+    <string name="report_status_open">Open</string>
+    <string name="report_status_returned">Returned</string>
 </resources>

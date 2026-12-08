@@ -1,9 +1,8 @@
 package com.lostly.campus.feature.found;
 
+import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
 import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -11,9 +10,8 @@ import java.util.List;
  * Shared report rules stay in {@link ItemDraft}; this class only adds the form's own checks.
  */
 public final class FoundForm {
-    /** Agreed with the lost form. The key is stored; show it with ReportLabels.category(key). */
-    public static final List<String> CATEGORIES = Collections.unmodifiableList(Arrays.asList(
-            "electronics", "keys", "cards", "wallet", "bags", "books", "clothing", "accessories", "other"));
+    /** The team's shared list from data/Categories. The key is stored; show it with ReportLabels.category(key). */
+    public static final List<String> CATEGORIES = Categories.KEYS;
 
     /** Which input an error belongs to, so the screen can show it in the right place. */
     public enum Field { TITLE, DESCRIPTION, CATEGORY, LOCATION, DATE, OTHER }

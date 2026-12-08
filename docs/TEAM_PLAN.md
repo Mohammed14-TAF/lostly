@@ -42,6 +42,7 @@ Do not add fields independently: agree on the model and update validation, rules
 - **Who is signed in:** `Session.isSignedIn(requireContext())` (package `feature.account`) before showing a post or edit form; `Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> ...)` to react when someone signs in or out.
 - **Send someone to another tab:** `Tabs.open(this, R.id.nav_account)` (package `feature.home`), e.g. a "Sign in to post" button. No `MainActivity` edits needed.
 - **Display text for a report:** `ReportLabels.category("bags")` → "Bags", `ReportLabels.date("2026-12-05", Locale.getDefault())` → "5 Dec 2026", `ReportLabels.join(...)` → "Lost · Bags · Library".
+- **Categories:** use `Categories.KEYS` (package `data`) for every category picker and filter, and `Categories.isKnown(key)` to check input. It is the one agreed list; change it only after the team agrees.
 - Put your own screen text in your own file (`strings_lost.xml`, `strings_found.xml`), like `strings_account.xml`, so `strings.xml` never causes merge conflicts.
 
 ## Branches and review
