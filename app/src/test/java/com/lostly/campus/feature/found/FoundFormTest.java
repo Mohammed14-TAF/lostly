@@ -1,0 +1,75 @@
+package com.lostly.campus.feature.found;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
+import com.lostly.campus.data.ItemDraft;
+import com.lostly.campus.feature.home.ReportLabels;
+import java.time.LocalDate;
+import java.util.Arrays;
+import org.junit.Test;
+
+public class FoundFormTest {
+    private static final LocalDate TODAY = LocalDate.of(2026, 12, 8);
+
+    private static ItemDraft valid() {
+        return FoundForm.draft(" Black umbrella ", "Folded, with a wooden handle.", "accessories", "Library, 2nd floor", "2026-12-07");
+    }
+
+    private static FoundForm.Field fieldOf(ItemDraft draft) {
+        try {
+            FoundForm.validate(draft, TODAY);
+        } catch (IllegalArgumentException error) {
+            return FoundForm.fieldFor(error);
+        }
+        fail("Expected the draft to be rejected");
+        return null;
+    }
+
+    @Test public void categoriesAreTheAgreedKeys() {
+        assertEquals(Arrays.asList("electronics", "keys", "cards", "wallet", "bags", "books", "clothing", "accessories", "other"),
+                FoundForm.CATEGORIES);
+        assertEquals("Electronics", ReportLabels.category(FoundForm.CATEGORIES.get(0)));
+    }
+
+    @Test public void draftIsAFoundReport() {
+        ItemDraft draft = valid();
+        assertEquals("found", draft.type);
+        assertEquals("Black umbrella", draft.title);
+        FoundForm.validate(draft, TODAY);
+    }
+
+    @Test public void todayAndPastAreAllowedButFutureIsNot() {
+        assertFalse(FoundForm.isFuture("2026-12-08", TODAY));
+        assertFalse(FoundForm.isFuture("2020-01-01", TODAY));
+        assertTrue(FoundForm.isFuture("2026-12-09", TODAY));
+        assertFalse(FoundForm.isFuture("not-a-date", TODAY));
+        assertFalse(FoundForm.isFuture("", TODAY));
+    }
+
+    @Test public void errorsPointAtTheRightField() {
+        assertEquals(FoundForm.Field.TITLE, fieldOf(FoundForm.draft(" ", "d", "keys", "l", "2026-12-01")));
+        assertEquals(FoundForm.Field.DESCRIPTION, fieldOf(FoundForm.draft("t", "", "keys", "l", "2026-12-01")));
+        assertEquals(FoundForm.Field.CATEGORY, fieldOf(FoundForm.draft("t", "d", "", "l", "2026-12-01")));
+        assertEquals(FoundForm.Field.CATEGORY, fieldOf(FoundForm.draft("t", "d", "phones", "l", "2026-12-01")));
+        assertEquals(FoundForm.Field.LOCATION, fieldOf(FoundForm.draft("t", "d", "keys", "", "2026-12-01")));
+        assertEquals(FoundForm.Field.DATE, fieldOf(FoundForm.draft("t", "d", "keys", "l", "")));
+        assertEquals(FoundForm.Field.DATE, fieldOf(FoundForm.draft("t", "d", "keys", "l", "2026-02-30")));
+        assertEquals(FoundForm.Field.DATE, fieldOf(FoundForm.draft("t", "d", "keys", "l", "2026-12-09")));
+        assertEquals(FoundForm.Field.OTHER, FoundForm.fieldFor(new IllegalArgumentException("Something else")));
+    }
+
+    @Test public void pickerMillisBecomeIsoDatesWithoutTimeZoneShift() {
+        long dec7Utc = 1796601600000L; // 2026-12-07T00:00:00Z
+        assertEquals("2026-12-07", FoundForm.isoDateFromPickerMillis(dec7Utc));
+        assertEquals("2026-12-07", FoundForm.isoDateFromPickerMillis(dec7Utc + 23L * 60 * 60 * 1000));
+        assertEquals(dec7Utc, FoundForm.pickerMillisFromIsoDate("2026-12-07"));
+        assertEquals("1969-12-31", FoundForm.isoDateFromPickerMillis(-1));
+    }
+
+    @Test public void latestPickerDayIsToday() {
+        assertEquals("2026-12-08", FoundForm.isoDateFromPickerMillis(FoundForm.latestPickerMillis(TODAY)));
+    }
+}

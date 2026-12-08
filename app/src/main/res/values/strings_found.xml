@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text for the Found screens (Member 3). Kept apart from strings.xml to avoid merge conflicts. -->
+<resources>
+    <string name="found_form_intro">Tell others what you found and where. The owner can then recognise it.</string>
+    <string name="found_signed_out">Sign in to post a found item.</string>
+    <string name="found_sign_in">Sign in to post</string>
+
+    <string name="found_field_title">What did you find?</string>
+    <string name="found_field_description">Description</string>
+    <string name="found_field_description_hint">Colour, brand, anything that helps the owner recognise it. Leave out private details like card numbers.</string>
+    <string name="found_field_category">Category</string>
+    <string name="found_field_location">Where did you find it?</string>
+    <string name="found_field_date">When did you find it?</string>
+    <string name="found_pick_date">Pick the date you found it</string>
+    <string name="found_submit">Post found report</string>
+
+    <string name="found_error_title">Enter a title of up to 100 characters.</string>
+    <string name="found_error_description">Enter a description of up to 2000 characters.</string>
+    <string name="found_error_category">Choose a category.</string>
+    <string name="found_error_location">Enter a location of up to 120 characters.</string>
+    <string name="found_error_date">Pick the date you found it.</string>
+    <string name="found_error_future_date">The date cannot be in the future.</string>
+    <string name="found_error_other">Check the form and try again.</string>
+
+    <string name="found_saving">Posting your report…</string>
+    <string name="found_saved">Thanks! Your found report is posted.</string>
+    <string name="found_failed">Could not post the report. Check your connection and try again. Your text is kept.</string>
+</resources>
