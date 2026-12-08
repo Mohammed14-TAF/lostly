@@ -1,16 +1,20 @@
 package com.lostly.campus.feature.found;
 
 import com.lostly.campus.feature.home.ReportLabels;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /**
  * Rules for the found list that do not need Android, so they run in unit tests.
  * The screen turns each Firestore document into a {@link Report}, then uses this class.
  */
 public final class FoundList {
+    private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{M}+");
+
     private FoundList() { }
 
     /** The fields of one report the list needs. Missing fields are kept as null. */
@@ -51,8 +55,9 @@ public final class FoundList {
     }
 
     /**
-     * Keeps the reports that match every filter, in the same order. {@code query} is trimmed and
-     * matched case-insensitively against title, description or location; blank means no text filter.
+     * Keeps the reports that match every filter, in the same order. {@code query} is matched against
+     * title, description, location or category key, ignoring case, Turkish letters and accents
+     * (see {@link #normalize}); blank means no text filter.
      * An empty {@code categoryKey} means all categories. {@code hideReturned} drops returned items.
      */
     public static List<Report> filter(List<Report> reports, String query, String categoryKey, boolean hideReturned) {
@@ -73,12 +78,23 @@ public final class FoundList {
     private static boolean matchesText(Report report, String needle) {
         return normalize(report.title).contains(needle)
                 || normalize(report.description).contains(needle)
-                || normalize(report.location).contains(needle);
+                || normalize(report.location).contains(needle)
+                || normalize(report.category).contains(needle);
     }
 
-    /** Trimmed and lower-cased; Arabic has no case, so it is compared as typed. Null becomes "". */
+    /**
+     * Makes search text comparable, so "kutuphane" finds "Kütüphane" and "cafe" finds "Café".
+     * Steps, in order: trim; turn I ı İ i into "i" (before lower-casing, since "İ" would become
+     * two characters); lower-case with Locale.ROOT; fold ş ğ ç ö ü to s g c o u; drop any other
+     * accents (NFD, then remove combining marks). Null becomes "".
+     */
     private static String normalize(String text) {
-        return text == null ? "" : text.trim().toLowerCase(Locale.ROOT);
+        if (text == null) return "";
+        String folded = text.trim()
+                .replace('I', 'i').replace('ı', 'i').replace('İ', 'i')
+                .toLowerCase(Locale.ROOT)
+                .replace('ş', 's').replace('ğ', 'g').replace('ç', 'c').replace('ö', 'o').replace('ü', 'u');
+        return COMBINING_MARKS.matcher(Normalizer.normalize(folded, Normalizer.Form.NFD)).replaceAll("");
     }
 
     /** The second line of a row: "Bags · Library · 5 Dec 2026". Empty parts are left out. */

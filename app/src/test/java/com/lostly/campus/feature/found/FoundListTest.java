@@ -124,9 +124,15 @@ public class FoundListTest {
     }
 
     @Test
-    public void filter_doesNotMatchCategoryOrDate() {
-        assertTrue(search("electronics").isEmpty());
+    public void filter_doesNotMatchDate() {
         assertTrue(search("2026-12-01").isEmpty());
+    }
+
+    @Test
+    public void filter_matchesCategoryKey() {
+        assertEquals(Arrays.asList("phone"), search("electronics"));
+        assertEquals(Arrays.asList("phone"), search("Electronics"));
+        assertEquals(Arrays.asList("card"), search(" CARDS "));
     }
 
     @Test
@@ -169,5 +175,51 @@ public class FoundListTest {
         assertTrue(FoundList.filter(null, "x", "", false).isEmpty());
         assertEquals(Arrays.asList("phone"),
                 ids(FoundList.filter(Arrays.asList(null, SAMPLE.get(0)), "", "", false)));
+    }
+
+    // ---- filter: English and Turkish letters, accents ----
+
+    private static List<String> searchIn(String query, FoundList.Report... reports) {
+        return ids(FoundList.filter(Arrays.asList(reports), query, "", false));
+    }
+
+    private static FoundList.Report titled(String id, String title) {
+        return new FoundList.Report(id, "found", title, null, "other", null, "2026-12-01", "open");
+    }
+
+    @Test
+    public void filter_foldsTurkishLetters() {
+        assertEquals(Arrays.asList("a"), searchIn("kutuphane", titled("a", "Kütüphane")));
+        assertEquals(Arrays.asList("a"), searchIn("canta", titled("a", "Çanta")));
+        assertEquals(Arrays.asList("a"), searchIn("SARJ", titled("a", "şarj aleti")));
+        assertEquals(Arrays.asList("a"), searchIn("dogru", titled("a", "DOĞRU")));
+        assertEquals(Arrays.asList("a"), searchIn("ogrenci", titled("a", "Öğrenci kartı")));
+    }
+
+    @Test
+    public void filter_treatsAllFormsOfIAsTheSame() {
+        FoundList.Report dotted = titled("dotted", "İSTANBUL");
+        FoundList.Report plain = titled("plain", "ISTANBUL");
+        assertEquals(Arrays.asList("dotted", "plain"), searchIn("istanbul", dotted, plain));
+        assertEquals(Arrays.asList("dotted", "plain"), searchIn("ıstanbul", dotted, plain));
+        assertEquals(Arrays.asList("a"), searchIn("isik", titled("a", "Işık")));
+        assertEquals(Arrays.asList("a"), searchIn("IŞIK", titled("a", "ışık")));
+    }
+
+    @Test
+    public void filter_turkishQueryFindsPlainText() {
+        assertEquals(Arrays.asList("a"), searchIn("Kütüphane", titled("a", "kutuphane")));
+    }
+
+    @Test
+    public void filter_removesOtherAccents() {
+        assertEquals(Arrays.asList("a"), searchIn("cafe", titled("a", "Café")));
+        assertEquals(Arrays.asList("a"), searchIn("CAFÉ", titled("a", "cafe")));
+        assertEquals(Arrays.asList("a"), searchIn("naive", titled("a", "naïve")));
+    }
+
+    @Test
+    public void filter_foldingDoesNotMatchDifferentWords() {
+        assertTrue(searchIn("kitap", titled("a", "Kütüphane")).isEmpty());
     }
 }
