@@ -43,7 +43,7 @@ public class LostFormViewModel extends ViewModel {
         }
     }
 
-    /** The screen showed the success message: clear the form choices and go back to idle. */
+    /** After a successful post: clear the form choices and go back to idle. */
     void finishSuccess() {
         categoryKey = "";
         eventDate = "";

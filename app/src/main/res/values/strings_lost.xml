@@ -5,6 +5,16 @@
     <string name="lost_signed_out">Sign in to report a lost item.</string>
     <string name="lost_sign_in">Sign in</string>
 
+    <!-- Lost list -->
+    <string name="lost_list_title">Lost items</string>
+    <string name="lost_list_scope">Lost items from the 50 most recent reports.</string>
+    <string name="lost_list_loading">Loading lost items…</string>
+    <string name="lost_list_waiting">Loading… If you are offline, lost items will appear when you reconnect.</string>
+    <string name="lost_list_empty">No lost items yet.</string>
+    <string name="lost_list_error">Could not load lost items. Check your connection and try again.</string>
+    <string name="lost_list_retry">Try again</string>
+    <string name="lost_add">Report lost item</string>
+
     <!-- Lost-report form -->
     <string name="lost_form_title">Report a lost item</string>
     <string name="lost_form_intro">Describe what you lost so other students can recognise it. Your email is not shown on the report.</string>
