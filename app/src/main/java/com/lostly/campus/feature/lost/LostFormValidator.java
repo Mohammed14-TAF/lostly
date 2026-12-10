@@ -2,18 +2,19 @@ package com.lostly.campus.feature.lost;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.lostly.campus.data.Categories;
 import java.time.LocalDate;
 
 /**
  * Checks each field of the lost-report form so the screen can show an error under the right field.
  *
- * The limits match the shared contract in docs/TEAM_PLAN.md and data/ItemDraft. ItemDraft.validate()
- * still runs before saving as the final check; this class only makes the errors friendlier.
+ * The limits match the shared contract in docs/TEAM_PLAN.md and data/ItemDraft, and the category must be
+ * one of the shared keys in data/Categories. ItemDraft.validate() still runs before saving as the final
+ * check; this class only makes the errors friendlier.
  */
 final class LostFormValidator {
     static final int TITLE_MAX = 100;
     static final int DESCRIPTION_MAX = 2000;
-    static final int CATEGORY_MAX = 50;
     static final int LOCATION_MAX = 120;
 
     enum Error { REQUIRED, TOO_LONG, INVALID_DATE, FUTURE_DATE }
@@ -39,7 +40,7 @@ final class LostFormValidator {
     private LostFormValidator() { }
 
     /**
-     * @param category  the stored category key, e.g. "keys"
+     * @param category  the stored category key from Categories.KEYS, e.g. "keys"
      * @param eventDate the stored date, e.g. "2026-12-06"
      * @param today     today's date on the phone; the item cannot be lost in the future
      */
@@ -49,7 +50,7 @@ final class LostFormValidator {
         return new Result(
                 text(title, TITLE_MAX),
                 text(description, DESCRIPTION_MAX),
-                text(category, CATEGORY_MAX),
+                Categories.isKnown(category) ? null : Error.REQUIRED, // the screen asks to choose one
                 text(location, LOCATION_MAX),
                 date(eventDate, today));
     }

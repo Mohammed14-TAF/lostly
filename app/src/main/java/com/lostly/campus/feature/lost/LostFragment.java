@@ -5,11 +5,11 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.firebase.auth.FirebaseAuth;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.databinding.FragmentLostBinding;
+import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.home.Tabs;
 
 /**
  * The Lost tab (Member 2). Shows a message when Firebase is missing or nobody is signed in;
@@ -26,8 +26,7 @@ public class LostFragment extends Fragment {
             showMessage(binding, getString(R.string.firebase_missing), false);
             return;
         }
-        // TODO(PR #7): use Session.isSignedIn(requireContext()) once it is merged into main.
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+        if (!Session.isSignedIn(requireContext())) {
             showMessage(binding, getString(R.string.lost_signed_out), true);
             return;
         }
@@ -48,13 +47,7 @@ public class LostFragment extends Fragment {
         binding.lostMessageAction.setVisibility(offerSignIn ? View.VISIBLE : View.GONE);
         if (offerSignIn) {
             binding.lostMessageAction.setText(R.string.lost_sign_in);
-            binding.lostMessageAction.setOnClickListener(v -> openAccountTab());
+            binding.lostMessageAction.setOnClickListener(v -> Tabs.open(this, R.id.nav_account));
         }
-    }
-
-    // TODO(PR #7): replace with Tabs.open(this, R.id.nav_account) once it is merged into main.
-    private void openAccountTab() {
-        BottomNavigationView navigation = requireActivity().findViewById(R.id.navigation);
-        if (navigation != null) navigation.setSelectedItemId(R.id.nav_account);
     }
 }

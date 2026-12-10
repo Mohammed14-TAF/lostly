@@ -15,10 +15,11 @@ import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.lostly.campus.R;
+import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentLostFormBinding;
+import com.lostly.campus.feature.home.ReportLabels;
 import java.time.LocalDate;
-import java.util.Arrays;
 
 /** Form for posting a lost report. Shown inside LostFragment once Firebase is ready and the user is signed in. */
 public class LostFormFragment extends Fragment {
@@ -26,8 +27,6 @@ public class LostFormFragment extends Fragment {
 
     private FragmentLostFormBinding binding;
     private LostFormViewModel model;
-    private String[] categoryKeys;
-    private String[] categoryLabels;
 
     public LostFormFragment() { super(R.layout.fragment_lost_form); }
 
@@ -35,12 +34,11 @@ public class LostFormFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         binding = FragmentLostFormBinding.bind(view);
         model = new ViewModelProvider(this).get(LostFormViewModel.class);
-        categoryKeys = getResources().getStringArray(R.array.lost_category_keys);
-        categoryLabels = getResources().getStringArray(R.array.lost_category_labels);
 
-        binding.lostCategoryInput.setSimpleItems(categoryLabels);
+        // The team's shared category list: the key is stored, the label is what the rest of the app shows.
+        binding.lostCategoryInput.setSimpleItems(categoryLabels());
         binding.lostCategoryInput.setOnItemClickListener((parent, item, position, id) -> {
-            model.setCategoryKey(categoryKeys[position]);
+            model.setCategoryKey(Categories.KEYS.get(position));
             binding.lostCategoryLayout.setError(null);
         });
         binding.lostDateInput.setOnClickListener(v -> openDatePicker());
@@ -69,7 +67,7 @@ public class LostFormFragment extends Fragment {
 
         binding.lostTitleLayout.setError(message(result.title, LostFormValidator.TITLE_MAX, R.string.lost_error_required));
         binding.lostDescriptionLayout.setError(message(result.description, LostFormValidator.DESCRIPTION_MAX, R.string.lost_error_required));
-        binding.lostCategoryLayout.setError(message(result.category, LostFormValidator.CATEGORY_MAX, R.string.lost_error_category));
+        binding.lostCategoryLayout.setError(message(result.category, 0, R.string.lost_error_category));
         binding.lostLocationLayout.setError(message(result.location, LostFormValidator.LOCATION_MAX, R.string.lost_error_required));
         binding.lostDateLayout.setError(message(result.eventDate, 0, R.string.lost_error_required));
         if (!result.isValid()) return;
@@ -108,8 +106,7 @@ public class LostFormFragment extends Fragment {
 
     /** Shows the category and date kept in the ViewModel. */
     private void showChoices() {
-        int index = Arrays.asList(categoryKeys).indexOf(model.categoryKey());
-        binding.lostCategoryInput.setText(index >= 0 ? categoryLabels[index] : "", false);
+        binding.lostCategoryInput.setText(ReportLabels.category(model.categoryKey()), false);
         String date = model.eventDate();
         binding.lostDateInput.setText(date.isEmpty() ? "" : LostDates.display(date, getResources().getConfiguration().getLocales().get(0)));
     }
@@ -156,6 +153,13 @@ public class LostFormFragment extends Fragment {
             case FUTURE_DATE: return getString(R.string.lost_error_future_date);
             default: return getString(requiredMessage);
         }
+    }
+
+    /** One label per key in Categories.KEYS, in the same order, so a list position maps back to its key. */
+    private static String[] categoryLabels() {
+        String[] labels = new String[Categories.KEYS.size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = ReportLabels.category(Categories.KEYS.get(i));
+        return labels;
     }
 
     private static String text(EditText input) {

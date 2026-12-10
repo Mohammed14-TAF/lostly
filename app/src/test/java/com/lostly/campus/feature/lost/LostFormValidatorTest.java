@@ -1,5 +1,6 @@
 package com.lostly.campus.feature.lost;
 
+import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
 import org.junit.Test;
 import java.time.LocalDate;
@@ -33,14 +34,27 @@ public class LostFormValidatorTest {
     }
 
     @Test public void enforcesSharedLengthLimits() {
-        LostFormValidator.Result tooLong = check(repeat('a', 101), repeat('b', 2001), repeat('c', 51), repeat('d', 121), "2026-12-05");
+        LostFormValidator.Result tooLong = check(repeat('a', 101), repeat('b', 2001), "keys", repeat('d', 121), "2026-12-05");
         assertEquals(LostFormValidator.Error.TOO_LONG, tooLong.title);
         assertEquals(LostFormValidator.Error.TOO_LONG, tooLong.description);
-        assertEquals(LostFormValidator.Error.TOO_LONG, tooLong.category);
+        assertNull(tooLong.category);
         assertEquals(LostFormValidator.Error.TOO_LONG, tooLong.location);
 
-        LostFormValidator.Result atLimit = check(repeat('a', 100), repeat('b', 2000), repeat('c', 50), repeat('d', 120), "2026-12-05");
+        LostFormValidator.Result atLimit = check(repeat('a', 100), repeat('b', 2000), "keys", repeat('d', 120), "2026-12-05");
         assertTrue(atLimit.isValid());
+    }
+
+    @Test public void acceptsEverySharedCategoryKey() {
+        for (String key : Categories.KEYS) {
+            assertNull(key, check("a", "b", key, "Gym", "2026-12-05").category);
+        }
+    }
+
+    @Test public void rejectsCategoriesOutsideTheSharedList() {
+        assertEquals(LostFormValidator.Error.REQUIRED, check("a", "b", "Keys", "Gym", "2026-12-05").category);
+        assertEquals(LostFormValidator.Error.REQUIRED, check("a", "b", " keys ", "Gym", "2026-12-05").category);
+        assertEquals(LostFormValidator.Error.REQUIRED, check("a", "b", "phones", "Gym", "2026-12-05").category);
+        assertEquals(LostFormValidator.Error.REQUIRED, check("a", "b", null, "Gym", "2026-12-05").category);
     }
 
     @Test public void countsLengthAfterTrimming() {
