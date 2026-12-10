@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text for the Lost tab (Member 2). Kept apart from strings.xml to avoid merge conflicts. -->
+<resources>
+    <!-- Lost tab: states before the form can be used -->
+    <string name="lost_signed_out">Sign in to report a lost item.</string>
+    <string name="lost_sign_in">Sign in</string>
+
+    <!-- Lost-report form -->
+    <string name="lost_form_title">Report a lost item</string>
+    <string name="lost_form_intro">Describe what you lost so other students can recognise it. Your email is not shown on the report.</string>
+    <string name="lost_field_title">What did you lose?</string>
+    <string name="lost_field_description">Description (colour, brand, marks)</string>
+    <string name="lost_field_category">Category</string>
+    <string name="lost_field_location">Where did you lose it?</string>
+    <string name="lost_field_date">When did you lose it?</string>
+    <string name="lost_date_picker_title">Date you lost it</string>
+    <string name="lost_save">Post report</string>
+
+    <!-- Form results -->
+    <string name="lost_posting">Posting… If you are offline, it will be sent when you reconnect.</string>
+    <string name="lost_posted">Your lost report was posted.</string>
+    <string name="lost_post_failed">Could not post your report. Check your connection and try again.</string>
+
+    <!-- Field errors -->
+    <string name="lost_error_required">This field is required.</string>
+    <string name="lost_error_category">Choose a category.</string>
+    <string name="lost_error_too_long">Too long. Maximum length: %1$d.</string>
+    <string name="lost_error_invalid_date">Choose a valid date.</string>
+    <string name="lost_error_future_date">The date cannot be in the future.</string>
+</resources>
