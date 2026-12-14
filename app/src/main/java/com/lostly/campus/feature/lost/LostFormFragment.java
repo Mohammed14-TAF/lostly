@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.lostly.campus.R;
 import com.lostly.campus.data.Categories;
@@ -21,8 +20,13 @@ import com.lostly.campus.databinding.FragmentLostFormBinding;
 import com.lostly.campus.feature.home.ReportLabels;
 import java.time.LocalDate;
 
-/** Form for posting a lost report. Shown inside LostFragment once Firebase is ready and the user is signed in. */
+/**
+ * Form for posting a lost report. Opened on top of LostListFragment (inside LostFragment);
+ * after a successful post it sends {@link #RESULT_POSTED} and closes.
+ */
 public class LostFormFragment extends Fragment {
+    /** Fragment result sent to the Lost list after a report is posted. */
+    static final String RESULT_POSTED = "lost_posted";
     private static final String DATE_PICKER_TAG = "lost_date_picker";
 
     private FragmentLostFormBinding binding;
@@ -88,15 +92,11 @@ public class LostFormFragment extends Fragment {
         if (busy) {
             binding.lostFormStatus.setText(R.string.lost_posting);
         } else if (status == LostFormViewModel.Status.SUCCESS) {
-            binding.lostFormStatus.setText(null);
-            Snackbar.make(binding.getRoot(), R.string.lost_posted, Snackbar.LENGTH_LONG)
-                    .setAnchorView(requireActivity().findViewById(R.id.navigation)) // above the bottom tabs
-                    .show();
-            binding.lostTitleInput.setText(null);
-            binding.lostDescriptionInput.setText(null);
-            binding.lostLocationInput.setText(null);
-            model.finishSuccess(); // clears category and date, then renders IDLE
-            showChoices();
+            // Back to IDLE first, so SUCCESS is not handled again (for example after rotation).
+            model.finishSuccess();
+            // Close the form; the list shows "posted" and the new report at the top.
+            getParentFragmentManager().setFragmentResult(RESULT_POSTED, Bundle.EMPTY);
+            getParentFragmentManager().popBackStack();
         } else if (status == LostFormViewModel.Status.ERROR) {
             binding.lostFormStatus.setText(R.string.lost_post_failed); // the typed text stays for a retry
         } else {
