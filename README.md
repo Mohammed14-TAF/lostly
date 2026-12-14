@@ -118,7 +118,7 @@ npx firebase emulators:exec --config ../../firebase.json --project demo-lostly -
 
 ## Free-plan limits
 
-Firebase stays on the free Spark plan with no billing account. Use only email/password login and Firestore — no Cloud Storage (photos), Cloud Functions or phone/SMS login. Category icons replace photos for now. Free quotas apply; going over can pause requests until they reset. Contact by email is a later opt-in feature — don't show account emails automatically.
+Firebase stays on the free Spark plan with no billing account. Use only email/password login and Firestore — no Cloud Storage (photos), Cloud Functions or phone/SMS login. Category icons replace photos for now. Free quotas apply; going over can pause requests until they reset. Contact by email is opt-in: a reporter can share their verified account email in the optional `contactEmail` field — never show account emails automatically.
 
 ## License
 

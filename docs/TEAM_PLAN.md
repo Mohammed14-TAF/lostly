@@ -23,8 +23,9 @@ Firestore collection: `items`. Document ID is the report ID, not a duplicated fi
 | eventDate | Real calendar date, `YYYY-MM-DD`, validated by app |
 | status | `open` or `returned`; creation starts open |
 | createdAt | Server timestamp, immutable |
+| contactEmail | Optional, opt-in. Set only by `ItemRepository` from the verified account email (rules require it to equal the token email and `email_verified`); the owner can remove it at any time. Absent means no email is shared |
 
-Do not add fields independently: agree on the model and update validation, rules, and tests in the same PR. The current rules enforce date formatting; real calendar validity is checked in Java. There is no photo storage. Contact/email sharing needs an explicit opt-in design and rules update before implementation; do not expose account emails automatically.
+Do not add fields independently: agree on the model and update validation, rules, and tests in the same PR. The current rules enforce date formatting; real calendar validity is checked in Java. There is no photo storage. Email sharing is opt-in through `contactEmail`; never expose account emails automatically. Use `create(draft, true)` or `setEmailShared(id, share)`; `update(id, draft)` never touches `contactEmail`.
 
 `ItemRepository.latest()` returns at most 50 recent reports. For the first demo, filter that bounded set locally and label the scope. Full-history search and pagination are later tasks. Remove Firestore snapshot listeners when screens stop; avoid unbounded listeners and repeated full queries.
 
