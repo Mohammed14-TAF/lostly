@@ -1,7 +1,7 @@
 import { before, after, beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, deleteField, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 let env;
 before(async () => {
@@ -47,6 +47,34 @@ test('invalid fields and status are rejected', async () => {
   await assertFails(setDoc(ref('alice'), { ...item(), status: 'returned' }));
   await assertFails(setDoc(ref('alice'), { ...item(), admin: true }));
   await assertFails(setDoc(ref('alice'), { ...item(), eventDate: 'yesterday' }));
+});
+const mail = (uid, email, verified = true) =>
+  doc(env.authenticatedContext(uid, { email, email_verified: verified }).firestore(), 'items/report');
+test('owner with a verified email can create a report with their own contactEmail', async () => {
+  await assertSucceeds(setDoc(mail('alice', 'alice@example.com'), { ...item(), contactEmail: 'alice@example.com' }));
+  await assertSucceeds(getDoc(ref('bob')));
+});
+test('contactEmail must be the owner\'s own verified email on create', async () => {
+  await assertFails(setDoc(mail('alice', 'alice@example.com'), { ...item(), contactEmail: 'bob@example.com' }));
+  await assertFails(setDoc(mail('alice', 'alice@example.com', false), { ...item(), contactEmail: 'alice@example.com' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactEmail: 'alice@example.com' }));
+});
+test('owner can add contactEmail later and remove it again', async () => {
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: 'alice@example.com' }));
+  await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'), { title: 'Blue notebook' }));
+  await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: deleteField() }));
+});
+test('owner cannot add contactEmail with an unverified or different email', async () => {
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertFails(updateDoc(mail('alice', 'alice@example.com', false), { contactEmail: 'alice@example.com' }));
+  await assertFails(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: 'bob@example.com' }));
+});
+test('other users cannot add or remove contactEmail on someone else\'s report', async () => {
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertFails(updateDoc(mail('bob', 'bob@example.com'), { contactEmail: 'bob@example.com' }));
+  await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: 'alice@example.com' }));
+  await assertFails(updateDoc(mail('bob', 'bob@example.com'), { contactEmail: deleteField() }));
 });
 test('unreviewed collections remain private', async () => {
   const profile = doc(env.authenticatedContext('alice').firestore(), 'users/alice');
