@@ -15,6 +15,20 @@
     <string name="lost_list_retry">Try again</string>
     <string name="lost_add">Report lost item</string>
 
+    <!-- Owner buttons on a card. The longer texts are read by TalkBack; %1$s is the report title. -->
+    <string name="lost_edit">Edit</string>
+    <string name="lost_edit_report">Edit %1$s</string>
+    <string name="lost_delete">Delete</string>
+    <string name="lost_delete_report">Delete %1$s</string>
+
+    <!-- Deleting a report -->
+    <string name="lost_delete_title">Delete this report?</string>
+    <string name="lost_delete_message">“%1$s” will be removed for everyone. This cannot be undone.</string>
+    <string name="lost_delete_cancel">Cancel</string>
+    <string name="lost_deleting">Deleting… If you are offline, it will finish when you reconnect.</string>
+    <string name="lost_deleted">Your lost report was deleted.</string>
+    <string name="lost_delete_failed">Could not delete your report. Check your connection and try again.</string>
+
     <!-- Lost-report form -->
     <string name="lost_form_title">Report a lost item</string>
     <string name="lost_form_intro">Describe what you lost so other students can recognise it. Your email is not shown on the report.</string>
@@ -26,10 +40,18 @@
     <string name="lost_date_picker_title">Date you lost it</string>
     <string name="lost_save">Post report</string>
 
+    <!-- The same form when editing a report -->
+    <string name="lost_edit_title">Edit lost report</string>
+    <string name="lost_edit_intro">Change what you need, then save. Everyone will see the updated report.</string>
+    <string name="lost_edit_save">Save changes</string>
+
     <!-- Form results -->
     <string name="lost_posting">Posting… If you are offline, it will be sent when you reconnect.</string>
     <string name="lost_posted">Your lost report was posted.</string>
     <string name="lost_post_failed">Could not post your report. Check your connection and try again.</string>
+    <string name="lost_updating">Saving… If you are offline, your changes will be sent when you reconnect.</string>
+    <string name="lost_updated">Your lost report was updated.</string>
+    <string name="lost_update_failed">Could not save your changes. Check your connection and try again.</string>
 
     <!-- Field errors -->
     <string name="lost_error_required">This field is required.</string>

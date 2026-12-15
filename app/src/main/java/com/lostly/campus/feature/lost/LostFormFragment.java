@@ -21,23 +21,57 @@ import com.lostly.campus.feature.home.ReportLabels;
 import java.time.LocalDate;
 
 /**
- * Form for posting a lost report. Opened on top of LostListFragment (inside LostFragment);
- * after a successful post it sends {@link #RESULT_POSTED} and closes.
+ * Form for posting a lost report, or for editing one when created with {@link #edit}. Opened on top of
+ * LostListFragment (inside LostFragment); after a successful save it sends {@link #RESULT_POSTED} or
+ * {@link #RESULT_UPDATED} and closes.
  */
 public class LostFormFragment extends Fragment {
     /** Fragment result sent to the Lost list after a report is posted. */
     static final String RESULT_POSTED = "lost_posted";
+    /** Fragment result sent to the Lost list after changes to a report are saved. */
+    static final String RESULT_UPDATED = "lost_updated";
+    private static final String ARG_ID = "id";
+    private static final String ARG_TITLE = "title";
+    private static final String ARG_DESCRIPTION = "description";
+    private static final String ARG_CATEGORY = "category";
+    private static final String ARG_LOCATION = "location";
+    private static final String ARG_DATE = "eventDate";
     private static final String DATE_PICKER_TAG = "lost_date_picker";
 
     private FragmentLostFormBinding binding;
     private LostFormViewModel model;
+    /** The report being edited, or null when posting a new one. */
+    @Nullable private String reportId;
 
     public LostFormFragment() { super(R.layout.fragment_lost_form); }
+
+    /** The form in edit mode, filled with the report's current values. Offer it only to the report's owner. */
+    @NonNull
+    static LostFormFragment edit(@NonNull LostReport report) {
+        Bundle arguments = new Bundle();
+        arguments.putString(ARG_ID, report.id);
+        arguments.putString(ARG_TITLE, report.title);
+        arguments.putString(ARG_DESCRIPTION, report.description);
+        arguments.putString(ARG_CATEGORY, report.editableCategory());
+        arguments.putString(ARG_LOCATION, report.location);
+        arguments.putString(ARG_DATE, report.editableDate());
+        LostFormFragment form = new LostFormFragment();
+        form.setArguments(arguments);
+        return form;
+    }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         binding = FragmentLostFormBinding.bind(view);
         model = new ViewModelProvider(this).get(LostFormViewModel.class);
+        reportId = getArguments() == null ? null : getArguments().getString(ARG_ID);
+        if (reportId != null) {
+            binding.lostFormTitle.setText(R.string.lost_edit_title);
+            binding.lostFormIntro.setText(R.string.lost_edit_intro);
+            binding.lostSave.setText(R.string.lost_edit_save);
+            // Only the first time: after rotation the fields already hold the user's changes.
+            if (state == null) fillIn(requireArguments());
+        }
 
         // The team's shared category list: the key is stored, the label is what the rest of the app shows.
         binding.lostCategoryInput.setSimpleItems(categoryLabels());
@@ -62,6 +96,14 @@ public class LostFormFragment extends Fragment {
         binding = null;
     }
 
+    private void fillIn(Bundle report) {
+        binding.lostTitleInput.setText(report.getString(ARG_TITLE));
+        binding.lostDescriptionInput.setText(report.getString(ARG_DESCRIPTION));
+        binding.lostLocationInput.setText(report.getString(ARG_LOCATION));
+        model.setCategoryKey(report.getString(ARG_CATEGORY, ""));
+        model.setEventDate(report.getString(ARG_DATE, ""));
+    }
+
     private void submit() {
         String title = text(binding.lostTitleInput);
         String description = text(binding.lostDescriptionInput);
@@ -76,10 +118,13 @@ public class LostFormFragment extends Fragment {
         binding.lostDateLayout.setError(message(result.eventDate, 0, R.string.lost_error_required));
         if (!result.isValid()) return;
 
-        model.post(new ItemDraft("lost", title, description, model.categoryKey(), location, model.eventDate()));
+        ItemDraft draft = new ItemDraft("lost", title, description, model.categoryKey(), location, model.eventDate());
+        if (reportId == null) model.post(draft);
+        else model.update(reportId, draft);
     }
 
     private void render(LostFormViewModel.Status status) {
+        boolean editing = reportId != null;
         boolean busy = status == LostFormViewModel.Status.WORKING;
         binding.lostSave.setEnabled(!busy);
         binding.lostProgress.setVisibility(busy ? View.VISIBLE : View.GONE);
@@ -90,15 +135,16 @@ public class LostFormFragment extends Fragment {
         binding.lostDateInput.setEnabled(!busy);
 
         if (busy) {
-            binding.lostFormStatus.setText(R.string.lost_posting);
+            binding.lostFormStatus.setText(editing ? R.string.lost_updating : R.string.lost_posting);
         } else if (status == LostFormViewModel.Status.SUCCESS) {
             // Back to IDLE first, so SUCCESS is not handled again (for example after rotation).
             model.finishSuccess();
-            // Close the form; the list shows "posted" and the new report at the top.
-            getParentFragmentManager().setFragmentResult(RESULT_POSTED, Bundle.EMPTY);
+            // Close the form; the list shows "posted" or "updated", and the saved report.
+            getParentFragmentManager().setFragmentResult(editing ? RESULT_UPDATED : RESULT_POSTED, Bundle.EMPTY);
             getParentFragmentManager().popBackStack();
         } else if (status == LostFormViewModel.Status.ERROR) {
-            binding.lostFormStatus.setText(R.string.lost_post_failed); // the typed text stays for a retry
+            // The typed text stays for a retry.
+            binding.lostFormStatus.setText(editing ? R.string.lost_update_failed : R.string.lost_post_failed);
         } else {
             binding.lostFormStatus.setText(null);
         }

@@ -2,6 +2,7 @@ package com.lostly.campus.feature.lost;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.lostly.campus.data.Categories;
 import com.lostly.campus.feature.home.ReportLabels;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,6 +17,8 @@ import java.util.Objects;
  */
 public final class LostReport {
     @NonNull public final String id;
+    /** Firebase UID of the student who posted the report. */
+    @Nullable public final String ownerId;
     @Nullable public final String type;
     @Nullable public final String title;
     @Nullable public final String description;
@@ -23,9 +26,11 @@ public final class LostReport {
     @Nullable public final String location;
     @Nullable public final String eventDate;
 
-    LostReport(@NonNull String id, @Nullable String type, @Nullable String title, @Nullable String description,
-               @Nullable String category, @Nullable String location, @Nullable String eventDate) {
+    LostReport(@NonNull String id, @Nullable String ownerId, @Nullable String type, @Nullable String title,
+               @Nullable String description, @Nullable String category, @Nullable String location,
+               @Nullable String eventDate) {
         this.id = id;
+        this.ownerId = ownerId;
         this.type = type;
         this.title = title;
         this.description = description;
@@ -38,6 +43,7 @@ public final class LostReport {
     @NonNull
     public static LostReport from(@NonNull String id, @Nullable Map<String, Object> fields) {
         return new LostReport(id,
+                text(fields, "ownerId"),
                 text(fields, "type"),
                 text(fields, "title"),
                 text(fields, "description"),
@@ -60,6 +66,26 @@ public final class LostReport {
         return lost;
     }
 
+    /**
+     * True when this user posted the report, so the list may offer Edit and Delete. A missing owner or
+     * a missing user never matches. The Firestore rules check the owner again on every write.
+     */
+    public boolean isOwnedBy(@Nullable String uid) {
+        return uid != null && !uid.isEmpty() && uid.equals(ownerId);
+    }
+
+    /** The category for the edit form, or "" when it is not a shared key, so the owner must choose one. */
+    @NonNull
+    String editableCategory() {
+        return Categories.isKnown(category) ? category : "";
+    }
+
+    /** The date for the edit form, or "" when it is not a real date (the date picker cannot open on it). */
+    @NonNull
+    String editableDate() {
+        return LostDates.parse(eventDate) == null ? "" : eventDate;
+    }
+
     /** The details line of a card: "Bags · Library · 5 Dec 2026". Empty parts are left out. */
     @NonNull
     public String details(@NonNull Locale locale) {
@@ -80,6 +106,7 @@ public final class LostReport {
         if (!(other instanceof LostReport)) return false;
         LostReport that = (LostReport) other;
         return id.equals(that.id)
+                && Objects.equals(ownerId, that.ownerId)
                 && Objects.equals(type, that.type)
                 && Objects.equals(title, that.title)
                 && Objects.equals(description, that.description)
@@ -90,6 +117,6 @@ public final class LostReport {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, type, title, description, category, location, eventDate);
+        return Objects.hash(id, ownerId, type, title, description, category, location, eventDate);
     }
 }

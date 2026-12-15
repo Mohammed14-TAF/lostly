@@ -4,17 +4,21 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentLostListBinding;
+import com.lostly.campus.feature.account.Session;
 
 /**
  * The Lost tab's first screen: lost reports among the 50 newest reports, with loading, waiting,
- * empty and error states. The "Report lost item" button opens the form on top of the list.
+ * empty and error states. The "Report lost item" button opens the form on top of the list, and the
+ * signed-in user's own reports have Edit (the same form, filled in) and Delete (after a question).
  */
 public class LostListFragment extends Fragment {
     private FragmentLostListBinding binding;
@@ -27,7 +31,19 @@ public class LostListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         binding = FragmentLostListBinding.bind(view);
         model = new ViewModelProvider(this).get(LostListViewModel.class);
-        LostReportAdapter cards = new LostReportAdapter();
+        FirebaseUser user = Session.currentUser(requireContext());
+        String uid = user == null ? null : user.getUid();
+        LostReportAdapter cards = new LostReportAdapter(uid, new LostReportAdapter.OwnerActions() {
+            @Override
+            public void onEdit(@NonNull LostReport report) {
+                openForm(LostFormFragment.edit(report));
+            }
+
+            @Override
+            public void onDelete(@NonNull LostReport report) {
+                LostDeleteDialog.show(getChildFragmentManager(), report);
+            }
+        });
         adapter = cards;
         binding.lostList.setAdapter(cards);
         cards.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
@@ -42,16 +58,22 @@ public class LostListFragment extends Fragment {
             }
         });
 
-        binding.lostAdd.setOnClickListener(v -> openForm());
+        binding.lostAdd.setOnClickListener(v -> openForm(new LostFormFragment()));
         binding.lostRetry.setOnClickListener(v -> model.retry());
 
-        // The form sends this after a successful post, then closes; it arrives once the list is back on screen.
+        // The form sends one of these after a successful save, then closes; it arrives once the list is back on screen.
         getParentFragmentManager().setFragmentResultListener(LostFormFragment.RESULT_POSTED, getViewLifecycleOwner(),
-                (key, result) -> Snackbar.make(binding.getRoot(), R.string.lost_posted, Snackbar.LENGTH_LONG)
-                        .setAnchorView(binding.lostAdd) // above the button, not over it
-                        .show());
+                (key, result) -> showMessage(R.string.lost_posted, Snackbar.LENGTH_LONG));
+        getParentFragmentManager().setFragmentResultListener(LostFormFragment.RESULT_UPDATED, getViewLifecycleOwner(),
+                (key, result) -> showMessage(R.string.lost_updated, Snackbar.LENGTH_LONG));
+        getChildFragmentManager().setFragmentResultListener(LostDeleteDialog.RESULT_CONFIRMED, getViewLifecycleOwner(),
+                (key, result) -> {
+                    String reportId = result.getString(LostDeleteDialog.REPORT_ID);
+                    if (reportId != null) model.delete(reportId);
+                });
 
         model.reports().observe(getViewLifecycleOwner(), this::render);
+        model.deleteStatus().observe(getViewLifecycleOwner(), this::renderDelete);
     }
 
     @Override
@@ -62,13 +84,37 @@ public class LostListFragment extends Fragment {
         super.onDestroyView();
     }
 
-    private void openForm() {
+    private void openForm(LostFormFragment form) {
         // Back (see LostFragment) closes the form and shows this list again.
         getParentFragmentManager().beginTransaction()
                 .setReorderingAllowed(true)
-                .replace(getId(), new LostFormFragment())
+                .replace(getId(), form)
                 .addToBackStack(null)
                 .commit();
+    }
+
+    private void renderDelete(LostListViewModel.DeleteStatus status) {
+        switch (status) {
+            case WORKING:
+                // Stays until the server answers: offline, that is when the phone reconnects.
+                showMessage(R.string.lost_deleting, Snackbar.LENGTH_INDEFINITE);
+                break;
+            case DELETED:
+                showMessage(R.string.lost_deleted, Snackbar.LENGTH_LONG);
+                model.deleteResultShown();
+                break;
+            case FAILED:
+                showMessage(R.string.lost_delete_failed, Snackbar.LENGTH_LONG);
+                model.deleteResultShown();
+                break;
+            default: // IDLE: leave the last message until it times out
+        }
+    }
+
+    private void showMessage(@StringRes int message, int duration) {
+        Snackbar.make(binding.getRoot(), message, duration)
+                .setAnchorView(binding.lostAdd) // above the button, not over it
+                .show();
     }
 
     private void render(LostListState state) {
