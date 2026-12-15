@@ -1,5 +1,6 @@
 package com.lostly.campus.feature.found;
 
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -12,10 +13,13 @@ public class FoundViewModel extends ViewModel {
 
     private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
     private boolean clearFormPending;
+    @Nullable private String failureMessage;
 
     /** Picked values that are not plain text, kept here so rotation does not lose them. */
     String categoryKey = "";
     String eventDate = "";
+    /** The "Show my email" checkbox; unticked by default. */
+    boolean shareEmail;
 
     /** Browse filters: search text, category key ("" = all) and the returned-items switch. Kept across rotation. */
     String searchQuery = "";
@@ -45,19 +49,21 @@ public class FoundViewModel extends ViewModel {
         if (isBrowsing() != value) browsing.setValue(value);
     }
 
-    /** Saves an already-validated draft. Does nothing while a save is running. */
+    /** Saves an already-validated draft, sharing the email if {@link #shareEmail} is ticked. Does nothing while a save is running. */
     public void submit(ItemDraft draft) {
         if (isSaving()) return;
+        failureMessage = null;
         status.setValue(Status.SAVING);
         try {
-            new ItemRepository().create(draft).addOnCompleteListener(result -> {
+            new ItemRepository().create(draft, shareEmail).addOnCompleteListener(result -> {
                 if (result.isSuccessful()) {
                     categoryKey = "";
                     eventDate = "";
+                    shareEmail = false;
                     clearFormPending = true;
                     status.setValue(Status.SAVED);
                 } else {
-                    status.setValue(Status.FAILED);
+                    fail(result.getException());
                 }
             });
         } catch (IllegalStateException signedOut) {
@@ -66,6 +72,16 @@ public class FoundViewModel extends ViewModel {
             status.setValue(Status.FAILED);
         }
     }
+
+    /** Marks the save as failed; an IllegalStateException keeps its message (e.g. "Verify your email before sharing it."). */
+    private void fail(@Nullable Exception error) {
+        failureMessage = error instanceof IllegalStateException ? error.getMessage() : null;
+        status.setValue(Status.FAILED);
+    }
+
+    /** Why the last save failed, when the repository said so; null means "show the general error". */
+    @Nullable
+    String failureMessage() { return failureMessage; }
 
     /** True once after a successful save, so the form is cleared only once (not again after rotation). */
     boolean takeClearForm() {

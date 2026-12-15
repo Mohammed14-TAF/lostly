@@ -27,9 +27,13 @@ public final class FoundList {
         public final String location;
         public final String eventDate;
         public final String status;
+        /** Firebase UID of the person who posted it. */
+        public final String ownerId;
+        /** The email the owner chose to share; null when not shared. */
+        public final String contactEmail;
 
         public Report(String id, String type, String title, String description, String category,
-                      String location, String eventDate, String status) {
+                      String location, String eventDate, String status, String ownerId, String contactEmail) {
             this.id = id;
             this.type = type;
             this.title = title;
@@ -38,6 +42,8 @@ public final class FoundList {
             this.location = location;
             this.eventDate = eventDate;
             this.status = status;
+            this.ownerId = ownerId;
+            this.contactEmail = contactEmail;
         }
     }
 
