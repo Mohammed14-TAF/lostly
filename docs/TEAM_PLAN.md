@@ -46,6 +46,21 @@ Do not add fields independently: agree on the model and update validation, rules
 - **Categories:** use `Categories.KEYS` (package `data`) for every category picker and filter, and `Categories.isKnown(key)` to check input. It is the one agreed list; change it only after the team agrees.
 - Put your own screen text in your own file (`strings_lost.xml`, `strings_found.xml`), like `strings_account.xml`, so `strings.xml` never causes merge conflicts.
 
+## Local database (Room / SQLite)
+
+The phone also keeps a local SQLite database through Room, in `data/local` (owned by Member 1). Firestore stays the shared source of reports; Room holds a read copy plus per-phone data, so we can use SQL joins and show lists offline. It is free and needs no Firebase change.
+
+| Table | Columns | Links |
+| --- | --- | --- |
+| `categories` | `key` (PK), `name_en`, `name_tr`, `name_ar`, `icon`, `sort_order` | filled from `Categories.KEYS` every time the database opens |
+| `reports` | `id` (PK = Firestore id), `owner_id`, `type`, `title`, `description`, `category_key`, `location`, `event_date`, `status`, `created_at` | `category_key` → `categories.key`; unknown categories are stored as `other` |
+| `saved_reports` | `report_id` (PK), `saved_at`, `note` | `report_id` → `reports.id`, deleted with the report |
+| `search_history` | `id` (PK), `query`, `category_key`, `searched_at` | `category_key` → `categories.key`, set to null if the category goes |
+
+- Get the database with `LostlyDatabase.get(context)`; run writes on `LostlyDatabase.WRITE_EXECUTOR`, never on the main thread. Queries that return `LiveData` can be observed from a screen.
+- New queries go in a DAO interface in `data/local` (for example `SavedReportDao`), added to `LostlyDatabase` with one abstract getter. Ask Member 1 before changing a table: that needs a new database `version` and a Migration.
+- Never store `contactEmail` or other account data locally. Clear saved reports and search history on sign-out.
+
 ## Branches and review
 
 One branch per small task, based on current `main`: `feature/login-validation`, `feature/lost-form`, `feature/found-list`. The starter is merged into `main`. Do not create long-lived personal copies of the application.
