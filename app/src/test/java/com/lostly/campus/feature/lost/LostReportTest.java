@@ -1,10 +1,12 @@
 package com.lostly.campus.feature.lost;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.lostly.campus.data.Categories;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -35,6 +37,7 @@ public class LostReportTest {
         LostReport report = report("doc-1", "lost");
 
         assertEquals("doc-1", report.id);
+        assertEquals("user-a", report.ownerId);
         assertEquals("lost", report.type);
         assertEquals("Blue backpack", report.title);
         assertEquals("Has a sticker on the front", report.description);
@@ -51,6 +54,7 @@ public class LostReportTest {
         LostReport report = LostReport.from("doc-1", fields);
 
         assertEquals("lost", report.type);
+        assertNull(report.ownerId);
         assertNull(report.title);
         assertNull(report.description);
         assertNull(report.category);
@@ -116,6 +120,75 @@ public class LostReportTest {
         assertTrue(LostReport.onlyLost(null).isEmpty());
     }
 
+    private static LostReport reportWith(String key, Object value) {
+        Map<String, Object> fields = fields("lost");
+        fields.put(key, value);
+        return LostReport.from("a", fields);
+    }
+
+    @Test
+    public void isOwnedBy_onlyTheUserWhoPostedIt() {
+        LostReport report = report("a", "lost"); // posted by user-a
+
+        assertTrue(report.isOwnedBy("user-a"));
+        assertFalse(report.isOwnedBy("user-b"));
+    }
+
+    @Test
+    public void isOwnedBy_needsTheExactUid() {
+        LostReport report = report("a", "lost");
+
+        assertFalse(report.isOwnedBy("USER-A"));
+        assertFalse(report.isOwnedBy(" user-a "));
+        assertFalse(report.isOwnedBy("user"));
+        assertFalse(report.isOwnedBy("user-a1"));
+    }
+
+    @Test
+    public void isOwnedBy_nobodyWhenSignedOut() {
+        assertFalse(report("a", "lost").isOwnedBy(null));
+        assertFalse(report("a", "lost").isOwnedBy(""));
+    }
+
+    @Test
+    public void isOwnedBy_nobodyWhenTheOwnerIsMissing() {
+        LostReport noFields = LostReport.from("a", null);
+        assertFalse(noFields.isOwnedBy("user-a"));
+        assertFalse(noFields.isOwnedBy(null)); // a missing owner and a missing user must not match
+        assertFalse(noFields.isOwnedBy(""));
+
+        assertFalse(reportWith("ownerId", "").isOwnedBy(""));
+        assertFalse(reportWith("ownerId", 42L).isOwnedBy("42"));
+    }
+
+    @Test
+    public void editableCategory_keepsSharedKeys() {
+        for (String key : Categories.KEYS) {
+            assertEquals(key, reportWith("category", key).editableCategory());
+        }
+    }
+
+    @Test
+    public void editableCategory_emptyWhenTheOwnerMustChooseAgain() {
+        assertEquals("", reportWith("category", "Phone").editableCategory());
+        assertEquals("", reportWith("category", "").editableCategory());
+        assertEquals("", reportWith("category", null).editableCategory());
+    }
+
+    @Test
+    public void editableDate_keepsRealDates() {
+        assertEquals("2026-12-05", report("a", "lost").editableDate());
+        assertEquals("2024-02-29", reportWith("eventDate", "2024-02-29").editableDate());
+    }
+
+    @Test
+    public void editableDate_emptyWhenThePickerCouldNotOpenOnIt() {
+        assertEquals("", reportWith("eventDate", "2026-02-30").editableDate()); // the rules only check the format
+        assertEquals("", reportWith("eventDate", "05/12/2026").editableDate());
+        assertEquals("", reportWith("eventDate", "").editableDate());
+        assertEquals("", reportWith("eventDate", null).editableDate());
+    }
+
     @Test
     public void details_joinsCategoryLocationAndDate() {
         assertEquals("Bags · Library · 5 Dec 2026", report("a", "lost").details(Locale.ENGLISH));
@@ -142,7 +215,7 @@ public class LostReportTest {
     @Test
     public void equals_anyChangedFieldIsNotEqual() {
         LostReport original = report("a", "lost");
-        String[] keys = {"type", "title", "description", "category", "location", "eventDate"};
+        String[] keys = {"ownerId", "type", "title", "description", "category", "location", "eventDate"};
         for (String key : keys) {
             Map<String, Object> changed = fields("lost");
             changed.put(key, "changed");

@@ -3,39 +3,60 @@ package com.lostly.campus.feature.lost;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
+import com.google.android.gms.tasks.Task;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.data.ItemRepository;
+import java.util.function.Supplier;
 
-/** Posts a lost report and remembers the form choices (category, date) across screen rotation. */
+/**
+ * Posts or updates a lost report and remembers the form choices (category, date). They are kept in
+ * SavedStateHandle, so they also come back when Android closes the app in the background, like the typed text.
+ */
 public class LostFormViewModel extends ViewModel {
     public enum Status { IDLE, WORKING, SUCCESS, ERROR }
 
+    private static final String CATEGORY = "chosen_category";
+    private static final String DATE = "chosen_date";
+
     private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
-    private String categoryKey = "";
-    private String eventDate = "";
+    private final SavedStateHandle choices;
 
     /**
-     * Created only when posting. ItemRepository connects to Firestore as soon as it is built,
+     * Created only when saving. ItemRepository connects to Firestore as soon as it is built,
      * which crashes when Firebase is not configured, so never create it up front.
      */
     private ItemRepository repository;
 
+    public LostFormViewModel(@NonNull SavedStateHandle choices) {
+        this.choices = choices;
+    }
+
     @NonNull LiveData<Status> status() { return status; }
 
-    @NonNull String categoryKey() { return categoryKey; }
-    void setCategoryKey(@NonNull String key) { categoryKey = key; }
+    @NonNull String categoryKey() { return choice(CATEGORY); }
+    void setCategoryKey(@NonNull String key) { choices.set(CATEGORY, key); }
 
-    @NonNull String eventDate() { return eventDate; }
-    void setEventDate(@NonNull String date) { eventDate = date; }
+    @NonNull String eventDate() { return choice(DATE); }
+    void setEventDate(@NonNull String date) { choices.set(DATE, date); }
 
     /** Call only when Firebase is configured and someone is signed in (LostFragment checks both). */
     void post(@NonNull ItemDraft draft) {
+        save(() -> repository.create(draft));
+    }
+
+    /** Saves changes to a report the signed-in user owns; the Firestore rules reject anyone else. */
+    void update(@NonNull String reportId, @NonNull ItemDraft draft) {
+        save(() -> repository.update(reportId, draft));
+    }
+
+    private void save(Supplier<Task<?>> write) {
         if (status.getValue() == Status.WORKING) return;
         status.setValue(Status.WORKING);
         try {
             if (repository == null) repository = new ItemRepository();
-            repository.create(draft).addOnCompleteListener(task ->
+            write.get().addOnCompleteListener(task ->
                     status.setValue(task.isSuccessful() ? Status.SUCCESS : Status.ERROR));
         } catch (RuntimeException error) {
             // Signed out meanwhile, or the draft failed the shared ItemDraft checks.
@@ -43,10 +64,16 @@ public class LostFormViewModel extends ViewModel {
         }
     }
 
-    /** After a successful post: clear the form choices and go back to idle. */
+    /** After a successful save: clear the form choices and go back to idle. */
     void finishSuccess() {
-        categoryKey = "";
-        eventDate = "";
+        setCategoryKey("");
+        setEventDate("");
         status.setValue(Status.IDLE);
+    }
+
+    @NonNull
+    private String choice(String key) {
+        String value = choices.get(key);
+        return value == null ? "" : value;
     }
 }
