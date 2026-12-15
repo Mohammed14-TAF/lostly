@@ -21,12 +21,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** "Report found item": the form with category, date picker, submit and error messages. */
+/** "Report found item": the form with category, date picker, email opt-in, submit and error messages. */
 public class FoundFormFragment extends Fragment {
     private static final String DATE_PICKER_TAG = "found_date_picker";
 
     private FragmentFoundFormBinding binding;
     private FoundViewModel viewModel;
+    private FoundShareEmailOption shareEmail;
 
     public FoundFormFragment() { super(R.layout.fragment_found_form); }
 
@@ -37,6 +38,7 @@ public class FoundFormFragment extends Fragment {
 
         setUpCategory();
         setUpDate();
+        shareEmail = new FoundShareEmailOption(this, binding, viewModel);
         binding.submit.setOnClickListener(v -> submit());
         viewModel.status().observe(getViewLifecycleOwner(), this::render);
     }
@@ -170,7 +172,8 @@ public class FoundFormFragment extends Fragment {
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED: showSaved(); break;
-            case FAILED: binding.status.setText(R.string.found_failed); break;
+            case FAILED: binding.status.setText(viewModel.failureMessage() != null
+                    ? viewModel.failureMessage() : getString(R.string.found_failed)); break;
             case SIGNED_OUT: binding.status.setText(R.string.found_signed_out); break;
             default: break;
         }
@@ -189,6 +192,7 @@ public class FoundFormFragment extends Fragment {
         binding.descriptionInput.setText(null);
         binding.locationInput.setText(null);
         binding.categoryInput.setText(null, false);
+        shareEmail.reset();
         showDate();
         binding.titleInput.clearFocus();
     }

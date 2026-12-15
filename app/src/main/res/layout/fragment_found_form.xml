@@ -115,6 +115,44 @@
             android:minHeight="48dp" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Opt-in email sharing; FoundShareEmailOption disables it until the account email is verified. -->
+    <com.google.android.material.checkbox.MaterialCheckBox
+        android:id="@+id/share_email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:minHeight="48dp"
+        android:saveEnabled="false"
+        android:text="@string/found_share_email" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:text="@string/found_share_email_helper"
+        android:textAppearance="?attr/textAppearanceCaption" />
+
+    <LinearLayout
+        android:id="@+id/share_email_unverified"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/found_share_email_verify" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/open_account"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/found_open_account" />
+    </LinearLayout>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/submit"
         android:layout_width="match_parent"

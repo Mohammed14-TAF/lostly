@@ -13,6 +13,13 @@
 
     <string name="found_details_found">Found</string>
     <string name="found_details_date">Found on %1$s</string>
+    <string name="found_contact_by_email">Contact by email</string>
+    <string name="found_contact_no_email_app">No email app found</string>
+    <string name="found_contact_none">The finder didn\'t share contact details.</string>
+    <string name="found_contact_own">This is your report</string>
+    <string name="found_contact_share">Share my email</string>
+    <string name="found_contact_stop_sharing">Stop sharing my email</string>
+    <string name="found_contact_failed">Could not change email sharing. Check your connection and try again.</string>
 
     <string name="found_search_hint">Search title, description or place</string>
     <string name="found_filter_all">All</string>
@@ -36,6 +43,10 @@
     <string name="found_field_location">Where did you find it?</string>
     <string name="found_field_date">When did you find it?</string>
     <string name="found_pick_date">Pick the date you found it</string>
+    <string name="found_share_email">Show my email so people can contact me about this item</string>
+    <string name="found_share_email_helper">Anyone signed in to Lostly can see it on this report.</string>
+    <string name="found_share_email_verify">Verify your email in Account to share it</string>
+    <string name="found_open_account">Open Account</string>
     <string name="found_submit">Post found report</string>
 
     <string name="found_error_title">Enter a title of up to 100 characters.</string>
