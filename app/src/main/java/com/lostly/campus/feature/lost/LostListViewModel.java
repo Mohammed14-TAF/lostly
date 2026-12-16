@@ -4,16 +4,50 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+import com.google.android.gms.tasks.Task;
 import com.lostly.campus.data.ItemRepository;
+import java.util.function.Supplier;
 
-/** Keeps the Lost list's reports across screen rotation and deletes the user's own reports. */
+/**
+ * Keeps the Lost list's reports across screen rotation, and deletes the user's own reports or marks
+ * them returned.
+ */
 public class LostListViewModel extends ViewModel {
-    enum DeleteStatus { IDLE, WORKING, DELETED, FAILED }
+    enum Status { IDLE, WORKING, DONE, FAILED }
 
-    private final MutableLiveData<DeleteStatus> deleteStatus = new MutableLiveData<>(DeleteStatus.IDLE);
-    /** Deletes the server has not answered yet. Offline there can be several, so a new one is never ignored. */
-    private int pendingDeletes;
-    /** Created on the first delete, for the same reason as {@link #reports}. */
+    /** How one kind of change is going. Each kind has its own, so their messages do not mix. */
+    static final class Change {
+        private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
+        /** Writes the server has not answered yet. Offline there can be several, so a new one is never ignored. */
+        private int pending;
+
+        @NonNull LiveData<Status> status() { return status; }
+
+        private void start(Supplier<Task<Void>> write) {
+            pending++;
+            status.setValue(Status.WORKING);
+            try {
+                write.get().addOnCompleteListener(task -> finish(task.isSuccessful()));
+            } catch (RuntimeException error) {
+                finish(false);
+            }
+        }
+
+        private void finish(boolean saved) {
+            pending--;
+            if (!saved) status.setValue(Status.FAILED);
+            else if (pending == 0) status.setValue(Status.DONE);
+        }
+
+        /** Call after showing DONE or FAILED, so the message is not shown again after rotation. */
+        void resultShown() {
+            status.setValue(Status.IDLE);
+        }
+    }
+
+    private final Change deleting = new Change();
+    private final Change markingReturned = new Change();
+    /** Created on the first change, for the same reason as {@link #reports}. */
     private ItemRepository repository;
 
     /** Created on first use: it reaches Firestore, which needs Firebase to be configured. */
@@ -29,31 +63,28 @@ public class LostListViewModel extends ViewModel {
         if (reports != null) reports.retry();
     }
 
-    @NonNull LiveData<DeleteStatus> deleteStatus() { return deleteStatus; }
+    @NonNull Change deleting() { return deleting; }
+
+    @NonNull Change markingReturned() { return markingReturned; }
 
     /**
      * Deletes a report the signed-in user owns; the Firestore rules reject anyone else. The card leaves the
      * list at once, through the listener, and comes back if the server refuses.
      */
     void delete(@NonNull String reportId) {
-        pendingDeletes++;
-        deleteStatus.setValue(DeleteStatus.WORKING);
-        try {
-            if (repository == null) repository = new ItemRepository();
-            repository.delete(reportId).addOnCompleteListener(task -> finishDelete(task.isSuccessful()));
-        } catch (RuntimeException error) {
-            finishDelete(false);
-        }
+        deleting.start(() -> repository().delete(reportId));
     }
 
-    private void finishDelete(boolean deleted) {
-        pendingDeletes--;
-        if (!deleted) deleteStatus.setValue(DeleteStatus.FAILED);
-        else if (pendingDeletes == 0) deleteStatus.setValue(DeleteStatus.DELETED);
+    /**
+     * Marks a report the signed-in user owns as returned; the app has no way back. The card changes at once,
+     * through the listener, and changes back if the server refuses.
+     */
+    void markReturned(@NonNull String reportId) {
+        markingReturned.start(() -> repository().markReturned(reportId));
     }
 
-    /** Call after showing DELETED or FAILED, so the message is not shown again after rotation. */
-    void deleteResultShown() {
-        deleteStatus.setValue(DeleteStatus.IDLE);
+    private ItemRepository repository() {
+        if (repository == null) repository = new ItemRepository();
+        return repository;
     }
 }
