@@ -31,6 +31,21 @@ public class LostListStateTest {
     }
 
     @Test
+    public void returnedReports_stayInTheList() {
+        Map<String, Object> fields = new HashMap<>();
+        fields.put("type", "lost");
+        fields.put("status", "returned");
+        LostReport returned = LostReport.from("b", fields);
+
+        LostListState state = LostListState.of(Arrays.asList(report("a", "lost"), returned, report("c", "lost")), false);
+
+        assertEquals(3, state.reports.size());
+        assertEquals("b", state.reports.get(1).id);
+        assertTrue(state.reports.get(1).isReturned());
+        assertEquals(LostListState.Kind.CONTENT, LostListState.of(Collections.singletonList(returned), false).kind);
+    }
+
+    @Test
     public void lostReportsFromThePhoneCopy_areShownToo() {
         LostListState state = LostListState.of(Collections.singletonList(report("a", "lost")), true);
 

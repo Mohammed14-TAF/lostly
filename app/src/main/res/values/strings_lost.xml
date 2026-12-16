@@ -15,16 +15,32 @@
     <string name="lost_list_retry">Try again</string>
     <string name="lost_add">Report lost item</string>
 
+    <!-- Status badge on a card. TalkBack reads "Status: Open", so it is not mistaken for a button. -->
+    <string name="lost_status">Status: %1$s</string>
+    <string name="lost_status_open">Open</string>
+    <string name="lost_status_returned">Returned</string>
+
     <!-- Owner buttons on a card. The longer texts are read by TalkBack; %1$s is the report title. -->
+    <string name="lost_mark_returned">Mark returned</string>
+    <string name="lost_mark_report">Mark returned: %1$s</string>
     <string name="lost_edit">Edit</string>
     <string name="lost_edit_report">Edit %1$s</string>
     <string name="lost_delete">Delete</string>
     <string name="lost_delete_report">Delete %1$s</string>
 
+    <!-- Questions before a change that cannot be undone -->
+    <string name="lost_cancel">Cancel</string>
+
+    <!-- Marking a report returned -->
+    <string name="lost_mark_title">Mark as returned?</string>
+    <string name="lost_mark_message">“%1$s” will show as returned for everyone. You cannot edit it or change it back afterwards.</string>
+    <string name="lost_marking">Marking as returned… If you are offline, it will finish when you reconnect.</string>
+    <string name="lost_marked">Your lost report was marked as returned.</string>
+    <string name="lost_mark_failed">Could not mark your report as returned. Check your connection and try again.</string>
+
     <!-- Deleting a report -->
     <string name="lost_delete_title">Delete this report?</string>
     <string name="lost_delete_message">“%1$s” will be removed for everyone. This cannot be undone.</string>
-    <string name="lost_delete_cancel">Cancel</string>
     <string name="lost_deleting">Deleting… If you are offline, it will finish when you reconnect.</string>
     <string name="lost_deleted">Your lost report was deleted.</string>
     <string name="lost_delete_failed">Could not delete your report. Check your connection and try again.</string>

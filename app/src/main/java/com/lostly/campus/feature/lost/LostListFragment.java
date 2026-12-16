@@ -14,11 +14,13 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentLostListBinding;
 import com.lostly.campus.feature.account.Session;
+import java.util.function.Consumer;
 
 /**
  * The Lost tab's first screen: lost reports among the 50 newest reports, with loading, waiting,
  * empty and error states. The "Report lost item" button opens the form on top of the list, and the
- * signed-in user's own reports have Edit (the same form, filled in) and Delete (after a question).
+ * signed-in user's own reports have Delete and, while open, Mark returned and Edit (the same form, filled
+ * in). Deleting and marking returned ask first.
  */
 public class LostListFragment extends Fragment {
     private FragmentLostListBinding binding;
@@ -35,13 +37,18 @@ public class LostListFragment extends Fragment {
         String uid = user == null ? null : user.getUid();
         LostReportAdapter cards = new LostReportAdapter(uid, new LostReportAdapter.OwnerActions() {
             @Override
+            public void onMarkReturned(@NonNull LostReport report) {
+                LostConfirmDialog.show(getChildFragmentManager(), LostConfirmDialog.Action.MARK_RETURNED, report);
+            }
+
+            @Override
             public void onEdit(@NonNull LostReport report) {
                 openForm(LostFormFragment.edit(report));
             }
 
             @Override
             public void onDelete(@NonNull LostReport report) {
-                LostDeleteDialog.show(getChildFragmentManager(), report);
+                LostConfirmDialog.show(getChildFragmentManager(), LostConfirmDialog.Action.DELETE, report);
             }
         });
         adapter = cards;
@@ -66,14 +73,12 @@ public class LostListFragment extends Fragment {
                 (key, result) -> showMessage(R.string.lost_posted, Snackbar.LENGTH_LONG));
         getParentFragmentManager().setFragmentResultListener(LostFormFragment.RESULT_UPDATED, getViewLifecycleOwner(),
                 (key, result) -> showMessage(R.string.lost_updated, Snackbar.LENGTH_LONG));
-        getChildFragmentManager().setFragmentResultListener(LostDeleteDialog.RESULT_CONFIRMED, getViewLifecycleOwner(),
-                (key, result) -> {
-                    String reportId = result.getString(LostDeleteDialog.REPORT_ID);
-                    if (reportId != null) model.delete(reportId);
-                });
+        onConfirmed(LostConfirmDialog.Action.DELETE, model::delete);
+        onConfirmed(LostConfirmDialog.Action.MARK_RETURNED, model::markReturned);
 
         model.reports().observe(getViewLifecycleOwner(), this::render);
-        model.deleteStatus().observe(getViewLifecycleOwner(), this::renderDelete);
+        showProgress(model.deleting(), R.string.lost_deleting, R.string.lost_deleted, R.string.lost_delete_failed);
+        showProgress(model.markingReturned(), R.string.lost_marking, R.string.lost_marked, R.string.lost_mark_failed);
     }
 
     @Override
@@ -93,22 +98,34 @@ public class LostListFragment extends Fragment {
                 .commit();
     }
 
-    private void renderDelete(LostListViewModel.DeleteStatus status) {
-        switch (status) {
-            case WORKING:
-                // Stays until the server answers: offline, that is when the phone reconnects.
-                showMessage(R.string.lost_deleting, Snackbar.LENGTH_INDEFINITE);
-                break;
-            case DELETED:
-                showMessage(R.string.lost_deleted, Snackbar.LENGTH_LONG);
-                model.deleteResultShown();
-                break;
-            case FAILED:
-                showMessage(R.string.lost_delete_failed, Snackbar.LENGTH_LONG);
-                model.deleteResultShown();
-                break;
-            default: // IDLE: leave the last message until it times out
-        }
+    /** Runs the change with the report's ID once the user confirms the question. */
+    private void onConfirmed(LostConfirmDialog.Action action, Consumer<String> change) {
+        getChildFragmentManager().setFragmentResultListener(action.resultKey(), getViewLifecycleOwner(),
+                (key, result) -> {
+                    String reportId = result.getString(LostConfirmDialog.REPORT_ID);
+                    if (reportId != null) change.accept(reportId);
+                });
+    }
+
+    private void showProgress(LostListViewModel.Change change, @StringRes int working, @StringRes int done,
+                              @StringRes int failed) {
+        change.status().observe(getViewLifecycleOwner(), status -> {
+            switch (status) {
+                case WORKING:
+                    // Stays until the server answers: offline, that is when the phone reconnects.
+                    showMessage(working, Snackbar.LENGTH_INDEFINITE);
+                    break;
+                case DONE:
+                    showMessage(done, Snackbar.LENGTH_LONG);
+                    change.resultShown();
+                    break;
+                case FAILED:
+                    showMessage(failed, Snackbar.LENGTH_LONG);
+                    change.resultShown();
+                    break;
+                default: // IDLE: leave the last message until it times out
+            }
+        });
     }
 
     private void showMessage(@StringRes int message, int duration) {

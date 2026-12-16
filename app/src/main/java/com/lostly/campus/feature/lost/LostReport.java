@@ -25,10 +25,12 @@ public final class LostReport {
     @Nullable public final String category;
     @Nullable public final String location;
     @Nullable public final String eventDate;
+    /** "open" or "returned". */
+    @Nullable public final String status;
 
     LostReport(@NonNull String id, @Nullable String ownerId, @Nullable String type, @Nullable String title,
                @Nullable String description, @Nullable String category, @Nullable String location,
-               @Nullable String eventDate) {
+               @Nullable String eventDate, @Nullable String status) {
         this.id = id;
         this.ownerId = ownerId;
         this.type = type;
@@ -37,6 +39,7 @@ public final class LostReport {
         this.category = category;
         this.location = location;
         this.eventDate = eventDate;
+        this.status = status;
     }
 
     /** {@code id} is the Firestore document ID; {@code fields} is the document's data (may be null). */
@@ -49,7 +52,8 @@ public final class LostReport {
                 text(fields, "description"),
                 text(fields, "category"),
                 text(fields, "location"),
-                text(fields, "eventDate"));
+                text(fields, "eventDate"),
+                text(fields, "status"));
     }
 
     /**
@@ -67,11 +71,21 @@ public final class LostReport {
     }
 
     /**
-     * True when this user posted the report, so the list may offer Edit and Delete. A missing owner or
+     * True when this user posted the report, so the list may offer Delete. A missing owner or
      * a missing user never matches. The Firestore rules check the owner again on every write.
      */
     public boolean isOwnedBy(@Nullable String uid) {
         return uid != null && !uid.isEmpty() && uid.equals(ownerId);
+    }
+
+    /** True when the owner got the item back. Any other status counts as open. */
+    public boolean isReturned() {
+        return "returned".equals(status);
+    }
+
+    /** True when this user may still edit the report or mark it returned: their own report, still open. */
+    public boolean canBeChangedBy(@Nullable String uid) {
+        return isOwnedBy(uid) && !isReturned();
     }
 
     /** The category for the edit form, or "" when it is not a shared key, so the owner must choose one. */
@@ -112,11 +126,12 @@ public final class LostReport {
                 && Objects.equals(description, that.description)
                 && Objects.equals(category, that.category)
                 && Objects.equals(location, that.location)
-                && Objects.equals(eventDate, that.eventDate);
+                && Objects.equals(eventDate, that.eventDate)
+                && Objects.equals(status, that.status);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, ownerId, type, title, description, category, location, eventDate);
+        return Objects.hash(id, ownerId, type, title, description, category, location, eventDate, status);
     }
 }

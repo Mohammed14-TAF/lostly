@@ -44,6 +44,7 @@ public class LostReportTest {
         assertEquals("bags", report.category);
         assertEquals("Library", report.location);
         assertEquals("2026-12-05", report.eventDate);
+        assertEquals("open", report.status);
     }
 
     @Test
@@ -60,6 +61,7 @@ public class LostReportTest {
         assertNull(report.category);
         assertNull(report.location);
         assertNull(report.eventDate);
+        assertNull(report.status);
     }
 
     @Test
@@ -162,6 +164,46 @@ public class LostReportTest {
     }
 
     @Test
+    public void isReturned_onlyForTheReturnedStatus() {
+        assertTrue(reportWith("status", "returned").isReturned());
+        assertFalse(reportWith("status", "open").isReturned());
+    }
+
+    @Test
+    public void isReturned_falseForMissingOrUnknownStatus() {
+        assertFalse(reportWith("status", null).isReturned());
+        assertFalse(reportWith("status", "").isReturned());
+        assertFalse(reportWith("status", "Returned").isReturned()); // same exact match as the Found list
+        assertFalse(reportWith("status", " returned ").isReturned());
+        assertFalse(reportWith("status", true).isReturned());
+        assertFalse(LostReport.from("a", null).isReturned());
+    }
+
+    @Test
+    public void canBeChangedBy_theOwnerWhileOpen() {
+        LostReport open = reportWith("status", "open"); // posted by user-a
+
+        assertTrue(open.canBeChangedBy("user-a"));
+        assertFalse(open.canBeChangedBy("user-b"));
+        assertFalse(open.canBeChangedBy(null));
+    }
+
+    @Test
+    public void canBeChangedBy_nobodyOnceReturned() {
+        LostReport returned = reportWith("status", "returned");
+
+        assertFalse(returned.canBeChangedBy("user-a"));
+        assertFalse(returned.canBeChangedBy("user-b"));
+        assertFalse(returned.canBeChangedBy(null));
+        assertTrue(returned.isOwnedBy("user-a")); // the owner can still delete it
+    }
+
+    @Test
+    public void equals_markingReturnedRedrawsTheCard() {
+        assertNotEquals(reportWith("status", "open"), reportWith("status", "returned"));
+    }
+
+    @Test
     public void editableCategory_keepsSharedKeys() {
         for (String key : Categories.KEYS) {
             assertEquals(key, reportWith("category", key).editableCategory());
@@ -215,7 +257,7 @@ public class LostReportTest {
     @Test
     public void equals_anyChangedFieldIsNotEqual() {
         LostReport original = report("a", "lost");
-        String[] keys = {"ownerId", "type", "title", "description", "category", "location", "eventDate"};
+        String[] keys = {"ownerId", "type", "title", "description", "category", "location", "eventDate", "status"};
         for (String key : keys) {
             Map<String, Object> changed = fields("lost");
             changed.put(key, "changed");
