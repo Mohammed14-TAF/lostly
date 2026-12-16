@@ -1,6 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light-mode colours. values-night/colors.xml has the same names for dark mode: change both together.
+     In layouts use theme colours such as ?attr/colorPrimary, not these names or hex codes. -->
 <resources>
+    <!-- Brand green: buttons, the selected tab, checkboxes and switches -->
     <color name="primary">#176B57</color>
     <color name="on_primary">#FFFFFF</color>
+
+    <!-- Behind the screens, and on cards, dialogs and the bottom navigation -->
     <color name="background">#F7F8F4</color>
+    <color name="surface">#FFFFFF</color>
+
+    <!-- Text; color/text_primary.xml and color/text_secondary.xml add the disabled state -->
     <color name="ink">#182D27</color>
+    <color name="ink_secondary">#4A5C55</color>
+
+    <color name="error">#B00020</color>
+    <color name="on_error">#FFFFFF</color>
 </resources>

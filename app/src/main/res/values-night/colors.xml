@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark-mode colours: the same names as values/colors.xml. The green and red are lighter here because
+     the light-mode ones are too dark to read on dark cards and dialogs. -->
+<resources>
+    <color name="primary">#7FD1B9</color>
+    <color name="on_primary">#00382B</color>
+
+    <color name="background">#101814</color>
+    <color name="surface">#17211D</color>
+
+    <color name="ink">#E1E8E4</color>
+    <color name="ink_secondary">#B4C2BB</color>
+
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+</resources>
