@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main text: the toolbar title and typed text. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="@color/ink" android:state_enabled="false" />
+    <item android:color="@color/ink" />
+</selector>

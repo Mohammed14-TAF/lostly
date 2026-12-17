@@ -1,9 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- One theme for light and dark mode: only the colours change (see values-night). -->
     <style name="Theme.Lostly" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="android:colorBackground">@color/background</item>
+        <!-- colorOnSurface stays at Material's black/white: Material also draws it at 60%, where ink is too pale. -->
+        <item name="colorSurface">@color/surface</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorTertiary">@color/text_secondary</item>
+
+        <!-- Status bar: the app background, with dark icons in light mode and light icons in dark mode.
+             Keep both lines. Android 15+ ignores the colour and shows the app background by itself. -->
+        <item name="android:statusBarColor">?android:attr/colorBackground</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+
         <item name="android:fontFamily">sans</item>
     </style>
 </resources>
