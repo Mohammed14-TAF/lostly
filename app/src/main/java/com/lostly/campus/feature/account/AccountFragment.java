@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseUser;
@@ -17,6 +18,9 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
 import com.lostly.campus.data.FirebaseProvider;
+import com.lostly.campus.data.local.LostlyDatabase;
+import com.lostly.campus.data.local.MatchDao;
+import com.lostly.campus.data.local.ReportMatch;
 import com.lostly.campus.databinding.FragmentAccountBinding;
 import com.lostly.campus.databinding.ItemHomeReportBinding;
 import com.lostly.campus.feature.home.ReportLabels;
@@ -30,6 +34,8 @@ public class AccountFragment extends Fragment {
     private AccountViewModel model;
     private ListenerRegistration myReportsListener;
     private String myReportsOwner;
+    private LiveData<List<ReportMatch>> matches;
+    private String matchesOwner;
 
     public AccountFragment() { super(R.layout.fragment_account); }
 
@@ -60,6 +66,7 @@ public class AccountFragment extends Fragment {
     @Override
     public void onDestroyView() {
         stopMyReports();
+        stopMatches();
         binding = null;
         super.onDestroyView();
     }
@@ -86,8 +93,10 @@ public class AccountFragment extends Fragment {
             binding.resendVerification.setEnabled(!busy);
             binding.checkVerification.setEnabled(!busy);
             startMyReports(user.getUid());
+            startMatches(user.getUid());
         } else {
             stopMyReports();
+            stopMatches();
         }
 
         if (busy) {
@@ -148,6 +157,47 @@ public class AccountFragment extends Fragment {
                     ReportLabels.date(report.getString("eventDate"), Locale.getDefault())));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, lost ? R.id.nav_lost : R.id.nav_found));
             binding.myReportsList.addView(row.getRoot());
+        }
+    }
+
+    /**
+     * Possible matches from the local database (MatchDao, a SELF JOIN on reports). ReportSync keeps the
+     * table filled, and Room re-runs the query by itself whenever reports change.
+     */
+    private void startMatches(String uid) {
+        if (matches != null && uid.equals(matchesOwner)) return;
+        stopMatches();
+        matchesOwner = uid;
+        matches = LostlyDatabase.get(requireContext()).matches().forOwner(uid, MatchDao.DEFAULT_DAYS, MatchDao.LIMIT);
+        matches.observe(getViewLifecycleOwner(), this::showMatches);
+    }
+
+    private void stopMatches() {
+        if (matches != null) matches.removeObservers(getViewLifecycleOwner());
+        matches = null;
+        matchesOwner = null;
+        if (binding != null) binding.matchesList.removeAllViews();
+    }
+
+    private void showMatches(List<ReportMatch> found) {
+        if (binding == null) return;
+        binding.matchesList.removeAllViews();
+        if (found == null || found.isEmpty()) {
+            binding.matchesMessage.setText(getString(R.string.account_matches_empty, MatchDao.DEFAULT_DAYS));
+            binding.matchesMessage.setVisibility(View.VISIBLE);
+            return;
+        }
+        binding.matchesMessage.setVisibility(View.GONE);
+        for (ReportMatch match : found) {
+            ItemHomeReportBinding row = ItemHomeReportBinding.inflate(getLayoutInflater(), binding.matchesList, false);
+            row.reportTitle.setText(getString(R.string.account_matches_found, match.foundTitle));
+            row.reportDetails.setText(ReportLabels.join(
+                    getString(R.string.account_matches_for, match.lostTitle),
+                    ReportLabels.category(match.categoryKey),
+                    match.foundLocation,
+                    ReportLabels.date(match.foundDate, Locale.getDefault())));
+            row.getRoot().setOnClickListener(v -> Tabs.open(this, R.id.nav_found));
+            binding.matchesList.addView(row.getRoot());
         }
     }
 

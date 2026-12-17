@@ -59,7 +59,10 @@ The phone also keeps a local SQLite database through Room, in `data/local` (owne
 
 - Get the database with `LostlyDatabase.get(context)`; run writes on `LostlyDatabase.WRITE_EXECUTOR`, never on the main thread. Queries that return `LiveData` can be observed from a screen.
 - New queries go in a DAO interface in `data/local` (for example `SavedReportDao`), added to `LostlyDatabase` with one abstract getter. Ask Member 1 before changing a table: that needs a new database `version` and a Migration.
-- Never store `contactEmail` or other account data locally. Clear saved reports and search history on sign-out.
+- `reports` fills itself: `ReportSync` (started by `MainActivity` while the app is on screen and someone is signed in) copies the 50 newest reports and the student's own reports from Firestore. Read it with your own DAO queries; never write to it yourself — post, edit and delete through `ItemRepository`, and the sync follows.
+- Possible matches: `MatchDao.forOwner(uid, MatchDao.DEFAULT_DAYS, MatchDao.LIMIT)` — a SELF JOIN of my open lost reports with other students' open found reports in the same category, at most 7 days apart. Shown under "Possible matches" in the profile.
+- On sign-out `ReportSync` clears `reports`, `saved_reports` and `search_history` (`UserDataDao.clearAll`), so screens don't need to.
+- Never store `contactEmail` or other account data locally.
 
 ## Branches and review
 

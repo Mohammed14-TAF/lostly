@@ -34,6 +34,12 @@ public abstract class LostlyDatabase extends RoomDatabase {
 
     public abstract CategoryDao categories();
 
+    public abstract ReportDao reports();
+
+    public abstract MatchDao matches();
+
+    public abstract UserDataDao userData();
+
     /** The one database for the whole app. */
     @NonNull
     public static LostlyDatabase get(@NonNull Context context) {
