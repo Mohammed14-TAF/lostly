@@ -43,4 +43,8 @@
     <string name="account_my_reports_error">Could not load your reports. Check your connection.</string>
     <string name="report_status_open">Open</string>
     <string name="report_status_returned">Returned</string>
+    <string name="account_matches_title">Possible matches</string>
+    <string name="account_matches_empty">No possible matches yet. We compare your open lost reports with found reports in the same category, up to %1$d days apart.</string>
+    <string name="account_matches_found">Found: %1$s</string>
+    <string name="account_matches_for">For your %1$s</string>
 </resources>
