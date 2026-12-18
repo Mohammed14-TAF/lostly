@@ -94,7 +94,7 @@ public final class FoundList {
      * two characters); lower-case with Locale.ROOT; fold ş ğ ç ö ü to s g c o u; drop any other
      * accents (NFD, then remove combining marks). Null becomes "".
      */
-    private static String normalize(String text) {
+    static String normalize(String text) {
         if (text == null) return "";
         String folded = text.trim()
                 .replace('I', 'i').replace('ı', 'i').replace('İ', 'i')
