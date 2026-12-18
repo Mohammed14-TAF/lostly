@@ -10,21 +10,22 @@
         android:id="@+id/progress"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="@dimen/space_md"
         android:indeterminate="true"
         android:visibility="gone" />
 
     <TextView
+        style="@style/Widget.Lostly.Text.Body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_md"
         android:text="@string/found_form_intro" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/title_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_md"
         android:hint="@string/found_field_title"
         app:counterEnabled="true"
         app:counterMaxLength="100">
@@ -36,14 +37,14 @@
             android:imeOptions="actionNext"
             android:inputType="textCapSentences"
             android:maxLength="100"
-            android:minHeight="48dp" />
+            android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/description_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:hint="@string/found_field_description"
         app:counterEnabled="true"
         app:counterMaxLength="2000"
@@ -61,10 +62,10 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/category_layout"
-        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:hint="@string/found_field_category">
 
         <com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -72,14 +73,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="none"
-            android:minHeight="48dp" />
+            android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/location_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:hint="@string/found_field_location"
         app:counterEnabled="true"
         app:counterMaxLength="120">
@@ -91,7 +92,7 @@
             android:imeOptions="actionDone"
             android:inputType="textCapSentences"
             android:maxLength="120"
-            android:minHeight="48dp" />
+            android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Not typed: tapping opens a date picker that does not allow future dates. -->
@@ -99,10 +100,10 @@
         android:id="@+id/date_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:hint="@string/found_field_date"
         app:endIconContentDescription="@string/found_pick_date"
-        app:endIconDrawable="@android:drawable/ic_menu_my_calendar"
+        app:endIconDrawable="@drawable/ic_calendar_month"
         app:endIconMode="custom">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -112,7 +113,7 @@
             android:cursorVisible="false"
             android:focusable="false"
             android:inputType="none"
-            android:minHeight="48dp" />
+            android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Opt-in email sharing; FoundShareEmailOption disables it until the account email is verified. -->
@@ -120,27 +121,28 @@
         android:id="@+id/share_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:minHeight="48dp"
+        android:layout_marginTop="@dimen/space_md"
+        android:minHeight="@dimen/touch_target"
         android:saveEnabled="false"
         android:text="@string/found_share_email" />
 
     <TextView
+        style="@style/Widget.Lostly.Text.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:text="@string/found_share_email_helper"
-        android:textAppearance="?attr/textAppearanceCaption" />
+        android:text="@string/found_share_email_helper" />
 
     <LinearLayout
         android:id="@+id/share_email_unverified"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:orientation="vertical"
         android:visibility="gone">
 
         <TextView
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/found_share_email_verify" />
@@ -157,13 +159,14 @@
         android:id="@+id/submit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_md"
         android:text="@string/found_submit" />
 
     <TextView
         android:id="@+id/status"
+        style="@style/Widget.Lostly.Text.Body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_md"
         android:accessibilityLiveRegion="polite" />
 </LinearLayout>

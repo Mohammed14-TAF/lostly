@@ -14,7 +14,9 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.local.CategoryStatsRow;
 import com.lostly.campus.data.local.LostlyDatabase;
 import com.lostly.campus.databinding.FragmentStatsBinding;
+import com.lostly.campus.ui.StateMessage;
 import java.util.List;
+import java.util.Locale;
 
 /** Full-screen category statistics: open lost and found totals, then a bar per category, with loading and empty states. */
 public class StatsScreen extends DialogFragment {
@@ -61,6 +63,7 @@ public class StatsScreen extends DialogFragment {
         binding.statsList.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.statsList.setAdapter(adapter);
         binding.statsClose.setOnClickListener(v -> dismiss());
+        StateMessage.show(binding.statsEmpty, R.drawable.ic_bar_chart, getText(R.string.stats_empty));
         showLoading();
         LostlyDatabase.get(requireContext()).stats().perCategory()
                 .observe(getViewLifecycleOwner(), rows -> showRows(adapter, rows));
@@ -81,8 +84,9 @@ public class StatsScreen extends DialogFragment {
 
     private void showRows(StatsAdapter adapter, List<CategoryStatsRow> rows) {
         boolean empty = StatsMath.isEmpty(rows);
-        binding.statsTotalLost.setText(String.valueOf(StatsMath.totalLost(rows)));
-        binding.statsTotalFound.setText(String.valueOf(StatsMath.totalFound(rows)));
+        // Formatted like the %d numbers in the rows, so Arabic shows the same digits in both places.
+        binding.statsTotalLost.setText(String.format(Locale.getDefault(), "%d", StatsMath.totalLost(rows)));
+        binding.statsTotalFound.setText(String.format(Locale.getDefault(), "%d", StatsMath.totalFound(rows)));
         adapter.submit(rows, StatsMath.maxTotal(rows));
         binding.statsLoading.setVisibility(View.GONE);
         binding.statsEmpty.setVisibility(empty ? View.VISIBLE : View.GONE);

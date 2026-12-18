@@ -9,21 +9,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/space_lg">
 
         <TextView
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:text="@string/account_title"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:text="@string/account_title" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/space_md"
             android:indeterminate="true"
             android:visibility="gone" />
 
@@ -35,16 +33,17 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/Widget.Lostly.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:text="@string/account_signed_out_body" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/email_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:hint="@string/email">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -54,14 +53,14 @@
                     android:autofillHints="emailAddress"
                     android:imeOptions="actionNext"
                     android:inputType="textEmailAddress"
-                    android:minHeight="48dp" />
+                    android:minHeight="@dimen/touch_target" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/password_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/space_sm"
                 android:hint="@string/password"
                 app:endIconMode="password_toggle">
 
@@ -72,7 +71,7 @@
                     android:autofillHints="password"
                     android:imeOptions="actionDone"
                     android:inputType="textPassword"
-                    android:minHeight="48dp"
+                    android:minHeight="@dimen/touch_target"
                     android:saveEnabled="false" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -80,7 +79,7 @@
                 android:id="@+id/sign_in"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:text="@string/sign_in" />
 
             <com.google.android.material.button.MaterialButton
@@ -107,32 +106,32 @@
             android:visibility="gone">
 
             <TextView
+                style="@style/Widget.Lostly.Text.SectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:accessibilityHeading="true"
-                android:text="@string/account_profile_title"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/account_profile_title" />
 
             <TextView
                 android:id="@+id/profile_email"
+                style="@style/Widget.Lostly.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:textSize="16sp" />
+                android:layout_marginTop="@dimen/space_sm" />
 
             <TextView
+                style="@style/Widget.Lostly.Text.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/space_xs"
                 android:text="@string/account_profile_note" />
 
             <TextView
                 android:id="@+id/verification_status"
+                style="@style/Widget.Lostly.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
@@ -153,50 +152,44 @@
 
             <TextView
                 android:id="@+id/my_reports_title"
+                style="@style/Widget.Lostly.Text.SectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:accessibilityHeading="true"
-                android:text="@string/account_my_reports_title"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/account_my_reports_title" />
 
             <TextView
                 android:id="@+id/my_reports_message"
+                style="@style/Widget.Lostly.Text.State"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:accessibilityLiveRegion="polite" />
 
             <LinearLayout
                 android:id="@+id/my_reports_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
                 android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/matches_title"
+                style="@style/Widget.Lostly.Text.SectionTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:accessibilityHeading="true"
-                android:text="@string/account_matches_title"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/account_matches_title" />
 
             <TextView
                 android:id="@+id/matches_message"
+                style="@style/Widget.Lostly.Text.State"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:accessibilityLiveRegion="polite" />
 
             <LinearLayout
                 android:id="@+id/matches_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
                 android:orientation="vertical" />
 
             <com.google.android.material.button.MaterialButton
@@ -204,15 +197,16 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_lg"
                 android:text="@string/sign_out" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/status"
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:accessibilityLiveRegion="polite" />
     </LinearLayout>
 </ScrollView>

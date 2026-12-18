@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for the Account and Home screens. -->
+<resources>
+    <string name="account_signed_out_body">Kayıp ve bulunan ilanlarını görmek ve paylaşmak için giriş yap ya da hesap oluştur.</string>
+    <string name="account_forgot_password">Şifreni mi unuttun?</string>
+    <string name="account_reset_sent">Bu e-postaya ait bir hesap varsa şifre sıfırlama bağlantısı yolda. Gelen kutunu ve spam klasörünü kontrol et.</string>
+    <string name="account_profile_title">Profilin</string>
+    <string name="account_profile_note">E-postanı burada yalnızca sen görebilirsin. Diğer öğrenciler adresini değil, ilanlarını görür.</string>
+
+    <string name="error_email_empty">E-postanı gir.</string>
+    <string name="error_email_invalid">name@university.edu gibi geçerli bir e-posta adresi gir.</string>
+    <string name="error_password_empty">Şifreni gir.</string>
+    <string name="error_password_short">En az 6 karakter kullan.</string>
+
+    <string name="auth_error_invalid_credentials">E-posta veya şifre hatalı.</string>
+    <string name="auth_error_email_in_use">Bu e-postayla zaten bir hesap var. Bunun yerine giriş yap ya da şifreni sıfırla.</string>
+    <string name="auth_error_weak_password">Bu şifre çok zayıf. Harf ve rakam içeren en az 6 karakter kullan.</string>
+    <string name="auth_error_invalid_email">Bu e-posta adresi geçerli değil.</string>
+    <string name="auth_error_disabled">Bu hesap devre dışı bırakıldı.</string>
+    <string name="auth_error_too_many">Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.</string>
+    <string name="auth_error_network">Bağlantı yok. İnternetini kontrol edip tekrar dene.</string>
+    <string name="auth_error_unknown">Bir şeyler ters gitti. Birazdan tekrar dene.</string>
+
+    <string name="home_signed_in">%1$s olarak giriş yapıldı.</string>
+    <string name="home_signed_out">Giriş yapmadın. İlanları görmek ve paylaşmak için giriş yap.</string>
+    <string name="home_sign_in">Giriş yap veya hesap oluştur</string>
+    <string name="home_open_profile">Profilimi aç</string>
+    <string name="home_open_lost">Bir şey kaybettim</string>
+    <string name="home_open_found">Bir şey buldum</string>
+    <string name="home_recent_title">Son ilanlar</string>
+    <string name="home_recent_empty">Henüz ilan yok. İlk ilanı sen paylaş.</string>
+    <string name="home_recent_error">Son ilanlar yüklenemedi. Bağlantını kontrol et.</string>
+
+    <string name="account_verified">E-posta doğrulandı.</string>
+    <string name="account_not_verified">E-postan henüz doğrulanmadı. Gelen kutuna gönderdiğimiz bağlantıyı aç, sonra aşağıdaki düğmeye dokun.</string>
+    <string name="account_resend_verification">Doğrulama e-postasını yeniden gönder</string>
+    <string name="account_check_verification">Doğruladım</string>
+    <string name="account_verification_sent">Doğrulama e-postası %1$s adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.</string>
+
+    <string name="account_my_reports_title">İlanlarım</string>
+    <string name="account_my_reports_loading">İlanların yükleniyor…</string>
+    <string name="account_my_reports_empty">Henüz hiç ilan paylaşmadın.</string>
+    <string name="account_my_reports_error">İlanların yüklenemedi. Bağlantını kontrol et.</string>
+    <string name="report_status_open">Açık</string>
+    <string name="report_status_returned">Teslim edildi</string>
+    <string name="account_matches_title">Olası eşleşmeler</string>
+    <string name="account_matches_empty">Henüz olası eşleşme yok. Açık kayıp ilanlarını, aynı kategorideki ve en fazla %1$d gün arayla verilmiş bulunan ilanlarıyla karşılaştırıyoruz.</string>
+    <string name="account_matches_found">Bulunan: %1$s</string>
+    <string name="account_matches_for">Kayıp ilanın: %1$s</string>
+</resources>

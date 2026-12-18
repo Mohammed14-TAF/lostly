@@ -9,15 +9,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/space_lg">
 
         <TextView
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:text="@string/found_title"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:text="@string/found_title" />
 
         <!-- Shown when nobody is signed in -->
         <LinearLayout
@@ -29,25 +27,27 @@
 
             <TextView
                 android:id="@+id/signed_out_message"
+                style="@style/Widget.Lostly.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:text="@string/found_signed_out" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/sign_in"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:text="@string/found_sign_in" />
         </LinearLayout>
 
-        <!-- Saved and Stats buttons, shown when someone is signed in -->
+        <!-- Saved and Stats buttons, shown when someone is signed in. One line each: at a large font size a long word
+             such as "Kaydedilenler" ends in "…" instead of breaking in the middle. -->
         <LinearLayout
             android:id="@+id/tools_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:orientation="horizontal"
             android:visibility="gone">
 
@@ -56,7 +56,9 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:layout_marginEnd="@dimen/space_xs"
                 android:layout_weight="1"
                 android:text="@string/found_open_saved"
                 app:icon="@drawable/ic_saved_bookmark_outline" />
@@ -66,10 +68,12 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:layout_marginStart="@dimen/space_xs"
                 android:layout_weight="1"
                 android:text="@string/found_open_stats"
-                app:icon="@drawable/ic_stats_chart" />
+                app:icon="@drawable/ic_bar_chart" />
         </LinearLayout>
 
         <!-- Browse / Report switch, shown when someone is signed in -->
@@ -77,7 +81,7 @@
             android:id="@+id/mode_toggle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:visibility="gone"
             app:checkedButton="@id/mode_browse"
             app:selectionRequired="true"

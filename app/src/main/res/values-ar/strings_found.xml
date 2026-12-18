@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic text for the Found screens. -->
+<resources>
+    <string name="found_mode_browse">تصفّح</string>
+    <string name="found_mode_report">إبلاغ عن عثور</string>
+
+    <string name="found_list_scope">الأغراض الموجودة من آخر ٥٠ بلاغًا.</string>
+    <string name="found_list_loading">جارٍ تحميل الأغراض الموجودة…</string>
+    <string name="found_list_empty">لا توجد أغراض موجودة بعد</string>
+    <string name="found_list_error">تعذّر تحميل الأغراض الموجودة. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="found_returned">مُعاد</string>
+    <string name="found_show_details">عرض التفاصيل</string>
+    <string name="found_open_saved">المحفوظات</string>
+    <string name="found_open_stats">الإحصاءات</string>
+
+    <string name="found_details_found">موجود</string>
+    <string name="found_details_date">تاريخ العثور: %1$s</string>
+    <string name="found_contact_by_email">التواصل عبر البريد الإلكتروني</string>
+    <string name="found_contact_no_email_app">لا يوجد تطبيق بريد إلكتروني</string>
+    <string name="found_contact_none">لم يشارك من عثر عليه بيانات التواصل.</string>
+    <string name="found_contact_own">هذا بلاغك</string>
+    <string name="found_contact_share">مشاركة بريدي الإلكتروني</string>
+    <string name="found_contact_stop_sharing">إيقاف مشاركة بريدي الإلكتروني</string>
+    <string name="found_contact_failed">تعذّر تغيير مشاركة البريد الإلكتروني. تحقّق من اتصالك وحاول مرة أخرى.</string>
+
+    <string name="found_search_hint">ابحث في العنوان أو الوصف أو المكان</string>
+    <string name="found_filter_all">الكل</string>
+    <string name="found_recent_title">عمليات البحث الأخيرة</string>
+    <string name="found_recent_clear">مسح</string>
+    <string name="found_recent_clear_description">مسح عمليات البحث الأخيرة</string>
+    <string name="found_filter_categories">التصفية حسب التصنيف</string>
+    <string name="found_hide_returned">إخفاء الأغراض المُعادة</string>
+    <!-- The noun comes first, so the sentence is correct for every number. -->
+    <plurals name="found_showing_count">
+        <item quantity="zero">الأغراض المعروضة: %1$d من %2$d</item>
+        <item quantity="one">الأغراض المعروضة: %1$d من %2$d</item>
+        <item quantity="two">الأغراض المعروضة: %1$d من %2$d</item>
+        <item quantity="few">الأغراض المعروضة: %1$d من %2$d</item>
+        <item quantity="many">الأغراض المعروضة: %1$d من %2$d</item>
+        <item quantity="other">الأغراض المعروضة: %1$d من %2$d</item>
+    </plurals>
+    <string name="found_no_matches">لا توجد أغراض مطابقة</string>
+    <string name="found_clear_filters">مسح عوامل التصفية</string>
+
+    <string name="found_form_intro">أخبر الآخرين بما وجدته وأين، حتى يتعرّف عليه صاحبه.</string>
+    <string name="found_signed_out">سجّل الدخول لتنشر غرضًا وجدته.</string>
+    <string name="found_sign_in">سجّل الدخول للنشر</string>
+
+    <string name="found_field_title">ماذا وجدت؟</string>
+    <string name="found_field_description">الوصف</string>
+    <string name="found_field_description_hint">اللون، العلامة التجارية، أي شيء يساعد صاحبه على التعرّف عليه. لا تذكر التفاصيل الخاصة مثل أرقام البطاقات.</string>
+    <string name="found_field_category">التصنيف</string>
+    <string name="found_field_location">أين وجدته؟</string>
+    <string name="found_field_date">متى وجدته؟</string>
+    <string name="found_pick_date">اختر تاريخ العثور عليه</string>
+    <string name="found_share_email">أظهِر بريدي الإلكتروني ليتواصل معي الناس بشأن هذا الغرض</string>
+    <string name="found_share_email_helper">يمكن لأي شخص مسجّل الدخول في Lostly رؤيته في هذا البلاغ.</string>
+    <string name="found_share_email_verify">وثّق بريدك الإلكتروني من صفحة الحساب لتتمكن من مشاركته</string>
+    <string name="found_open_account">فتح الحساب</string>
+    <string name="found_submit">نشر بلاغ العثور</string>
+
+    <string name="found_error_title">أدخل عنوانًا لا يزيد على ١٠٠ حرف.</string>
+    <string name="found_error_description">أدخل وصفًا لا يزيد على ٢٠٠٠ حرف.</string>
+    <string name="found_error_category">اختر تصنيفًا.</string>
+    <string name="found_error_location">أدخل مكانًا لا يزيد على ١٢٠ حرفًا.</string>
+    <string name="found_error_date">اختر تاريخ العثور عليه.</string>
+    <string name="found_error_future_date">لا يمكن أن يكون التاريخ في المستقبل.</string>
+    <string name="found_error_other">تحقّق من النموذج وحاول مرة أخرى.</string>
+
+    <string name="found_saving">جارٍ نشر بلاغك…</string>
+    <string name="found_saved">شكرًا! تم نشر بلاغ العثور.</string>
+    <string name="found_failed">تعذّر نشر البلاغ. تحقّق من اتصالك وحاول مرة أخرى. النص الذي كتبته محفوظ.</string>
+</resources>

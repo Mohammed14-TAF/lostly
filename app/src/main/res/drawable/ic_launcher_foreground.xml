@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon and splash glyph: a magnifier with a tick, "found it". White on launcher_background.
+     The 108dp canvas is cut to a 66dp circle at most, so everything stays within 30dp of the centre. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Lens -->
+    <path
+        android:pathData="M50,35a15,15 0,1 1,0 30a15,15 0,1 1,0 -30z"
+        android:strokeWidth="6"
+        android:strokeColor="#FFFFFF" />
+    <!-- Handle -->
+    <path
+        android:pathData="M61.5,61.5L72,72"
+        android:strokeLineCap="round"
+        android:strokeWidth="8"
+        android:strokeColor="#FFFFFF" />
+    <!-- Tick -->
+    <path
+        android:pathData="M43,50.5L48,55.5L57.5,45.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFFF" />
+</vector>

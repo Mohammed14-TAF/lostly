@@ -10,7 +10,7 @@ import java.util.List;
  * Shared report rules stay in {@link ItemDraft}; this class only adds the form's own checks.
  */
 public final class FoundForm {
-    /** The team's shared list from data/Categories. The key is stored; show it with ReportLabels.category(key). */
+    /** The team's shared list from data/Categories. The key is stored; show it with CategoryUi.label(key, locale). */
     public static final List<String> CATEGORIES = Categories.KEYS;
 
     /** Which input an error belongs to, so the screen can show it in the right place. */

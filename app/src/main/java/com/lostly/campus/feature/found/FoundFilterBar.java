@@ -8,7 +8,8 @@ import com.google.android.material.chip.Chip;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentFoundBrowseBinding;
 import com.lostly.campus.databinding.ItemFoundFilterChipBinding;
-import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.ui.CategoryUi;
+import java.util.Locale;
 
 /**
  * The Browse filters: search box, category chips, hide-returned switch and "Clear filters".
@@ -58,7 +59,7 @@ final class FoundFilterBar {
 
     private void setUpCategories() {
         addCategoryChip("", binding.getRoot().getContext().getString(R.string.found_filter_all));
-        for (String key : FoundForm.CATEGORIES) addCategoryChip(key, ReportLabels.category(key));
+        for (String key : FoundForm.CATEGORIES) addCategoryChip(key, CategoryUi.label(key, Locale.getDefault()));
         binding.categoryChips.setOnCheckedStateChangeListener((group, checkedIds) -> {
             if (checkedIds.isEmpty()) return;
             viewModel.filterCategory = (String) group.findViewById(checkedIds.get(0)).getTag();

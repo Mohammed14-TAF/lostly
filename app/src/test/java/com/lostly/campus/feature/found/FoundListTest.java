@@ -136,6 +136,14 @@ public class FoundListTest {
     }
 
     @Test
+    public void filter_matchesTheShownCategoryNameInEveryLanguage() {
+        assertEquals(Arrays.asList("bag"), search("حقائب"));
+        assertEquals(Arrays.asList("bag"), search("çantalar"));
+        assertEquals(Arrays.asList("phone"), search("Elektronik"));
+        assertEquals(Arrays.asList("keys"), search("مفاتيح"));
+    }
+
+    @Test
     public void filter_matchesArabicText() {
         assertEquals(Arrays.asList("bag"), search("حقيبة"));
         assertEquals(Arrays.asList("bag"), search(" كتب "));

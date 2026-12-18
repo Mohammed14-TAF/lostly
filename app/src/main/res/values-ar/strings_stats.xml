@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic text for the category statistics feature. -->
+<resources>
+    <string name="stats_title">الإحصاءات</string>
+    <string name="stats_close">إغلاق</string>
+    <string name="stats_note">بناءً على أحدث البلاغات على هذا الهاتف.</string>
+    <string name="stats_loading">جارٍ تحميل الإحصاءات…</string>
+    <string name="stats_empty">لا توجد بلاغات بعد</string>
+    <string name="stats_open_lost">مفقودات مفتوحة</string>
+    <string name="stats_open_found">موجودات مفتوحة</string>
+    <string name="stats_row_counts">مفقود %1$d · موجود %2$d</string>
+    <!-- Read by TalkBack for each category row. -->
+    <plurals name="stats_row_description">
+        <item quantity="zero">%1$s: %2$d بلاغات مفتوحة</item>
+        <item quantity="one">%1$s: %2$d بلاغ مفتوح</item>
+        <item quantity="two">%1$s: %2$d بلاغان مفتوحان</item>
+        <item quantity="few">%1$s: %2$d بلاغات مفتوحة</item>
+        <item quantity="many">%1$s: %2$d بلاغًا مفتوحًا</item>
+        <item quantity="other">%1$s: %2$d بلاغ مفتوح</item>
+    </plurals>
+</resources>

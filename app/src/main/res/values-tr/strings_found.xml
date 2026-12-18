@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for the Found screens. Write every apostrophe as \'. -->
+<resources>
+    <string name="found_mode_browse">Göz at</string>
+    <string name="found_mode_report">Bulunan eşya bildir</string>
+
+    <string name="found_list_scope">Son 50 ilandaki bulunan eşyalar.</string>
+    <string name="found_list_loading">Bulunan eşyalar yükleniyor…</string>
+    <string name="found_list_empty">Henüz bulunan eşya yok</string>
+    <string name="found_list_error">Bulunan eşyalar yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="found_returned">Teslim edildi</string>
+    <string name="found_show_details">Ayrıntıları göster</string>
+    <string name="found_open_saved">Kaydedilenler</string>
+    <string name="found_open_stats">İstatistikler</string>
+
+    <string name="found_details_found">Bulundu</string>
+    <string name="found_details_date">Bulunma tarihi: %1$s</string>
+    <string name="found_contact_by_email">E-postayla iletişime geç</string>
+    <string name="found_contact_no_email_app">E-posta uygulaması bulunamadı</string>
+    <string name="found_contact_none">Bulan kişi iletişim bilgisi paylaşmadı.</string>
+    <string name="found_contact_own">Bu senin ilanın</string>
+    <string name="found_contact_share">E-postamı paylaş</string>
+    <string name="found_contact_stop_sharing">E-postamı paylaşmayı durdur</string>
+    <string name="found_contact_failed">E-posta paylaşımı değiştirilemedi. Bağlantını kontrol edip tekrar dene.</string>
+
+    <string name="found_search_hint">Başlık, açıklama veya yerde ara</string>
+    <string name="found_filter_all">Tümü</string>
+    <string name="found_recent_title">Son aramalar</string>
+    <string name="found_recent_clear">Temizle</string>
+    <string name="found_recent_clear_description">Son aramaları temizle</string>
+    <string name="found_filter_categories">Kategoriye göre filtrele</string>
+    <string name="found_hide_returned">Teslim edilenleri gizle</string>
+    <!-- Turkish nouns stay singular after a number, so both forms are the same. -->
+    <plurals name="found_showing_count">
+        <item quantity="one">%2$d bulunan eşyadan %1$d tanesi gösteriliyor</item>
+        <item quantity="other">%2$d bulunan eşyadan %1$d tanesi gösteriliyor</item>
+    </plurals>
+    <string name="found_no_matches">Eşleşen bulunan eşya yok</string>
+    <string name="found_clear_filters">Filtreleri temizle</string>
+
+    <string name="found_form_intro">Ne bulduğunu ve nerede bulduğunu anlat, böylece sahibi onu tanıyabilir.</string>
+    <string name="found_signed_out">Bulunan eşya paylaşmak için giriş yap.</string>
+    <string name="found_sign_in">Paylaşmak için giriş yap</string>
+
+    <string name="found_field_title">Ne buldun?</string>
+    <string name="found_field_description">Açıklama</string>
+    <string name="found_field_description_hint">Renk, marka ya da sahibinin onu tanımasına yardımcı olacak her şey. Kart numarası gibi özel bilgileri yazma.</string>
+    <string name="found_field_category">Kategori</string>
+    <string name="found_field_location">Nerede buldun?</string>
+    <string name="found_field_date">Ne zaman buldun?</string>
+    <string name="found_pick_date">Bulduğun tarihi seç</string>
+    <string name="found_share_email">Bu eşya için bana ulaşılabilmesi adına e-postamı göster</string>
+    <string name="found_share_email_helper">Lostly\'de oturum açmış herkes bunu bu ilanda görebilir.</string>
+    <string name="found_share_email_verify">Paylaşmak için Hesap bölümünden e-postanı doğrula</string>
+    <string name="found_open_account">Hesabı aç</string>
+    <string name="found_submit">Bulunan eşya ilanını paylaş</string>
+
+    <string name="found_error_title">En fazla 100 karakterlik bir başlık gir.</string>
+    <string name="found_error_description">En fazla 2000 karakterlik bir açıklama gir.</string>
+    <string name="found_error_category">Bir kategori seç.</string>
+    <string name="found_error_location">En fazla 120 karakterlik bir yer gir.</string>
+    <string name="found_error_date">Bulduğun tarihi seç.</string>
+    <string name="found_error_future_date">Tarih gelecekte olamaz.</string>
+    <string name="found_error_other">Formu kontrol edip tekrar dene.</string>
+
+    <string name="found_saving">İlanın paylaşılıyor…</string>
+    <string name="found_saved">Teşekkürler! Bulunan eşya ilanın paylaşıldı.</string>
+    <string name="found_failed">İlan paylaşılamadı. Bağlantını kontrol edip tekrar dene. Yazdıkların saklandı.</string>
+</resources>

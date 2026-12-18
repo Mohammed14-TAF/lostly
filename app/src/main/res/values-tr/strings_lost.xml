@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for the Lost tab. Write every apostrophe as \'. -->
+<resources>
+    <string name="lost_signed_out">Kayıp eşya bildirmek için giriş yap.</string>
+    <string name="lost_sign_in">Giriş yap</string>
+
+    <string name="lost_list_title">Kayıp eşyalar</string>
+    <string name="lost_list_scope">Son 50 ilandaki kayıp eşyalar.</string>
+    <string name="lost_list_loading">Kayıp eşyalar yükleniyor…</string>
+    <string name="lost_list_waiting">Yükleniyor… Çevrimdışıysan kayıp eşyalar bağlantı gelince görünecek.</string>
+    <string name="lost_list_empty">Henüz kayıp eşya yok.</string>
+    <string name="lost_list_error">Kayıp eşyalar yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="lost_list_retry">Tekrar dene</string>
+    <string name="lost_add">Kayıp eşya bildir</string>
+
+    <string name="lost_show_details">Ayrıntıları göster</string>
+    <string name="lost_details_date">Kaybolma tarihi: %1$s</string>
+
+    <string name="lost_status">Durum: %1$s</string>
+    <string name="lost_status_open">Açık</string>
+    <string name="lost_status_returned">Teslim edildi</string>
+
+    <string name="lost_mark_returned">Teslim edildi olarak işaretle</string>
+    <string name="lost_mark_report">Teslim edildi olarak işaretle: %1$s</string>
+    <string name="lost_edit">Düzenle</string>
+    <string name="lost_edit_report">Düzenle: %1$s</string>
+    <string name="lost_delete">Sil</string>
+    <string name="lost_delete_report">Sil: %1$s</string>
+
+    <string name="lost_cancel">İptal</string>
+
+    <string name="lost_mark_title">Teslim edildi olarak işaretlensin mi?</string>
+    <string name="lost_mark_message">“%1$s” herkes için teslim edildi olarak görünecek. Sonrasında düzenleyemez veya geri alamazsın.</string>
+    <string name="lost_marking">İşaretleniyor… Çevrimdışıysan bağlantı gelince tamamlanacak.</string>
+    <string name="lost_marked">Kayıp ilanın teslim edildi olarak işaretlendi.</string>
+    <string name="lost_mark_failed">İlanın teslim edildi olarak işaretlenemedi. Bağlantını kontrol edip tekrar dene.</string>
+
+    <string name="lost_delete_title">Bu ilan silinsin mi?</string>
+    <string name="lost_delete_message">“%1$s” herkes için kaldırılacak. Bu işlem geri alınamaz.</string>
+    <string name="lost_deleting">Siliniyor… Çevrimdışıysan bağlantı gelince tamamlanacak.</string>
+    <string name="lost_deleted">Kayıp ilanın silindi.</string>
+    <string name="lost_delete_failed">İlanın silinemedi. Bağlantını kontrol edip tekrar dene.</string>
+
+    <string name="lost_form_title">Kayıp eşya bildir</string>
+    <string name="lost_form_intro">Diğer öğrencilerin tanıyabilmesi için ne kaybettiğini anlat. E-postan ilanda gösterilmez.</string>
+    <string name="lost_field_title">Ne kaybettin?</string>
+    <string name="lost_field_description">Açıklama (renk, marka, belirgin izler)</string>
+    <string name="lost_field_category">Kategori</string>
+    <string name="lost_field_location">Nerede kaybettin?</string>
+    <string name="lost_field_date">Ne zaman kaybettin?</string>
+    <string name="lost_date_picker_title">Kaybettiğin tarih</string>
+    <string name="lost_save">İlanı paylaş</string>
+
+    <string name="lost_edit_title">Kayıp ilanını düzenle</string>
+    <string name="lost_edit_intro">Gerekeni değiştir, sonra kaydet. Herkes güncellenmiş ilanı görecek.</string>
+    <string name="lost_edit_save">Değişiklikleri kaydet</string>
+
+    <string name="lost_posting">Paylaşılıyor… Çevrimdışıysan bağlantı gelince gönderilecek.</string>
+    <string name="lost_posted">Kayıp ilanın paylaşıldı.</string>
+    <string name="lost_post_failed">İlanın paylaşılamadı. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="lost_updating">Kaydediliyor… Çevrimdışıysan değişikliklerin bağlantı gelince gönderilecek.</string>
+    <string name="lost_updated">Kayıp ilanın güncellendi.</string>
+    <string name="lost_update_failed">Değişikliklerin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string>
+
+    <string name="lost_error_required">Bu alan zorunlu.</string>
+    <string name="lost_error_category">Bir kategori seç.</string>
+    <string name="lost_error_too_long">Çok uzun. En fazla uzunluk: %1$d.</string>
+    <string name="lost_error_invalid_date">Geçerli bir tarih seç.</string>
+    <string name="lost_error_future_date">Tarih gelecekte olamaz.</string>
+</resources>

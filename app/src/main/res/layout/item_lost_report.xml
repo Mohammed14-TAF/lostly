@@ -1,31 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One card in the Lost list: an icon (reports have no photos), title, Open/Returned badge, "Category · Place · Date",
-     the start of the description, and buttons for the report's owner only. LostReportAdapter sets the icon and badge. -->
+<!-- One card in the Lost list: the category icon, title, Open/Returned badge, "Category · Place · Date",
+     the start of the description, and buttons for the report's owner only. Tapping the card opens LostDetailsSheet.
+     LostStatusViews sets the icon and badge. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Lostly.Card.Report"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    android:layout_marginBottom="2dp">
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="@dimen/space_md">
 
         <ImageView
             android:id="@+id/lost_report_icon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_lost_icon"
-            android:importantForAccessibility="no"
-            android:padding="8dp"
-            android:src="@drawable/ic_lost_item" />
+            style="@style/Widget.Lostly.CategoryIcon"
+            android:importantForAccessibility="no" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="@dimen/space_md"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -38,50 +34,42 @@
 
                 <TextView
                     android:id="@+id/lost_report_title"
+                    style="@style/Widget.Lostly.Text.CardTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:ellipsize="end"
-                    android:maxLines="2"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:maxLines="2" />
 
                 <TextView
                     android:id="@+id/lost_report_status"
+                    style="@style/Widget.Lostly.Text.Badge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:maxLines="1"
-                    android:paddingStart="10dp"
-                    android:paddingTop="2dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="2dp"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:layout_marginStart="@dimen/space_sm" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/lost_report_details"
+                style="@style/Widget.Lostly.Text.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textSize="14sp" />
+                android:layout_marginTop="@dimen/space_xs" />
 
             <TextView
                 android:id="@+id/lost_report_description"
+                style="@style/Widget.Lostly.Text.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/space_xs"
                 android:ellipsize="end"
-                android:maxLines="2"
-                android:textSize="14sp" />
+                android:maxLines="2" />
 
-            <!-- Colours set here: the default button text is the dark brand green, hard to read in dark mode. -->
             <LinearLayout
                 android:id="@+id/lost_report_actions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/space_sm"
                 android:orientation="vertical"
                 android:visibility="gone">
 
@@ -91,9 +79,7 @@
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:text="@string/lost_mark_returned"
-                    android:textColor="?attr/colorOnSurface" />
+                    android:text="@string/lost_mark_returned" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -106,17 +92,14 @@
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:minHeight="48dp"
-                        android:text="@string/lost_edit"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:text="@string/lost_edit" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/lost_report_delete"
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:minHeight="48dp"
+                        android:layout_marginStart="@dimen/space_sm"
                         android:text="@string/lost_delete"
                         android:textColor="?attr/colorError" />
                 </LinearLayout>

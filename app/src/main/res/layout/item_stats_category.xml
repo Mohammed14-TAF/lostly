@@ -1,49 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One category row of the Stats screen: name, Lost and Found counts, and a bar of its total. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One category card of the Stats screen: icon, name, Lost and Found counts, and a bar of its total. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingStart="4dp"
-    android:paddingTop="10dp"
-    android:paddingEnd="4dp"
-    android:paddingBottom="10dp">
+    android:layout_marginTop="@dimen/space_sm">
 
-    <TextView
-        android:id="@+id/stats_row_name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/stats_row_counts"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:alpha="0.7" />
-
-    <!-- The bar: a filled part and an empty part, sized by weight in StatsAdapter. -->
     <LinearLayout
-        android:id="@+id/stats_row_bar"
         android:layout_width="match_parent"
-        android:layout_height="10dp"
-        android:layout_marginTop="6dp"
-        android:importantForAccessibility="no"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:weightSum="100">
+        android:padding="@dimen/space_md">
 
-        <View
-            android:id="@+id/stats_row_fill"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="?attr/colorPrimary" />
+        <ImageView
+            android:id="@+id/stats_row_icon"
+            style="@style/Widget.Lostly.CategoryIcon"
+            android:importantForAccessibility="no" />
 
-        <View
-            android:id="@+id/stats_row_rest"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:alpha="0.12"
-            android:background="?attr/colorOnSurface" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/stats_row_name"
+                style="@style/Widget.Lostly.Text.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/stats_row_counts"
+                style="@style/Widget.Lostly.Text.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs" />
+
+            <!-- The bar: a filled part and an empty part, sized by weight in StatsAdapter. -->
+            <LinearLayout
+                android:id="@+id/stats_row_bar"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_stats_bar_track"
+                android:importantForAccessibility="no"
+                android:orientation="horizontal"
+                android:weightSum="100">
+
+                <View
+                    android:id="@+id/stats_row_fill"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_stats_bar_fill" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

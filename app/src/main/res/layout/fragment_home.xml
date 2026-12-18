@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -8,36 +9,35 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/space_lg">
 
         <TextView
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:text="@string/home_title"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+            android:text="@string/home_title" />
 
         <TextView
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:text="@string/home_body"
-            android:textSize="18sp" />
+            android:textColor="?android:attr/textColorSecondary" />
 
         <TextView
             android:id="@+id/account_status"
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:accessibilityLiveRegion="polite"
-            android:textSize="16sp" />
+            android:layout_marginTop="@dimen/space_lg"
+            android:accessibilityLiveRegion="polite" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/open_account"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:text="@string/home_sign_in" />
 
         <com.google.android.material.button.MaterialButton
@@ -45,32 +45,32 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/home_open_lost" />
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/home_open_lost"
+            app:icon="@drawable/ic_not_listed_location" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/open_found"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/home_open_found" />
+            android:text="@string/home_open_found"
+            app:icon="@drawable/ic_where_to_vote" />
 
         <TextView
             android:id="@+id/recent_title"
+            style="@style/Widget.Lostly.Text.SectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:accessibilityHeading="true"
+            android:layout_marginTop="@dimen/space_lg"
             android:text="@string/home_recent_title"
-            android:textSize="20sp"
-            android:textStyle="bold"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/recent_message"
+            style="@style/Widget.Lostly.Text.State"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:accessibilityLiveRegion="polite"
             android:visibility="gone" />
 
@@ -78,7 +78,6 @@
             android:id="@+id/recent_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
             android:orientation="vertical"
             android:visibility="gone" />
     </LinearLayout>

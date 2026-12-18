@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Full-screen Saved list, shown by SavedScreen: a header, then loading, empty or the list. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
@@ -12,19 +11,16 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="24dp"
-        android:paddingTop="8dp"
-        android:paddingEnd="16dp">
+        android:paddingStart="@dimen/space_lg"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingEnd="@dimen/space_md">
 
         <TextView
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:accessibilityHeading="true"
-            android:text="@string/saved_title"
-            tools:targetApi="p"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:text="@string/saved_title" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/saved_close"
@@ -36,17 +32,20 @@
 
     <TextView
         android:id="@+id/saved_loading"
+        style="@style/Widget.Lostly.Text.State"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp"
+        android:paddingStart="@dimen/space_lg"
+        android:paddingEnd="@dimen/space_lg"
         android:text="@string/saved_loading" />
 
     <TextView
         android:id="@+id/saved_empty"
+        style="@style/Widget.Lostly.Text.State"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp"
-        android:text="@string/saved_empty"
+        android:paddingStart="@dimen/space_lg"
+        android:paddingEnd="@dimen/space_lg"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -55,7 +54,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
+        android:paddingStart="@dimen/space_lg"
+        android:paddingEnd="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_lg"
         android:visibility="gone" />
 </LinearLayout>

@@ -14,6 +14,7 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.local.LostlyDatabase;
 import com.lostly.campus.data.local.SavedReportRow;
 import com.lostly.campus.databinding.FragmentSavedBinding;
+import com.lostly.campus.ui.StateMessage;
 import java.util.List;
 
 /** Full-screen list of the reports the student saved, with loading and empty states. Tap a row to edit its note or remove it. */
@@ -61,6 +62,7 @@ public class SavedScreen extends DialogFragment {
         binding.savedList.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.savedList.setAdapter(adapter);
         binding.savedClose.setOnClickListener(v -> dismiss());
+        StateMessage.show(binding.savedEmpty, R.drawable.ic_saved_bookmark_outline, getText(R.string.saved_empty));
         showLoading();
         LostlyDatabase.get(requireContext()).savedReports().list()
                 .observe(getViewLifecycleOwner(), rows -> showRows(adapter, rows));

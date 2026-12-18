@@ -6,7 +6,8 @@ import java.util.List;
 
 /**
  * The one list of report categories, shared by the Lost form, the Found form and search.
- * The key is what Firestore stores; show it with {@code ReportLabels.category(key)}.
+ * The key is what Firestore stores; show it with {@code CategoryUi.label(key, locale)} (ui/CategoryUi), which
+ * also gives its icon.
  * Change this list only after the whole team agrees.
  */
 public final class Categories {

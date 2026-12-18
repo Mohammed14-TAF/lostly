@@ -10,30 +10,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/space_lg">
 
         <TextView
             android:id="@+id/lost_form_title"
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:text="@string/lost_form_title"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:text="@string/lost_form_title" />
 
         <TextView
             android:id="@+id/lost_form_intro"
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:text="@string/lost_form_intro" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lost_title_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:hint="@string/lost_field_title"
             app:counterEnabled="true"
             app:counterMaxLength="100">
@@ -51,10 +49,9 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lost_description_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:hint="@string/lost_field_description"
             app:counterEnabled="true"
             app:counterMaxLength="2000">
@@ -75,7 +72,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:hint="@string/lost_field_category">
 
             <!-- saveEnabled=false: the chosen category is restored from the ViewModel, which keeps the list unfiltered. -->
@@ -90,10 +87,9 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lost_location_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:hint="@string/lost_field_location"
             app:counterEnabled="true"
             app:counterMaxLength="120">
@@ -111,10 +107,9 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lost_date_layout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_sm"
             android:hint="@string/lost_field_date">
 
             <!-- Tapping opens the date picker; typing is disabled. The date is restored from the ViewModel. -->
@@ -134,8 +129,7 @@
             android:id="@+id/lost_save"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:minHeight="48dp"
+            android:layout_marginTop="@dimen/space_lg"
             android:text="@string/lost_save" />
 
         <ProgressBar
@@ -144,14 +138,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/lost_form_status"
+            style="@style/Widget.Lostly.Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/space_md"
             android:accessibilityLiveRegion="polite" />
     </LinearLayout>
 </ScrollView>

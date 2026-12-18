@@ -15,29 +15,27 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/space_lg">
 
             <TextView
+                style="@style/Widget.Lostly.Text.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:text="@string/lost_title"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:text="@string/lost_title" />
 
             <TextView
                 android:id="@+id/lost_message"
+                style="@style/Widget.Lostly.Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:accessibilityLiveRegion="polite"
-                android:textSize="16sp" />
+                android:layout_marginTop="@dimen/space_md"
+                android:accessibilityLiveRegion="polite" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/lost_message_action"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/space_md"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
