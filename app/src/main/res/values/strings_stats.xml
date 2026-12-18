@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text for the category statistics feature (Member 3). Kept apart from strings.xml to avoid merge conflicts. -->
+<resources>
+    <string name="stats_title">Stats</string>
+    <string name="stats_close">Close</string>
+    <string name="stats_note">Based on the latest reports on this phone.</string>
+    <string name="stats_loading">Loading stats…</string>
+    <string name="stats_empty">No reports yet</string>
+    <string name="stats_open_lost">Open lost</string>
+    <string name="stats_open_found">Open found</string>
+    <string name="stats_row_counts">Lost %1$d · Found %2$d</string>
+    <plurals name="stats_row_description">
+        <item quantity="one">%1$s: %2$d open report</item>
+        <item quantity="other">%1$s: %2$d open reports</item>
+    </plurals>
+</resources>

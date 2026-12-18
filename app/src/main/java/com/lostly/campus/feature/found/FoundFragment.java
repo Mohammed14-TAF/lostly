@@ -12,6 +12,7 @@ import com.lostly.campus.databinding.FragmentFoundBinding;
 import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.home.Tabs;
 import com.lostly.campus.feature.saved.SavedScreen;
+import com.lostly.campus.feature.stats.StatsScreen;
 
 /** The Found tab: checks sign-in and switches between the found list and the found-report form. */
 public class FoundFragment extends Fragment {
@@ -29,6 +30,7 @@ public class FoundFragment extends Fragment {
 
         binding.signIn.setOnClickListener(v -> Tabs.open(this, R.id.nav_account));
         binding.savedButton.setOnClickListener(v -> SavedScreen.show(this));
+        binding.statsButton.setOnClickListener(v -> StatsScreen.show(this));
         binding.modeToggle.addOnButtonCheckedListener((group, buttonId, checked) -> {
             if (checked) viewModel.setBrowsing(buttonId == R.id.mode_browse);
         });
@@ -53,7 +55,7 @@ public class FoundFragment extends Fragment {
     private void showSignedIn(boolean signedIn) {
         this.signedIn = signedIn;
         binding.signedOutGroup.setVisibility(signedIn ? View.GONE : View.VISIBLE);
-        binding.savedButton.setVisibility(signedIn ? View.VISIBLE : View.GONE);
+        binding.toolsRow.setVisibility(signedIn ? View.VISIBLE : View.GONE);
         binding.modeToggle.setVisibility(signedIn ? View.VISIBLE : View.GONE);
         showMode();
     }
