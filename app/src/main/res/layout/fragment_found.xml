@@ -42,16 +42,35 @@
                 android:text="@string/found_sign_in" />
         </LinearLayout>
 
-        <!-- Opens the Saved screen, shown when someone is signed in -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/saved_button"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        <!-- Saved and Stats buttons, shown when someone is signed in -->
+        <LinearLayout
+            android:id="@+id/tools_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/found_open_saved"
-            android:visibility="gone"
-            app:icon="@drawable/ic_saved_bookmark_outline" />
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/saved_button"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/found_open_saved"
+                app:icon="@drawable/ic_saved_bookmark_outline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/stats_button"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/found_open_stats"
+                app:icon="@drawable/ic_stats_chart" />
+        </LinearLayout>
 
         <!-- Browse / Report switch, shown when someone is signed in -->
         <com.google.android.material.button.MaterialButtonToggleGroup

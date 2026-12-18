@@ -44,6 +44,8 @@ public abstract class LostlyDatabase extends RoomDatabase {
 
     public abstract SearchHistoryDao searchHistory();
 
+    public abstract StatsDao stats();
+
     /** The one database for the whole app. */
     @NonNull
     public static LostlyDatabase get(@NonNull Context context) {
