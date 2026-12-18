@@ -63,6 +63,7 @@ The phone also keeps a local SQLite database through Room, in `data/local` (owne
 - Possible matches: `MatchDao.forOwner(uid, MatchDao.DEFAULT_DAYS, MatchDao.LIMIT)` — a SELF JOIN of my open lost reports with other students' open found reports in the same category, at most 7 days apart. Shown under "Possible matches" in the profile.
 - On sign-out `ReportSync` clears `reports`, `saved_reports` and `search_history` (`UserDataDao.clearAll`), so screens don't need to.
 - Never store `contactEmail` or other account data locally.
+- DAO tests go in `app/src/androidTest/java/com/lostly/campus/data/local/` and run on a real SQLite: copy the setup of `LocalDatabaseTest` (`LostlyDatabase.inMemory(...)`, `InstantTaskExecutorRule`, `LiveDataTestUtil.getOrAwaitValue(...)`). Run them in Android Studio with the emulator open (right-click `androidTest` → Run). On GitHub, the `android-tests` check runs them on an emulator; it is not required for merging.
 
 ## Branches and review
 
