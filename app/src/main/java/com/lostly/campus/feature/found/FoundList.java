@@ -1,11 +1,15 @@
 package com.lostly.campus.feature.found;
 
+import com.lostly.campus.data.Categories;
 import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.ui.CategoryUi;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
@@ -14,6 +18,11 @@ import java.util.regex.Pattern;
  */
 public final class FoundList {
     private static final Pattern COMBINING_MARKS = Pattern.compile("\\p{M}+");
+    /** Each category key's English, Turkish and Arabic names, normalised once rather than per report and keystroke. */
+    private static final Map<String, String> CATEGORY_NAMES = new HashMap<>();
+    static {
+        for (String key : Categories.KEYS) CATEGORY_NAMES.put(key, normalize(CategoryUi.allNames(key)));
+    }
 
     private FoundList() { }
 
@@ -62,7 +71,8 @@ public final class FoundList {
 
     /**
      * Keeps the reports that match every filter, in the same order. {@code query} is matched against
-     * title, description, location or category key, ignoring case, Turkish letters and accents
+     * title, description, location, category key or the category's English, Turkish or Arabic name (the screen
+     * shows the name, so typing what is shown works in every language), ignoring case, Turkish letters and accents
      * (see {@link #normalize}); blank means no text filter.
      * An empty {@code categoryKey} means all categories. {@code hideReturned} drops returned items.
      */
@@ -85,7 +95,9 @@ public final class FoundList {
         return normalize(report.title).contains(needle)
                 || normalize(report.description).contains(needle)
                 || normalize(report.location).contains(needle)
-                || normalize(report.category).contains(needle);
+                || normalize(report.category).contains(needle)
+                || (report.category != null
+                        && CATEGORY_NAMES.getOrDefault(report.category.trim(), "").contains(needle));
     }
 
     /**
@@ -103,10 +115,10 @@ public final class FoundList {
         return COMBINING_MARKS.matcher(Normalizer.normalize(folded, Normalizer.Form.NFD)).replaceAll("");
     }
 
-    /** The second line of a row: "Bags · Library · 5 Dec 2026". Empty parts are left out. */
+    /** The second line of a row: "Bags · Library · 5 Dec 2026" in the given language. Empty parts are left out. */
     public static String details(Report report, Locale locale) {
         return ReportLabels.join(
-                ReportLabels.category(report.category),
+                CategoryUi.label(report.category, locale),
                 report.location,
                 ReportLabels.date(report.eventDate, locale));
     }

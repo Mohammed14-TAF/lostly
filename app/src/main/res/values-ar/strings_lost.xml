@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic text for the Lost tab. -->
+<resources>
+    <string name="lost_signed_out">سجّل الدخول لتبلغ عن غرض مفقود.</string>
+    <string name="lost_sign_in">تسجيل الدخول</string>
+
+    <string name="lost_list_title">الأغراض المفقودة</string>
+    <string name="lost_list_scope">الأغراض المفقودة من آخر ٥٠ بلاغًا.</string>
+    <string name="lost_list_loading">جارٍ تحميل الأغراض المفقودة…</string>
+    <string name="lost_list_waiting">جارٍ التحميل… إذا كنت غير متصل بالإنترنت، فستظهر الأغراض المفقودة عند عودة الاتصال.</string>
+    <string name="lost_list_empty">لا توجد أغراض مفقودة بعد.</string>
+    <string name="lost_list_error">تعذّر تحميل الأغراض المفقودة. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="lost_list_retry">حاول مرة أخرى</string>
+    <string name="lost_add">الإبلاغ عن غرض مفقود</string>
+
+    <string name="lost_show_details">عرض التفاصيل</string>
+    <string name="lost_details_date">تاريخ الفقدان: %1$s</string>
+
+    <string name="lost_status">الحالة: %1$s</string>
+    <string name="lost_status_open">مفتوح</string>
+    <string name="lost_status_returned">مُعاد</string>
+
+    <string name="lost_mark_returned">تحديد كمُعاد</string>
+    <string name="lost_mark_report">تحديد كمُعاد: &#x2068;%1$s&#x2069;</string>
+    <string name="lost_edit">تعديل</string>
+    <string name="lost_edit_report">تعديل &#x2068;%1$s&#x2069;</string>
+    <string name="lost_delete">حذف</string>
+    <string name="lost_delete_report">حذف &#x2068;%1$s&#x2069;</string>
+
+    <string name="lost_cancel">إلغاء</string>
+
+    <string name="lost_mark_title">تحديده كمُعاد؟</string>
+    <string name="lost_mark_message">سيظهر «&#x2068;%1$s&#x2069;» كمُعاد للجميع. لن تتمكن بعدها من تعديله أو التراجع عن ذلك.</string>
+    <string name="lost_marking">جارٍ التحديد كمُعاد… إذا كنت غير متصل، فسيكتمل عند عودة الاتصال.</string>
+    <string name="lost_marked">تم تحديد بلاغ الفقدان كمُعاد.</string>
+    <string name="lost_mark_failed">تعذّر تحديد بلاغك كمُعاد. تحقّق من اتصالك وحاول مرة أخرى.</string>
+
+    <string name="lost_delete_title">حذف هذا البلاغ؟</string>
+    <string name="lost_delete_message">سيُحذف «&#x2068;%1$s&#x2069;» للجميع. لا يمكن التراجع عن ذلك.</string>
+    <string name="lost_deleting">جارٍ الحذف… إذا كنت غير متصل، فسيكتمل عند عودة الاتصال.</string>
+    <string name="lost_deleted">تم حذف بلاغ الفقدان.</string>
+    <string name="lost_delete_failed">تعذّر حذف بلاغك. تحقّق من اتصالك وحاول مرة أخرى.</string>
+
+    <string name="lost_form_title">الإبلاغ عن غرض مفقود</string>
+    <string name="lost_form_intro">صِف ما فقدته ليتعرّف عليه الطلاب الآخرون. لا يظهر بريدك الإلكتروني في البلاغ.</string>
+    <string name="lost_field_title">ماذا فقدت؟</string>
+    <string name="lost_field_description">الوصف (اللون، العلامة التجارية، العلامات المميزة)</string>
+    <string name="lost_field_category">التصنيف</string>
+    <string name="lost_field_location">أين فقدته؟</string>
+    <string name="lost_field_date">متى فقدته؟</string>
+    <string name="lost_date_picker_title">تاريخ الفقدان</string>
+    <string name="lost_save">نشر البلاغ</string>
+
+    <string name="lost_edit_title">تعديل بلاغ الفقدان</string>
+    <string name="lost_edit_intro">غيّر ما تحتاجه ثم احفظ. سيرى الجميع البلاغ بعد التحديث.</string>
+    <string name="lost_edit_save">حفظ التغييرات</string>
+
+    <string name="lost_posting">جارٍ النشر… إذا كنت غير متصل، فسيُرسل عند عودة الاتصال.</string>
+    <string name="lost_posted">تم نشر بلاغ الفقدان.</string>
+    <string name="lost_post_failed">تعذّر نشر بلاغك. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="lost_updating">جارٍ الحفظ… إذا كنت غير متصل، فستُرسل تغييراتك عند عودة الاتصال.</string>
+    <string name="lost_updated">تم تحديث بلاغ الفقدان.</string>
+    <string name="lost_update_failed">تعذّر حفظ تغييراتك. تحقّق من اتصالك وحاول مرة أخرى.</string>
+
+    <string name="lost_error_required">هذا الحقل مطلوب.</string>
+    <string name="lost_error_category">اختر تصنيفًا.</string>
+    <string name="lost_error_too_long">النص طويل جدًا. الحد الأقصى: %1$d.</string>
+    <string name="lost_error_invalid_date">اختر تاريخًا صحيحًا.</string>
+    <string name="lost_error_future_date">لا يمكن أن يكون التاريخ في المستقبل.</string>
+</resources>

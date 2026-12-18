@@ -11,6 +11,7 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.local.SavedReportRow;
 import com.lostly.campus.databinding.ItemSavedReportBinding;
 import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.ui.CategoryUi;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -55,6 +56,7 @@ final class SavedAdapter extends ListAdapter<SavedReportRow, SavedAdapter.Holder
 
         void bind(SavedReportRow row, OnRowClick onClick) {
             Locale locale = Locale.getDefault();
+            views.savedIcon.setImageResource(CategoryUi.icon(row.categoryKey));
             views.savedTitle.setText(row.title);
             views.savedType.setText("lost".equals(row.type) ? R.string.saved_type_lost : R.string.saved_type_found);
             views.savedReturned.setVisibility("returned".equals(row.status) ? View.VISIBLE : View.GONE);

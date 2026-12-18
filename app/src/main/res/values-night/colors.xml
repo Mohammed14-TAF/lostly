@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dark-mode colours: the same names as values/colors.xml. The green and red are lighter here because
-     the light-mode ones are too dark to read on dark cards and dialogs. -->
+<!-- Dark-mode colours: the same names as values/colors.xml, except launcher_background (the same in both modes).
+     The green and red are lighter here because the light-mode ones are too dark to read on dark cards and dialogs. -->
 <resources>
     <color name="primary">#7FD1B9</color>
     <color name="on_primary">#00382B</color>
@@ -13,4 +13,6 @@
 
     <color name="error">#FFB4AB</color>
     <color name="on_error">#690005</color>
+
+    <color name="outline">#2E3B35</color>
 </resources>

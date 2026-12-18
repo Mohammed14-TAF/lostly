@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text sizes, shapes and widget styles shared by every screen. Themes.xml connects the shapes and widget styles;
+     layouts use the Widget.Lostly.Text.* styles instead of setting textSize, textStyle or textColor themselves. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Type scale. Letter spacing is 0 so Arabic letters stay joined. -->
+    <style name="TextAppearance.Lostly.ScreenTitle" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.Lostly.SectionTitle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.Lostly.CardTitle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.Lostly.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.Lostly.Secondary" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <style name="TextAppearance.Lostly.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- Button text in sentence case, not all capitals. -->
+    <style name="TextAppearance.Lostly.Button" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Text styles for TextViews. viewStart keeps text on the reading side in Arabic even when it is English. -->
+    <style name="Widget.Lostly.Text" parent="">
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.Body</item>
+    </style>
+
+    <!-- Screen and section titles are headings, so TalkBack users can jump between them. -->
+    <style name="Widget.Lostly.Text.ScreenTitle">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.ScreenTitle</item>
+        <item name="android:accessibilityHeading" tools:targetApi="p">true</item>
+    </style>
+
+    <style name="Widget.Lostly.Text.SectionTitle">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.SectionTitle</item>
+        <item name="android:accessibilityHeading" tools:targetApi="p">true</item>
+    </style>
+
+    <!-- A big number, such as the totals on the Stats screen. Not a heading. -->
+    <style name="Widget.Lostly.Text.StatNumber">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.ScreenTitle</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="Widget.Lostly.Text.CardTitle">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.CardTitle</item>
+    </style>
+
+    <style name="Widget.Lostly.Text.Body" />
+
+    <style name="Widget.Lostly.Text.Secondary">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.Secondary</item>
+    </style>
+
+    <style name="Widget.Lostly.Text.Caption">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.Caption</item>
+    </style>
+
+    <!-- Loading, empty and error messages: centred, with the icon StateMessage puts above the text. -->
+    <style name="Widget.Lostly.Text.State">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.Secondary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:paddingTop">@dimen/space_lg</item>
+        <item name="android:paddingBottom">@dimen/space_md</item>
+        <item name="android:drawablePadding">@dimen/space_sm</item>
+        <item name="android:drawableTint">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- Small pill: "Open" / "Returned". Use .Open or .Returned; LostStatusViews switches the same pairs in code. -->
+    <style name="Widget.Lostly.Text.Badge">
+        <item name="android:textAppearance">@style/TextAppearance.Lostly.Caption</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+
+    <style name="Widget.Lostly.Text.Badge.Open">
+        <item name="android:background">@drawable/bg_lost_status_open</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+    </style>
+
+    <!-- Outlined, so it differs from Open by shape too, not only by colour. -->
+    <style name="Widget.Lostly.Text.Badge.Returned">
+        <item name="android:background">@drawable/bg_lost_status_returned</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Category icon at the start of a report card: the brand colour on a pale circle of the same colour.
+         It repeats the category written next to it, so give it importantForAccessibility="no" in the layout. -->
+    <style name="Widget.Lostly.CategoryIcon" parent="">
+        <item name="android:layout_width">@dimen/category_icon</item>
+        <item name="android:layout_height">@dimen/category_icon</item>
+        <item name="android:background">@drawable/bg_category_icon</item>
+        <item name="android:padding">@dimen/space_sm</item>
+        <item name="android:tint">?attr/colorPrimary</item>
+        <item name="android:src">@drawable/ic_category_other</item>
+    </style>
+
+    <!-- Every card: flat with a thin outline, so it looks the same in light and dark mode. -->
+    <style name="Widget.Lostly.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
+
+    <!-- A report row: a tappable card with the icon, title and details. -->
+    <style name="Widget.Lostly.Card.Report">
+        <item name="android:layout_marginTop">@dimen/space_sm</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Category filter chips in Found: the picked chip is filled green, so it stands out by more than a tint. -->
+    <style name="Widget.Lostly.Chip.Filter" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="android:textColor">@color/chip_text</item>
+    </style>
+
+    <!-- Bottom tabs on the screen background, like the system navigation strip under them, with a line on top. -->
+    <style name="Widget.Lostly.BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@drawable/bg_bottom_navigation</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Lostly.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Lostly.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Lostly.Large" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

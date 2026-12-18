@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8.1+: the system navigation bar takes the screen background, like the bottom tabs above it,
+     with dark buttons in light mode. Not on 8.0, which cannot draw dark buttons. Change Base.Theme.Lostly for anything else. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Lostly" parent="Base.Theme.Lostly">
+        <item name="android:navigationBarColor">?android:attr/colorBackground</item>
+        <item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
+        <!-- With three-button navigation, Android 10+ would otherwise lay a grey film over the bar. -->
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+</resources>

@@ -12,6 +12,7 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.local.CategoryStatsRow;
 import com.lostly.campus.databinding.ItemStatsCategoryBinding;
 import com.lostly.campus.feature.saved.SavedReportText;
+import com.lostly.campus.ui.CategoryUi;
 import java.util.List;
 import java.util.Locale;
 
@@ -60,12 +61,12 @@ final class StatsAdapter extends ListAdapter<CategoryStatsRow, StatsAdapter.Hold
         void bind(CategoryStatsRow row, int maxTotal) {
             String name = SavedReportText.categoryName(
                     Locale.getDefault(), row.categoryNameEn, row.categoryNameTr, row.categoryNameAr);
+            views.statsRowIcon.setImageResource(CategoryUi.icon(row.categoryKey));
             views.statsRowName.setText(name);
             views.statsRowCounts.setText(views.getRoot().getContext()
                     .getString(R.string.stats_row_counts, row.lost, row.found));
             int percent = StatsMath.barPercent(row.total, maxTotal);
             setWeight(views.statsRowFill, percent);
-            setWeight(views.statsRowRest, 100 - percent);
             views.getRoot().setContentDescription(views.getRoot().getContext()
                     .getResources().getQuantityString(R.plurals.stats_row_description, row.total, name, row.total));
         }

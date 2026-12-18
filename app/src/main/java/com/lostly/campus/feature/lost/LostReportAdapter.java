@@ -8,11 +8,14 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.material.color.MaterialColors;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.ItemLostReportBinding;
+import com.lostly.campus.ui.OptionalText;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /** Cards for the Lost list. DiffUtil redraws only the cards that changed when Firestore sends an update. */
 final class LostReportAdapter extends ListAdapter<LostReport, LostReportAdapter.Holder> {
@@ -36,19 +39,24 @@ final class LostReportAdapter extends ListAdapter<LostReport, LostReportAdapter.
     };
 
     @Nullable private final String uid;
+    private final Consumer<LostReport> onOpen;
     private final OwnerActions actions;
 
-    /** {@code uid} is the signed-in user; the buttons appear only on that user's reports. */
-    LostReportAdapter(@Nullable String uid, @NonNull OwnerActions actions) {
+    /**
+     * {@code uid} is the signed-in user; the buttons appear only on that user's reports.
+     * {@code onOpen} runs when a card is tapped (it opens the details).
+     */
+    LostReportAdapter(@Nullable String uid, @NonNull Consumer<LostReport> onOpen, @NonNull OwnerActions actions) {
         super(DIFF);
         this.uid = uid;
+        this.onOpen = onOpen;
         this.actions = actions;
     }
 
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(ItemLostReportBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
+        return new Holder(ItemLostReportBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false), onOpen);
     }
 
     @Override
@@ -58,22 +66,28 @@ final class LostReportAdapter extends ListAdapter<LostReport, LostReportAdapter.
 
     static final class Holder extends RecyclerView.ViewHolder {
         private final ItemLostReportBinding binding;
+        /** The report on this card now; the card is reused for other reports while scrolling. */
+        private LostReport report;
 
-        Holder(ItemLostReportBinding binding) {
+        Holder(ItemLostReportBinding binding, Consumer<LostReport> onOpen) {
             super(binding.getRoot());
             this.binding = binding;
+            // The tap and its TalkBack label are the same for every report, so they are set once per card.
+            itemView.setOnClickListener(v -> onOpen.accept(report));
+            ViewCompat.replaceAccessibilityAction(itemView,
+                    AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                    itemView.getContext().getString(R.string.lost_show_details), null);
         }
 
         void bind(LostReport report, @Nullable String uid, OwnerActions actions) {
+            this.report = report;
             Locale locale = binding.getRoot().getResources().getConfiguration().getLocales().get(0);
             binding.lostReportTitle.setText(report.title);
             binding.lostReportDetails.setText(report.details(locale));
-            String description = report.description == null ? "" : report.description.trim();
-            binding.lostReportDescription.setText(description);
-            binding.lostReportDescription.setVisibility(description.isEmpty() ? View.GONE : View.VISIBLE);
+            OptionalText.show(binding.lostReportDescription, report.description);
 
             // Cards are reused while scrolling, so everything below is set again for every report.
-            showStatus(report.isReturned());
+            LostStatusViews.show(binding.lostReportIcon, binding.lostReportStatus, report.category, report.isReturned());
             binding.lostReportActions.setVisibility(report.isOwnedBy(uid) ? View.VISIBLE : View.GONE);
             int changeable = report.canBeChangedBy(uid) ? View.VISIBLE : View.GONE;
             binding.lostReportMarkReturned.setVisibility(changeable);
@@ -87,24 +101,6 @@ final class LostReportAdapter extends ListAdapter<LostReport, LostReportAdapter.
             binding.lostReportMarkReturned.setOnClickListener(v -> actions.onMarkReturned(report));
             binding.lostReportEdit.setOnClickListener(v -> actions.onEdit(report));
             binding.lostReportDelete.setOnClickListener(v -> actions.onDelete(report));
-        }
-
-        /**
-         * Open: green icon and green badge. Returned: a check mark in a ring and an outlined badge, so the
-         * two differ by shape and words too, not only by colour.
-         */
-        private void showStatus(boolean returned) {
-            binding.lostReportIcon.setImageResource(returned ? R.drawable.ic_lost_returned : R.drawable.ic_lost_item);
-            binding.lostReportIcon.setBackgroundResource(returned ? R.drawable.bg_lost_icon_returned : R.drawable.bg_lost_icon);
-
-            int label = returned ? R.string.lost_status_returned : R.string.lost_status_open;
-            binding.lostReportStatus.setText(label);
-            describe(binding.lostReportStatus, R.string.lost_status, itemView.getContext().getString(label));
-            binding.lostReportStatus.setBackgroundResource(
-                    returned ? R.drawable.bg_lost_status_returned : R.drawable.bg_lost_status_open);
-            binding.lostReportStatus.setTextColor(MaterialColors.getColor(binding.lostReportStatus, returned
-                    ? com.google.android.material.R.attr.colorOnSurface
-                    : com.google.android.material.R.attr.colorOnPrimary));
         }
 
         private static void describe(View view, @StringRes int text, String value) {

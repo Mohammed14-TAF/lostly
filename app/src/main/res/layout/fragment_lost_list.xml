@@ -12,44 +12,41 @@
         android:orientation="vertical">
 
         <TextView
+            style="@style/Widget.Lostly.Text.ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="24dp"
-            android:paddingTop="24dp"
-            android:paddingEnd="24dp"
-            android:accessibilityHeading="true"
-            android:text="@string/lost_list_title"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:paddingStart="@dimen/space_lg"
+            android:paddingTop="@dimen/space_lg"
+            android:paddingEnd="@dimen/space_lg"
+            android:text="@string/lost_list_title" />
 
         <TextView
+            style="@style/Widget.Lostly.Text.Secondary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
-            android:text="@string/lost_list_scope"
-            android:textSize="14sp" />
+            android:layout_marginTop="@dimen/space_xs"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingEnd="@dimen/space_lg"
+            android:text="@string/lost_list_scope" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/lost_list_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="24dp"
+            android:layout_marginStart="@dimen/space_lg"
+            android:layout_marginTop="@dimen/space_md"
+            android:layout_marginEnd="@dimen/space_lg"
             android:indeterminate="true"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/lost_list_message"
+            style="@style/Widget.Lostly.Text.State"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingEnd="@dimen/space_lg"
             android:accessibilityLiveRegion="polite"
-            android:textSize="16sp"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
@@ -57,9 +54,7 @@
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
+            android:layout_gravity="center_horizontal"
             android:text="@string/lost_list_retry"
             android:visibility="gone" />
 
@@ -70,24 +65,21 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="88dp"
+            android:paddingStart="@dimen/space_lg"
+            android:paddingTop="@dimen/space_sm"
+            android:paddingEnd="@dimen/space_lg"
+            android:paddingBottom="@dimen/fab_clearance"
             android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
     </LinearLayout>
 
-    <!-- Colours set here: the theme has no colorOnSecondary, so the default text would be black on green. -->
+    <!-- The theme's colorSecondary / colorOnSecondary colour it: green with readable text in both modes. -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/lost_add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
+        android:layout_margin="@dimen/space_md"
         android:text="@string/lost_add"
-        android:textColor="?attr/colorOnPrimary"
-        app:backgroundTint="?attr/colorPrimary"
-        app:icon="@drawable/ic_lost_add"
-        app:iconTint="?attr/colorOnPrimary" />
+        app:icon="@drawable/ic_add" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

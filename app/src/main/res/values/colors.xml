@@ -16,4 +16,10 @@
 
     <color name="error">#B00020</color>
     <color name="on_error">#FFFFFF</color>
+
+    <!-- Card outlines and the line above the bottom tabs -->
+    <color name="outline">#D6DED9</color>
+
+    <!-- App icon and splash circle: the light-mode green in both modes, so the icon stays the same. -->
+    <color name="launcher_background">#176B57</color>
 </resources>

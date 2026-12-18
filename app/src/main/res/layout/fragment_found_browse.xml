@@ -9,29 +9,31 @@
     <!-- Shown after a successful post, at the top so it is seen. -->
     <TextView
         android:id="@+id/saved_message"
+        style="@style/Widget.Lostly.Text.Body"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_md"
         android:accessibilityLiveRegion="polite"
         android:text="@string/found_saved"
+        android:textColor="?attr/colorPrimary"
         android:textStyle="bold"
         android:visibility="gone" />
 
     <TextView
+        style="@style/Widget.Lostly.Text.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/found_list_scope"
-        android:textSize="14sp" />
+        android:layout_marginTop="@dimen/space_md"
+        android:text="@string/found_list_scope" />
 
     <!-- Filters. saveEnabled is off: FoundViewModel keeps their values and puts them back. -->
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:hint="@string/found_search_hint"
         app:endIconMode="clear_text"
-        app:startIconDrawable="@android:drawable/ic_menu_search">
+        app:startIconDrawable="@drawable/ic_search">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search_input"
@@ -40,7 +42,7 @@
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1"
-            android:minHeight="48dp"
+            android:minHeight="@dimen/touch_target"
             android:saveEnabled="false" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -59,11 +61,11 @@
             android:orientation="horizontal">
 
             <TextView
+                style="@style/Widget.Lostly.Text.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/found_recent_title"
-                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.button.MaterialButton
@@ -85,7 +87,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:scrollbars="none">
 
         <!-- "All" plus one chip per category, added by FoundFilterBar. -->
@@ -104,32 +106,32 @@
         android:id="@+id/hide_returned"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
+        android:minHeight="@dimen/touch_target"
         android:saveEnabled="false"
         android:text="@string/found_hide_returned" />
 
     <TextView
         android:id="@+id/result_count"
+        style="@style/Widget.Lostly.Text.Secondary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:accessibilityLiveRegion="polite"
-        android:textSize="14sp"
         android:visibility="gone" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/list_progress"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_sm"
         android:indeterminate="true"
         android:visibility="gone" />
 
     <TextView
         android:id="@+id/list_message"
+        style="@style/Widget.Lostly.Text.State"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:accessibilityLiveRegion="polite"
         android:visibility="gone" />
 
@@ -138,6 +140,7 @@
         style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:text="@string/found_clear_filters"
         android:visibility="gone" />
 
@@ -145,6 +148,5 @@
         android:id="@+id/found_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
         android:orientation="vertical" />
 </LinearLayout>

@@ -1,6 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lost and Found share one pin shape: a question mark for "lost", a tick for "found". -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_home" android:title="@string/home" android:icon="@drawable/ic_lostly" />
-    <item android:id="@+id/nav_lost" android:title="@string/lost" android:icon="@android:drawable/ic_menu_help" />
-    <item android:id="@+id/nav_found" android:title="@string/found" android:icon="@android:drawable/ic_menu_search" />
-    <item android:id="@+id/nav_account" android:title="@string/account" android:icon="@android:drawable/ic_menu_myplaces" />
+    <item android:id="@+id/nav_home" android:title="@string/home" android:icon="@drawable/ic_home" />
+    <item android:id="@+id/nav_lost" android:title="@string/lost" android:icon="@drawable/ic_not_listed_location" />
+    <item android:id="@+id/nav_found" android:title="@string/found" android:icon="@drawable/ic_where_to_vote" />
+    <item android:id="@+id/nav_account" android:title="@string/account" android:icon="@drawable/ic_person" />
 </menu>

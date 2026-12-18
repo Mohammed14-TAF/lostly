@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for the category statistics feature. -->
+<resources>
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_close">Kapat</string>
+    <string name="stats_note">Bu telefondaki son ilanlara göre.</string>
+    <string name="stats_loading">İstatistikler yükleniyor…</string>
+    <string name="stats_empty">Henüz ilan yok</string>
+    <string name="stats_open_lost">Açık kayıp</string>
+    <string name="stats_open_found">Açık bulunan</string>
+    <string name="stats_row_counts">Kayıp %1$d · Bulunan %2$d</string>
+    <!-- Read by TalkBack for each category row. -->
+    <plurals name="stats_row_description">
+        <item quantity="one">%1$s: %2$d açık ilan</item>
+        <item quantity="other">%1$s: %2$d açık ilan</item>
+    </plurals>
+</resources>

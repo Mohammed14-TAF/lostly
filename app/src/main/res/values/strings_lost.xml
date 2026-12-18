@@ -15,6 +15,10 @@
     <string name="lost_list_retry">Try again</string>
     <string name="lost_add">Report lost item</string>
 
+    <!-- Tapping a card opens LostDetailsSheet. TalkBack says "double-tap to show details". -->
+    <string name="lost_show_details">Show details</string>
+    <string name="lost_details_date">Lost on %1$s</string>
+
     <!-- Status badge on a card. TalkBack reads "Status: Open", so it is not mistaken for a button. -->
     <string name="lost_status">Status: %1$s</string>
     <string name="lost_status_open">Open</string>

@@ -16,9 +16,8 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentFoundFormBinding;
 import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.ui.CategoryUi;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 /** "Report found item": the form with category, date picker, email opt-in, submit and error messages. */
@@ -52,15 +51,14 @@ public class FoundFormFragment extends Fragment {
     // ---- Category: a fixed list of agreed keys, shown as readable labels ----
 
     private void setUpCategory() {
-        List<String> labels = new ArrayList<>();
-        for (String key : FoundForm.CATEGORIES) labels.add(ReportLabels.category(key));
-        binding.categoryInput.setAdapter(new FoundCategoryAdapter(requireContext(), labels));
+        // CategoryUi.labels follows Categories.KEYS, which is FoundForm.CATEGORIES, so position i is key i.
+        binding.categoryInput.setAdapter(new FoundCategoryAdapter(requireContext(), CategoryUi.labels(Locale.getDefault())));
         binding.categoryInput.setOnItemClickListener((parent, item, position, id) -> {
             viewModel.categoryKey = FoundForm.CATEGORIES.get(position);
             binding.categoryLayout.setError(null);
         });
         // Restore the picked category after rotation without opening the list.
-        binding.categoryInput.setText(ReportLabels.category(viewModel.categoryKey), false);
+        binding.categoryInput.setText(CategoryUi.label(viewModel.categoryKey, Locale.getDefault()), false);
     }
 
     // ---- Date: picked with MaterialDatePicker, stored as YYYY-MM-DD, never in the future ----

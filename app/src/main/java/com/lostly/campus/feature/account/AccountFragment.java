@@ -25,6 +25,8 @@ import com.lostly.campus.databinding.FragmentAccountBinding;
 import com.lostly.campus.databinding.ItemHomeReportBinding;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.home.Tabs;
+import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.StateMessage;
 import java.util.List;
 import java.util.Locale;
 
@@ -117,10 +119,10 @@ public class AccountFragment extends Fragment {
         if (myReportsListener != null && uid.equals(myReportsOwner)) return;
         stopMyReports();
         myReportsOwner = uid;
-        showMyReportsMessage(R.string.account_my_reports_loading);
+        showMyReportsMessage(StateMessage.Kind.LOADING, R.string.account_my_reports_loading);
         myReportsListener = MyReports.query(uid).addSnapshotListener((snapshot, error) -> {
             if (binding == null) return;
-            if (error != null || snapshot == null) showMyReportsMessage(R.string.account_my_reports_error);
+            if (error != null || snapshot == null) showMyReportsMessage(StateMessage.Kind.ERROR, R.string.account_my_reports_error);
             else showMyReports(MyReports.newestFirst(snapshot.getDocuments()));
         });
     }
@@ -132,29 +134,31 @@ public class AccountFragment extends Fragment {
         if (binding != null) binding.myReportsList.removeAllViews();
     }
 
-    private void showMyReportsMessage(@StringRes int message) {
+    private void showMyReportsMessage(StateMessage.Kind kind, @StringRes int message) {
         binding.myReportsList.removeAllViews();
-        binding.myReportsMessage.setText(message);
-        binding.myReportsMessage.setVisibility(View.VISIBLE);
+        StateMessage.show(binding.myReportsMessage, kind, message);
     }
 
     private void showMyReports(List<DocumentSnapshot> reports) {
         if (reports.isEmpty()) {
-            showMyReportsMessage(R.string.account_my_reports_empty);
+            showMyReportsMessage(StateMessage.Kind.EMPTY, R.string.account_my_reports_empty);
             return;
         }
         binding.myReportsMessage.setVisibility(View.GONE);
         binding.myReportsList.removeAllViews();
+        Locale locale = Locale.getDefault();
         for (DocumentSnapshot report : reports) {
             boolean lost = "lost".equals(report.getString("type"));
             boolean returned = "returned".equals(report.getString("status"));
+            String category = report.getString("category");
             ItemHomeReportBinding row = ItemHomeReportBinding.inflate(getLayoutInflater(), binding.myReportsList, false);
+            row.reportIcon.setImageResource(CategoryUi.icon(category));
             row.reportTitle.setText(report.getString("title"));
             row.reportDetails.setText(ReportLabels.join(
                     getString(lost ? R.string.lost : R.string.found),
-                    ReportLabels.category(report.getString("category")),
+                    CategoryUi.label(category, locale),
                     getString(returned ? R.string.report_status_returned : R.string.report_status_open),
-                    ReportLabels.date(report.getString("eventDate"), Locale.getDefault())));
+                    ReportLabels.date(report.getString("eventDate"), locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, lost ? R.id.nav_lost : R.id.nav_found));
             binding.myReportsList.addView(row.getRoot());
         }
@@ -183,19 +187,21 @@ public class AccountFragment extends Fragment {
         if (binding == null) return;
         binding.matchesList.removeAllViews();
         if (found == null || found.isEmpty()) {
-            binding.matchesMessage.setText(getString(R.string.account_matches_empty, MatchDao.DEFAULT_DAYS));
-            binding.matchesMessage.setVisibility(View.VISIBLE);
+            StateMessage.show(binding.matchesMessage, StateMessage.Kind.EMPTY,
+                    getString(R.string.account_matches_empty, MatchDao.DEFAULT_DAYS));
             return;
         }
         binding.matchesMessage.setVisibility(View.GONE);
+        Locale locale = Locale.getDefault();
         for (ReportMatch match : found) {
             ItemHomeReportBinding row = ItemHomeReportBinding.inflate(getLayoutInflater(), binding.matchesList, false);
+            row.reportIcon.setImageResource(CategoryUi.icon(match.categoryKey));
             row.reportTitle.setText(getString(R.string.account_matches_found, match.foundTitle));
             row.reportDetails.setText(ReportLabels.join(
                     getString(R.string.account_matches_for, match.lostTitle),
-                    ReportLabels.category(match.categoryKey),
+                    CategoryUi.label(match.categoryKey, locale),
                     match.foundLocation,
-                    ReportLabels.date(match.foundDate, Locale.getDefault())));
+                    ReportLabels.date(match.foundDate, locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, R.id.nav_found));
             binding.matchesList.addView(row.getRoot());
         }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Round background behind the icon on a Lost card. -->
+<!-- Filled part of a Stats bar. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
+    android:shape="rectangle">
+    <corners android:radius="4dp" />
     <solid android:color="?attr/colorPrimary" />
 </shape>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One recent search. Tapping it fills the search box and picks its category chip. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Lostly.Text.Body"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:clickable="true"
@@ -9,5 +10,4 @@
     android:foreground="?attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:maxLines="1"
-    android:minHeight="48dp"
-    android:textSize="16sp" />
+    android:minHeight="@dimen/touch_target" />

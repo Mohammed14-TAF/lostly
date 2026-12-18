@@ -17,8 +17,9 @@ import com.lostly.campus.R;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentLostFormBinding;
-import com.lostly.campus.feature.home.ReportLabels;
+import com.lostly.campus.ui.CategoryUi;
 import java.time.LocalDate;
+import java.util.Locale;
 
 /**
  * Form for posting a lost report, or for editing one when created with {@link #edit}. Opened on top of
@@ -74,7 +75,7 @@ public class LostFormFragment extends Fragment {
         }
 
         // The team's shared category list: the key is stored, the label is what the rest of the app shows.
-        binding.lostCategoryInput.setSimpleItems(categoryLabels());
+        binding.lostCategoryInput.setSimpleItems(CategoryUi.labels(locale()).toArray(new String[0]));
         binding.lostCategoryInput.setOnItemClickListener((parent, item, position, id) -> {
             model.setCategoryKey(Categories.KEYS.get(position));
             binding.lostCategoryLayout.setError(null);
@@ -152,9 +153,9 @@ public class LostFormFragment extends Fragment {
 
     /** Shows the category and date kept in the ViewModel. */
     private void showChoices() {
-        binding.lostCategoryInput.setText(ReportLabels.category(model.categoryKey()), false);
+        binding.lostCategoryInput.setText(CategoryUi.label(model.categoryKey(), locale()), false);
         String date = model.eventDate();
-        binding.lostDateInput.setText(date.isEmpty() ? "" : LostDates.display(date, getResources().getConfiguration().getLocales().get(0)));
+        binding.lostDateInput.setText(date.isEmpty() ? "" : LostDates.display(date, locale()));
     }
 
     private void openDatePicker() {
@@ -201,11 +202,9 @@ public class LostFormFragment extends Fragment {
         }
     }
 
-    /** One label per key in Categories.KEYS, in the same order, so a list position maps back to its key. */
-    private static String[] categoryLabels() {
-        String[] labels = new String[Categories.KEYS.size()];
-        for (int i = 0; i < labels.length; i++) labels[i] = ReportLabels.category(Categories.KEYS.get(i));
-        return labels;
+    /** The app's language, for category names and dates. */
+    private Locale locale() {
+        return getResources().getConfiguration().getLocales().get(0);
     }
 
     private static String text(EditText input) {

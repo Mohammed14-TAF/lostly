@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -19,6 +18,9 @@ import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentFoundDetailsBinding;
 import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.saved.SaveReportButton;
+import com.lostly.campus.ui.BottomSheets;
+import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.OptionalText;
 import java.util.Locale;
 
 /**
@@ -75,16 +77,24 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        BottomSheets.openFully(this);
+    }
+
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         binding = FragmentFoundDetailsBinding.bind(view);
-        FoundDetails details = FoundDetails.of(reportFromArguments(), Locale.getDefault());
-        showText(binding.detailsTitle, details.title);
+        FoundList.Report report = reportFromArguments();
+        FoundDetails details = FoundDetails.of(report, Locale.getDefault());
+        binding.detailsIcon.setImageResource(CategoryUi.icon(report.category));
+        OptionalText.show(binding.detailsTitle, details.title);
         binding.detailsReturned.setVisibility(details.returned ? View.VISIBLE : View.GONE);
-        showText(binding.detailsCategory, details.category);
-        showText(binding.detailsLocation, details.location);
-        showText(binding.detailsDate,
+        OptionalText.show(binding.detailsCategory, details.category);
+        OptionalText.show(binding.detailsLocation, details.location);
+        OptionalText.show(binding.detailsDate,
                 details.date.isEmpty() ? "" : getString(R.string.found_details_date, details.date));
-        showText(binding.detailsDescription, details.description);
+        OptionalText.show(binding.detailsDescription, details.description);
 
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
 
@@ -121,12 +131,6 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                 args.getString(ARG_CONTACT_EMAIL));
     }
 
-    /** Missing fields are simply hidden. */
-    private static void showText(TextView view, String text) {
-        view.setText(text);
-        view.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
-    }
-
     // ---- Contact: email the finder, or share / stop sharing my own email ----
 
     private void showContact() {
@@ -146,8 +150,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
 
     /** Empty texts are hidden; a {@code button} of 0 hides the button. */
     private void showContactParts(String message, String email, @StringRes int button) {
-        showText(binding.contactMessage, message);
-        showText(binding.contactEmail, email);
+        OptionalText.show(binding.contactMessage, message);
+        OptionalText.show(binding.contactEmail, email);
         binding.contactButton.setVisibility(button == 0 ? View.GONE : View.VISIBLE);
         if (button != 0) binding.contactButton.setText(button);
     }
@@ -162,7 +166,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
             error = contact.failureMessage() != null
                     ? contact.failureMessage() : getString(R.string.found_contact_failed);
         }
-        showText(binding.contactError, error);
+        OptionalText.show(binding.contactError, error);
     }
 
     private void onContactButton(FoundDetails.Contact state, String email) {
@@ -179,7 +183,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException noEmailApp) {
-            showText(binding.contactError, getString(R.string.found_contact_no_email_app));
+            OptionalText.show(binding.contactError, getString(R.string.found_contact_no_email_app));
         }
     }
 

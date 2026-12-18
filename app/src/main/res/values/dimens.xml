@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spacing grid: use these instead of typing dp values in layouts. -->
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+
+    <!-- Smallest size of anything a finger taps. -->
+    <dimen name="touch_target">48dp</dimen>
+    <!-- Round category icon at the start of a report card. -->
+    <dimen name="category_icon">40dp</dimen>
+    <!-- Icon above a loading, empty or error message (StateMessage). -->
+    <dimen name="state_icon">40dp</dimen>
+    <!-- Bottom padding of the Lost list, so the last card clears the "Report lost item" button. -->
+    <dimen name="fab_clearance">88dp</dimen>
+</resources>

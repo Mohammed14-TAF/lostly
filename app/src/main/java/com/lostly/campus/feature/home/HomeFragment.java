@@ -14,6 +14,8 @@ import com.lostly.campus.data.ItemRepository;
 import com.lostly.campus.databinding.FragmentHomeBinding;
 import com.lostly.campus.databinding.ItemHomeReportBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.StateMessage;
 import java.util.List;
 import java.util.Locale;
 
@@ -67,7 +69,7 @@ public class HomeFragment extends Fragment {
         recentListener = new ItemRepository().latest().limit(RECENT_COUNT)
                 .addSnapshotListener((snapshot, error) -> {
                     if (binding == null) return;
-                    if (error != null || snapshot == null) showRecentMessage(R.string.home_recent_error);
+                    if (error != null || snapshot == null) showRecentMessage(StateMessage.Kind.ERROR, R.string.home_recent_error);
                     else showReports(snapshot.getDocuments());
                 });
     }
@@ -87,28 +89,30 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    private void showRecentMessage(@StringRes int message) {
+    private void showRecentMessage(StateMessage.Kind kind, @StringRes int message) {
         binding.recentList.removeAllViews();
-        binding.recentMessage.setText(message);
-        binding.recentMessage.setVisibility(View.VISIBLE);
+        StateMessage.show(binding.recentMessage, kind, message);
     }
 
     private void showReports(List<DocumentSnapshot> reports) {
         if (reports.isEmpty()) {
-            showRecentMessage(R.string.home_recent_empty);
+            showRecentMessage(StateMessage.Kind.EMPTY, R.string.home_recent_empty);
             return;
         }
         binding.recentMessage.setVisibility(View.GONE);
         binding.recentList.removeAllViews();
+        Locale locale = Locale.getDefault();
         for (DocumentSnapshot report : reports) {
             boolean lost = "lost".equals(report.getString("type"));
+            String category = report.getString("category");
             ItemHomeReportBinding row = ItemHomeReportBinding.inflate(getLayoutInflater(), binding.recentList, false);
+            row.reportIcon.setImageResource(CategoryUi.icon(category));
             row.reportTitle.setText(report.getString("title"));
             row.reportDetails.setText(ReportLabels.join(
                     getString(lost ? R.string.lost : R.string.found),
-                    ReportLabels.category(report.getString("category")),
+                    CategoryUi.label(category, locale),
                     report.getString("location"),
-                    ReportLabels.date(report.getString("eventDate"), Locale.getDefault())));
+                    ReportLabels.date(report.getString("eventDate"), locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, lost ? R.id.nav_lost : R.id.nav_found));
             binding.recentList.addView(row.getRoot());
         }

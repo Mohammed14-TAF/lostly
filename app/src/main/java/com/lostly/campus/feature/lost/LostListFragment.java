@@ -14,13 +14,14 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentLostListBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.ui.StateMessage;
 import java.util.function.Consumer;
 
 /**
  * The Lost tab's first screen: lost reports among the 50 newest reports, with loading, waiting,
- * empty and error states. The "Report lost item" button opens the form on top of the list, and the
- * signed-in user's own reports have Delete and, while open, Mark returned and Edit (the same form, filled
- * in). Deleting and marking returned ask first.
+ * empty and error states. Tapping a card opens its details, where it can be saved. The "Report lost item"
+ * button opens the form on top of the list, and the signed-in user's own reports have Delete and, while open,
+ * Mark returned and Edit (the same form, filled in). Deleting and marking returned ask first.
  */
 public class LostListFragment extends Fragment {
     private FragmentLostListBinding binding;
@@ -35,7 +36,7 @@ public class LostListFragment extends Fragment {
         model = new ViewModelProvider(this).get(LostListViewModel.class);
         FirebaseUser user = Session.currentUser(requireContext());
         String uid = user == null ? null : user.getUid();
-        LostReportAdapter cards = new LostReportAdapter(uid, new LostReportAdapter.OwnerActions() {
+        LostReportAdapter.OwnerActions ownerActions = new LostReportAdapter.OwnerActions() {
             @Override
             public void onMarkReturned(@NonNull LostReport report) {
                 LostConfirmDialog.show(getChildFragmentManager(), LostConfirmDialog.Action.MARK_RETURNED, report);
@@ -50,7 +51,9 @@ public class LostListFragment extends Fragment {
             public void onDelete(@NonNull LostReport report) {
                 LostConfirmDialog.show(getChildFragmentManager(), LostConfirmDialog.Action.DELETE, report);
             }
-        });
+        };
+        LostReportAdapter cards = new LostReportAdapter(uid,
+                report -> LostDetailsSheet.show(getChildFragmentManager(), report), ownerActions);
         adapter = cards;
         binding.lostList.setAdapter(cards);
         cards.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
@@ -143,14 +146,15 @@ public class LostListFragment extends Fragment {
         adapter.submitList(state.reports);
 
         int message;
+        StateMessage.Kind look = StateMessage.Kind.LOADING;
         switch (state.kind) {
             case LOADING: message = R.string.lost_list_loading; break;
             case WAITING: message = R.string.lost_list_waiting; break;
-            case EMPTY: message = R.string.lost_list_empty; break;
-            case ERROR: message = R.string.lost_list_error; break;
+            case EMPTY: message = R.string.lost_list_empty; look = StateMessage.Kind.EMPTY; break;
+            case ERROR: message = R.string.lost_list_error; look = StateMessage.Kind.ERROR; break;
             default: message = 0;
         }
-        binding.lostListMessage.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
-        if (message != 0) binding.lostListMessage.setText(message);
+        if (message == 0) binding.lostListMessage.setVisibility(View.GONE);
+        else StateMessage.show(binding.lostListMessage, look, message);
     }
 }

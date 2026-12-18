@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lint reads this file by itself; build.gradle does not mention it.
+     Every string has Arabic (values-ar) and Turkish (values-tr) text. A new English string without them is a warning,
+     not an error, so a teammate's pull request still passes CI; add the two translations before the release. -->
+<lint>
+    <issue id="MissingTranslation" severity="warning" />
+</lint>

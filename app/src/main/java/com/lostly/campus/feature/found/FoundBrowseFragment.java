@@ -19,16 +19,23 @@ import com.lostly.campus.data.ItemRepository;
 import com.lostly.campus.databinding.FragmentFoundBrowseBinding;
 import com.lostly.campus.databinding.ItemFoundReportBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.StateMessage;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /** "Browse": lists found items from the 50 newest reports with search and filters, plus the "Thanks!" message. Tapping a row opens its details. */
 public class FoundBrowseFragment extends Fragment {
     private FragmentFoundBrowseBinding binding;
     private FoundViewModel viewModel;
     private ListenerRegistration foundListener;
-    /** The found items from the last snapshot, filtered in memory; null while loading or after an error. */
+    /**
+     * The found items from the last snapshot, filtered in memory; null while loading or after an error.
+     * found_list holds one row per item in the same order, so row i belongs to allReports.get(i).
+     */
     @Nullable private List<FoundList.Report> allReports;
     /** Remembers searches and shows them under the search box; set in onViewCreated. */
     private FoundRecentSearches recents;
@@ -93,7 +100,7 @@ public class FoundBrowseFragment extends Fragment {
         showListLoading();
         foundListener = new ItemRepository().latest().addSnapshotListener((snapshot, error) -> {
             if (binding == null) return;
-            if (error != null || snapshot == null) showListMessage(R.string.found_list_error);
+            if (error != null || snapshot == null) showListMessage(StateMessage.Kind.ERROR, R.string.found_list_error);
             else showReports(toReports(snapshot.getDocuments()));
         });
     }
@@ -124,26 +131,30 @@ public class FoundBrowseFragment extends Fragment {
 
     private void showListLoading() {
         allReports = null;
-        showListMessage(R.string.found_list_loading);
+        showListMessage(StateMessage.Kind.LOADING, R.string.found_list_loading);
         binding.listProgress.setVisibility(View.VISIBLE);
     }
 
-    private void showListMessage(@StringRes int message) {
+    private void showListMessage(StateMessage.Kind kind, @StringRes int message) {
         allReports = null;
         binding.foundList.removeAllViews();
         binding.listProgress.setVisibility(View.GONE);
         binding.resultCount.setVisibility(View.GONE);
         binding.clearFilters.setVisibility(View.GONE);
-        binding.listMessage.setText(message);
-        binding.listMessage.setVisibility(View.VISIBLE);
+        StateMessage.show(binding.listMessage, kind, message);
     }
 
     private void showReports(List<FoundList.Report> reports) {
         if (reports.isEmpty()) {
-            showListMessage(R.string.found_list_empty);
+            showListMessage(StateMessage.Kind.EMPTY, R.string.found_list_empty);
             return;
         }
         allReports = reports;
+        // Rows are made once per snapshot; typing in the search box only shows or hides them.
+        binding.foundList.removeAllViews();
+        Locale locale = Locale.getDefault();
+        String openDetails = getString(R.string.found_show_details);
+        for (FoundList.Report report : reports) addRow(report, locale, openDetails);
         showFiltered();
     }
 
@@ -157,23 +168,26 @@ public class FoundBrowseFragment extends Fragment {
         binding.resultCount.setText(getResources().getQuantityString(
                 R.plurals.found_showing_count, allReports.size(), shown.size(), allReports.size()));
         binding.resultCount.setVisibility(View.VISIBLE);
-        binding.listMessage.setText(R.string.found_no_matches);
-        binding.listMessage.setVisibility(none ? View.VISIBLE : View.GONE);
+        if (none) StateMessage.show(binding.listMessage, StateMessage.Kind.NO_MATCHES, R.string.found_no_matches);
+        else binding.listMessage.setVisibility(View.GONE);
         binding.clearFilters.setVisibility(none ? View.VISIBLE : View.GONE);
-        binding.foundList.removeAllViews();
-        Locale locale = Locale.getDefault();
-        for (FoundList.Report report : shown) addRow(report, locale);
+        // filter() returns the same Report objects, so a set of them tells which rows stay visible.
+        Set<FoundList.Report> visible = new HashSet<>(shown);
+        for (int i = 0; i < allReports.size(); i++) {
+            binding.foundList.getChildAt(i).setVisibility(visible.contains(allReports.get(i)) ? View.VISIBLE : View.GONE);
+        }
     }
 
-    private void addRow(FoundList.Report report, Locale locale) {
+    private void addRow(FoundList.Report report, Locale locale, String openDetails) {
         ItemFoundReportBinding row = ItemFoundReportBinding.inflate(getLayoutInflater(), binding.foundList, false);
+        row.reportIcon.setImageResource(CategoryUi.icon(report.category));
         row.reportTitle.setText(report.title);
         row.reportDetails.setText(FoundList.details(report, locale));
         row.reportReturned.setVisibility(FoundList.isReturned(report) ? View.VISIBLE : View.GONE);
         View root = row.getRoot();
         root.setOnClickListener(v -> FoundDetailsSheet.show(getChildFragmentManager(), report));
         ViewCompat.replaceAccessibilityAction(root, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
-                getString(R.string.found_show_details), null);
+                openDetails, null);
         binding.foundList.addView(root);
     }
 }

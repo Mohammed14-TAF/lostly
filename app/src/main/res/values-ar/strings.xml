@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic text. &#x2068;…&#x2069; keeps an email or title in its own direction inside an Arabic sentence. -->
+<resources>
+    <string name="home">الرئيسية</string>
+    <string name="lost">المفقودات</string>
+    <string name="found">الموجودات</string>
+    <string name="account">الحساب</string>
+    <string name="home_title">اعثر من جديد على ما يهمّك.</string>
+    <string name="home_body">منصّة المفقودات والموجودات في حرمك الجامعي، نبنيها معًا. تصفّح بلاغات المفقودات والموجودات أو أدِر حسابك من التبويبات في الأسفل.</string>
+    <string name="firebase_missing">Firebase غير متصل. اتبع الملف docs/FIREBASE_SETUP.md لربط مشروع Spark المجاني.</string>
+    <string name="lost_title">هل فقدت شيئًا؟</string>
+    <string name="found_title">هل وجدت شيئًا؟</string>
+    <string name="account_title">حسابك الجامعي</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="register">إنشاء حساب</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="auth_working">جارٍ الاتصال…</string>
+    <string name="signed_in_as">تم تسجيل الدخول باسم &#x2068;%1$s&#x2069;</string>
+</resources>

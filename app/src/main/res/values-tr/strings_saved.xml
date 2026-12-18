@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text for the Saved reports feature. -->
+<resources>
+    <string name="saved_button_save">Kaydet</string>
+    <string name="saved_button_saved">Kaydedildi</string>
+    <string name="saved_error_not_ready">Bu ilan henüz kaydedilemedi. Birazdan tekrar dene.</string>
+
+    <string name="saved_title">Kaydedilenler</string>
+    <string name="saved_close">Kapat</string>
+    <string name="saved_loading">Kaydedilenler yükleniyor…</string>
+    <string name="saved_empty">Henüz kaydedilen eşya yok</string>
+    <string name="saved_type_lost">Kayıp</string>
+    <string name="saved_type_found">Bulunan</string>
+    <string name="saved_returned">Teslim edildi</string>
+
+    <string name="saved_note_hint">Özel not (isteğe bağlı)</string>
+    <string name="saved_note_save">Notu kaydet</string>
+    <string name="saved_remove">Kaydedilenlerden çıkar</string>
+    <string name="saved_cancel">İptal</string>
+</resources>

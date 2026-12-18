@@ -23,4 +23,20 @@ public class ReportLabelsTest {
         assertEquals("Lost · Bags · Library", ReportLabels.join("Lost", "Bags", "", null, "Library"));
         assertEquals("", ReportLabels.join());
     }
+
+    @Test public void joinIsolatesPartsWhenDirectionsMix() {
+        String fsi = ReportLabels.FSI;
+        String pdi = ReportLabels.PDI;
+        // An English place in Arabic text: the day stays with its month, not with "Library".
+        assertEquals(fsi + "حقائب" + pdi + " · " + fsi + "Library" + pdi + " · " + fsi + "5 ديسمبر 2026" + pdi,
+                ReportLabels.join("حقائب", "Library", "5 ديسمبر 2026"));
+        // An Arabic place in English text.
+        assertEquals(fsi + "Bags" + pdi + " · " + fsi + "المكتبة" + pdi + " · " + fsi + "5 Dec 2026" + pdi,
+                ReportLabels.join("Bags", " المكتبة ", "", "5 Dec 2026"));
+    }
+
+    @Test public void joinLeavesOneDirectionTextAlone() {
+        assertEquals("حقائب · المكتبة · 22", ReportLabels.join("حقائب", "المكتبة", "22"));
+        assertEquals("Çantalar · Kütüphane · 4 Ara 2026", ReportLabels.join("Çantalar", "Kütüphane", "4 Ara 2026"));
+    }
 }

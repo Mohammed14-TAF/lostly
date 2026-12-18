@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turkish text. Write every apostrophe as \' or the build fails. -->
+<resources>
+    <string name="home">Ana sayfa</string>
+    <string name="lost">Kayıp</string>
+    <string name="found">Bulunan</string>
+    <string name="account">Hesap</string>
+    <string name="home_title">Senin için önemli olana yeniden kavuş.</string>
+    <string name="home_body">Birlikte kurduğumuz kampüs kayıp eşya platformu. Aşağıdaki sekmelerden kayıp ve bulunan ilanlarına göz at ya da hesabını yönet.</string>
+    <string name="firebase_missing">Firebase bağlı değil. Ücretsiz Spark projesini bağlamak için docs/FIREBASE_SETUP.md dosyasındaki adımları izle.</string>
+    <string name="lost_title">Bir şey mi kaybettin?</string>
+    <string name="found_title">Bir şey mi buldun?</string>
+    <string name="account_title">Kampüs hesabın</string>
+    <string name="email">E-posta</string>
+    <string name="password">Şifre</string>
+    <string name="sign_in">Giriş yap</string>
+    <string name="register">Hesap oluştur</string>
+    <string name="sign_out">Çıkış yap</string>
+    <string name="auth_working">Bağlanıyor…</string>
+    <string name="signed_in_as">%1$s olarak giriş yapıldı</string>
+</resources>

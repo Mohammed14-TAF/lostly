@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic text for the Saved reports feature. -->
+<resources>
+    <string name="saved_button_save">حفظ</string>
+    <string name="saved_button_saved">محفوظ</string>
+    <string name="saved_error_not_ready">تعذّر حفظ هذا البلاغ الآن. حاول مرة أخرى بعد قليل.</string>
+
+    <string name="saved_title">المحفوظات</string>
+    <string name="saved_close">إغلاق</string>
+    <string name="saved_loading">جارٍ تحميل المحفوظات…</string>
+    <string name="saved_empty">لا توجد عناصر محفوظة بعد</string>
+    <string name="saved_type_lost">مفقود</string>
+    <string name="saved_type_found">موجود</string>
+    <string name="saved_returned">مُعاد</string>
+
+    <string name="saved_note_hint">ملاحظة خاصة (اختيارية)</string>
+    <string name="saved_note_save">حفظ الملاحظة</string>
+    <string name="saved_remove">إزالة من المحفوظات</string>
+    <string name="saved_cancel">إلغاء</string>
+</resources>
