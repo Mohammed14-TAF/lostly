@@ -18,6 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentFoundDetailsBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.saved.SaveReportButton;
 import java.util.Locale;
 
 /**
@@ -84,6 +85,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         showText(binding.detailsDate,
                 details.date.isEmpty() ? "" : getString(R.string.found_details_date, details.date));
         showText(binding.detailsDescription, details.description);
+
+        SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
 
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
         contact.start(state != null && state.containsKey(STATE_CONTACT_EMAIL)

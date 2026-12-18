@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text for the Saved reports feature (Member 3). Kept apart from strings.xml to avoid merge conflicts. -->
+<resources>
+    <string name="saved_button_save">Save</string>
+    <string name="saved_button_saved">Saved</string>
+    <string name="saved_error_not_ready">Couldn\'t save this report yet. Try again in a moment.</string>
+
+    <string name="saved_title">Saved</string>
+    <string name="saved_close">Close</string>
+    <string name="saved_loading">Loading saved items…</string>
+    <string name="saved_empty">No saved items yet</string>
+    <string name="saved_type_lost">Lost</string>
+    <string name="saved_type_found">Found</string>
+    <string name="saved_returned">Returned</string>
+
+    <string name="saved_note_hint">Private note (optional)</string>
+    <string name="saved_note_save">Save note</string>
+    <string name="saved_remove">Remove from saved</string>
+    <string name="saved_cancel">Cancel</string>
+</resources>
