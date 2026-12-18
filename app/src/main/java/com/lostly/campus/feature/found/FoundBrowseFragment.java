@@ -30,6 +30,8 @@ public class FoundBrowseFragment extends Fragment {
     private ListenerRegistration foundListener;
     /** The found items from the last snapshot, filtered in memory; null while loading or after an error. */
     @Nullable private List<FoundList.Report> allReports;
+    /** Remembers searches and shows them under the search box; set in onViewCreated. */
+    private FoundRecentSearches recents;
 
     public FoundBrowseFragment() { super(R.layout.fragment_found_browse); }
 
@@ -39,10 +41,12 @@ public class FoundBrowseFragment extends Fragment {
         viewModel = new ViewModelProvider(requireParentFragment()).get(FoundViewModel.class);
         viewModel.status().observe(getViewLifecycleOwner(), this::showSaved);
         // Filters live in FoundViewModel; changing one re-filters the last snapshot.
-        new FoundFilterBar(binding, viewModel, getLayoutInflater(), this::showFiltered);
+        FoundFilterBar filters = new FoundFilterBar(binding, viewModel, getLayoutInflater(), this::onFiltersChanged);
+        recents = new FoundRecentSearches(this, binding, viewModel, filters::apply);
 
         if (!FirebaseProvider.isConfigured(requireContext())) return;
         Session.user(requireContext()).observe(getViewLifecycleOwner(), user -> {
+            recents.setSignedIn(user != null);
             if (user != null) startFoundList();
             else stopFoundList();
         });
@@ -50,10 +54,17 @@ public class FoundBrowseFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
+        recents.stop();
+        recents = null;
         stopFoundList();
         allReports = null;
         binding = null;
         super.onDestroyView();
+    }
+
+    private void onFiltersChanged() {
+        showFiltered();
+        if (recents != null) recents.onTextChanged();
     }
 
     // ---- "Thanks!" message: at the top of the list, scrolled into view ----

@@ -24,6 +24,9 @@
 
     <string name="found_search_hint">Search title, description or place</string>
     <string name="found_filter_all">All</string>
+    <string name="found_recent_title">Recent searches</string>
+    <string name="found_recent_clear">Clear</string>
+    <string name="found_recent_clear_description">Clear recent searches</string>
     <string name="found_filter_categories">Filter by category</string>
     <string name="found_hide_returned">Hide returned items</string>
     <plurals name="found_showing_count">

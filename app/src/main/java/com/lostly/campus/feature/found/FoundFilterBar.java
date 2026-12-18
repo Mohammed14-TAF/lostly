@@ -32,6 +32,18 @@ final class FoundFilterBar {
         binding.clearFilters.setOnClickListener(v -> clear());
     }
 
+    /** Fills the search box and picks the category chip ("" = All), as if the student typed and tapped them. */
+    void apply(String query, String categoryKey) {
+        View pick = binding.categoryChips.getChildAt(0);
+        for (int i = 0; i < binding.categoryChips.getChildCount(); i++) {
+            View chip = binding.categoryChips.getChildAt(i);
+            if (categoryKey.equals(chip.getTag())) pick = chip;
+        }
+        binding.categoryChips.check(pick.getId());
+        binding.searchInput.setText(query);
+        binding.searchInput.setSelection(query.length());
+    }
+
     private void setUpSearch() {
         binding.searchInput.setText(viewModel.searchQuery);
         binding.searchInput.addTextChangedListener(new TextWatcher() {

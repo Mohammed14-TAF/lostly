@@ -26,6 +26,16 @@ public class FoundViewModel extends ViewModel {
     String filterCategory = "";
     boolean hideReturned;
 
+    /** Recent searches: whether the search box has focus, and the search recorded last (so it is not recorded twice). */
+    boolean searchFocused;
+    String lastRecordedQuery = "";
+    String lastRecordedCategory = "";
+
+    void forgetLastRecorded() {
+        lastRecordedQuery = "";
+        lastRecordedCategory = "";
+    }
+
     /** Puts every Browse filter back to its default. */
     void clearFilters() {
         searchQuery = "";
