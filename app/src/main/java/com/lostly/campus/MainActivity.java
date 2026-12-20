@@ -10,6 +10,7 @@ import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.local.ReportSync;
 import com.lostly.campus.databinding.ActivityMainBinding;
 import com.lostly.campus.feature.account.AccountFragment;
+import com.lostly.campus.feature.account.AppSettings;
 import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.found.FoundFragment;
 import com.lostly.campus.feature.home.HomeFragment;
@@ -20,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private String syncedUid;
 
     @Override public void onCreate(Bundle state) {
+        AppSettings.applyTheme(this); // light / dark, before anything is drawn
         super.onCreate(state);
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
