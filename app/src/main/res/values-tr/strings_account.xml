@@ -47,4 +47,12 @@
     <string name="account_matches_empty">Henüz olası eşleşme yok. Açık kayıp ilanlarını, aynı kategorideki ve en fazla %1$d gün arayla verilmiş bulunan ilanlarıyla karşılaştırıyoruz.</string>
     <string name="account_matches_found">Bulunan: %1$s</string>
     <string name="account_matches_for">Kayıp ilanın: %1$s</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_button">Dil: %1$s</string>
+    <string name="settings_language_system">Telefonun dili</string>
 </resources>
