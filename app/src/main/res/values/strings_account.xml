@@ -47,4 +47,15 @@
     <string name="account_matches_empty">No possible matches yet. We compare your open lost reports with found reports in the same category, up to %1$d days apart.</string>
     <string name="account_matches_found">Found: %1$s</string>
     <string name="account_matches_for">For your %1$s</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_button">Language: %1$s</string>
+    <string name="settings_language_system">Phone language</string>
+    <string name="settings_language_en" translatable="false">English</string>
+    <string name="settings_language_ar" translatable="false">العربية</string>
+    <string name="settings_language_tr" translatable="false">Türkçe</string>
 </resources>

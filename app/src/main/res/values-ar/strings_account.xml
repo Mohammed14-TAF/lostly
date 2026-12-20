@@ -47,4 +47,12 @@
     <string name="account_matches_empty">لا توجد تطابقات محتملة بعد. نقارن بلاغات فقدانك المفتوحة ببلاغات العثور في التصنيف نفسه، بفارق لا يزيد على %1$d أيام.</string>
     <string name="account_matches_found">عُثر على: &#x2068;%1$s&#x2069;</string>
     <string name="account_matches_for">مقابل ما فقدته: &#x2068;%1$s&#x2069;</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_system">تلقائي</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_button">اللغة: &#x2068;%1$s&#x2069;</string>
+    <string name="settings_language_system">لغة الجهاز</string>
 </resources>

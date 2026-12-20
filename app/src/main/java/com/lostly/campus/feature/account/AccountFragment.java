@@ -12,6 +12,7 @@ import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -44,6 +45,7 @@ public class AccountFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         binding = FragmentAccountBinding.bind(view);
+        setUpSettings();
         if (!FirebaseProvider.isConfigured(requireContext())) {
             binding.signedInGroup.setVisibility(View.GONE);
             binding.signedOutGroup.setVisibility(View.VISIBLE);
@@ -71,6 +73,40 @@ public class AccountFragment extends Fragment {
         stopMatches();
         binding = null;
         super.onDestroyView();
+    }
+
+    /** Theme switch and language button. They work without Firebase and without signing in. */
+    private void setUpSettings() {
+        AppSettings.Theme theme = AppSettings.theme(requireContext());
+        binding.themeGroup.check(theme == AppSettings.Theme.LIGHT ? R.id.theme_light
+                : theme == AppSettings.Theme.DARK ? R.id.theme_dark : R.id.theme_system);
+        binding.themeGroup.addOnButtonCheckedListener((group, id, checked) -> {
+            if (!checked) return;
+            AppSettings.setTheme(requireContext(), id == R.id.theme_light ? AppSettings.Theme.LIGHT
+                    : id == R.id.theme_dark ? AppSettings.Theme.DARK : AppSettings.Theme.SYSTEM);
+        });
+        String[] names = languageNames();
+        int current = AppSettings.indexOfLanguage(AppSettings.language());
+        binding.languageButton.setText(getString(R.string.settings_language_button, names[current]));
+        binding.languageButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.settings_language)
+                .setSingleChoiceItems(names, current, (dialog, which) -> {
+                    dialog.dismiss();
+                    // The app redraws in the new language by itself.
+                    if (which != current) AppSettings.setLanguage(AppSettings.LANGUAGES[which]);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show());
+    }
+
+    /** Same order as AppSettings.LANGUAGES. Each language is written in itself, so anyone can find theirs. */
+    private String[] languageNames() {
+        return new String[] {
+                getString(R.string.settings_language_system),
+                getString(R.string.settings_language_en),
+                getString(R.string.settings_language_ar),
+                getString(R.string.settings_language_tr)
+        };
     }
 
     private void render() {
