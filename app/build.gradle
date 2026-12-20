@@ -12,9 +12,28 @@ android {
         applicationId 'com.lostly.campus'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 10
+        versionName '1.0.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    // Release signing comes from environment variables (the GitHub release workflow sets them from secrets).
+    // Without them a release build is simply unsigned; the key and passwords are never stored in the repo.
+    def releaseKeystore = System.getenv('LOSTLY_KEYSTORE_FILE')
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('LOSTLY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('LOSTLY_KEY_ALIAS')
+                keyPassword System.getenv('LOSTLY_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (releaseKeystore) signingConfig signingConfigs.release
+        }
     }
     buildFeatures { viewBinding true }
     compileOptions {
