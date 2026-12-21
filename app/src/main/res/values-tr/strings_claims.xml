@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secret ownership question and claims (feature/claims). -->
+<resources>
+    <string name="claim_title">Sahiplik sorusu</string>
+    <string name="claim_field_question">Gizli soru (isteğe bağlı)</string>
+    <string name="claim_field_question_hint">Çıkartma gibi gizli bir ayrıntıyı sor. Cevabı yalnızca sen görürsün.</string>
+    <string name="claim_field_correct_answer">Doğru cevap</string>
+    <string name="claim_error_question">Bu cevabın sorusunu yaz.</string>
+    <string name="claim_error_answer">Sorunun cevabını yaz.</string>
+    <string name="claim_this_is_mine">Bu benim</string>
+    <string name="claim_field_your_answer">Cevabın</string>
+    <string name="claim_send">Cevabı gönder</string>
+    <string name="claim_error_empty">Cevabını yaz.</string>
+    <string name="claim_withdraw">Talebimi geri çek</string>
+    <string name="claim_status_pending">Talebin beklemede. Eşyayı bulan cevabını kontrol edecek.</string>
+    <string name="claim_status_accepted">Talebin kabul edildi. E-postası aşağıda görünüyorsa bulanla iletişime geç; yeni eklenen e-postayı görmek için eşyayı yeniden aç.</string>
+    <string name="claim_status_rejected">Talebin reddedildi.</string>
+    <string name="claim_compare_hint">Her cevabı kendi cevabınla karşılaştır. Uygulama senin yerine kontrol etmez.</string>
+    <string name="claim_loading">Talepler yükleniyor…</string>
+    <string name="claim_none">Henüz talep yok.</string>
+    <string name="claim_number">Talep %1$d</string>
+    <string name="claim_their_answer">Onun cevabı</string>
+    <string name="claim_your_answer">Senin cevabın</string>
+    <string name="claim_accept">Kabul et</string>
+    <string name="claim_reject">Reddet</string>
+    <string name="claim_mark_returned">Teslim edildi olarak işaretle</string>
+    <string name="claim_accepted_title">Talep kabul edildi</string>
+    <string name="claim_accepted_message">Sana ulaşabilmesi için e-postanı paylaş; oturum açan herkes görür. Eşyayı teslim edince teslim edildi olarak işaretle.</string>
+    <string name="claim_status_closed">Bu eşya zaten teslim edildi.</string>
+    <string name="claim_share_email">E-postamı paylaş</string>
+    <string name="claim_later">Sonra</string>
+    <string name="claim_load_failed">Talepler yüklenemedi. Bağlantını kontrol edip yeniden dene.</string>
+    <string name="claim_failed">İşlem başarısız oldu. Bağlantını kontrol edip yeniden dene.</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.lostly.campus.feature.found;
 
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
 import java.util.Locale;
@@ -46,7 +47,7 @@ final class FoundDetails {
         return new FoundDetails(
                 clean(report.title),
                 clean(CategoryUi.label(report.category, locale)),
-                clean(report.location),
+                clean(CampusPlaces.label(report.location, locale)),
                 clean(ReportLabels.date(clean(report.eventDate), locale)),
                 clean(report.description),
                 FoundList.isReturned(report));

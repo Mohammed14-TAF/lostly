@@ -85,25 +85,12 @@
                 android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/lost_location_layout"
+        <include
+            android:id="@+id/lost_place"
+            layout="@layout/view_place_picker"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_sm"
-            android:hint="@string/lost_field_location"
-            app:counterEnabled="true"
-            app:counterMaxLength="120">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/lost_location_input"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:importantForAutofill="no"
-                android:imeOptions="actionDone"
-                android:inputType="textCapSentences"
-                android:maxLength="120"
-                android:maxLines="1" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginTop="@dimen/space_sm" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/lost_date_layout"

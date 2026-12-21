@@ -17,6 +17,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentFoundDetailsBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.claims.ClaimsSection;
 import com.lostly.campus.feature.saved.SaveReportButton;
 import com.lostly.campus.ui.BottomSheets;
 import com.lostly.campus.ui.CategoryUi;
@@ -41,9 +42,12 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     private static final String ARG_CONTACT_EMAIL = "contactEmail";
     /** The contact email as last shown, which may differ from the arguments after Share / Stop sharing. */
     private static final String STATE_CONTACT_EMAIL = "currentContactEmail";
+    private static final String STATE_CLAIMING = "claiming";
 
     private FragmentFoundDetailsBinding binding;
     private FoundContactViewModel contact;
+    /** Present when signed in; it owns the claim listeners. */
+    @Nullable private ClaimsSection claims;
 
     public static FoundDetailsSheet newInstance(FoundList.Report report) {
         Bundle args = new Bundle();
@@ -102,16 +106,30 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         contact.start(state != null && state.containsKey(STATE_CONTACT_EMAIL)
                 ? state.getString(STATE_CONTACT_EMAIL) : requireArguments().getString(ARG_CONTACT_EMAIL));
         contact.status().observe(getViewLifecycleOwner(), status -> showContact());
+
+        String itemId = requireArguments().getString(ARG_ID);
+        String uid = myUid();
+        if (itemId != null && uid != null) {
+            claims = new ClaimsSection(binding.claims, itemId, uid, state != null && state.getBoolean(STATE_CLAIMING),
+                    () -> contact.setShared(itemId, true),
+                    () -> {
+                        if (binding != null) binding.detailsReturned.setVisibility(View.VISIBLE);
+                    });
+            claims.start();
+        }
     }
 
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         if (contact != null) outState.putString(STATE_CONTACT_EMAIL, contact.contactEmail());
+        if (claims != null) outState.putBoolean(STATE_CLAIMING, claims.isClaiming());
     }
 
     @Override
     public void onDestroyView() {
+        if (claims != null) claims.stop();
+        claims = null;
         binding = null;
         super.onDestroyView();
     }

@@ -17,16 +17,19 @@ import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentFoundFormBinding;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.PlacePicker;
 import java.time.LocalDate;
 import java.util.Locale;
 
 /** "Report found item": the form with category, date picker, email opt-in, submit and error messages. */
 public class FoundFormFragment extends Fragment {
     private static final String DATE_PICKER_TAG = "found_date_picker";
+    private static final String STATE_PLACE = "found_place_choice";
 
     private FragmentFoundFormBinding binding;
     private FoundViewModel viewModel;
     private FoundShareEmailOption shareEmail;
+    private PlacePicker place;
 
     public FoundFormFragment() { super(R.layout.fragment_found_form); }
 
@@ -36,6 +39,11 @@ public class FoundFormFragment extends Fragment {
         viewModel = new ViewModelProvider(requireParentFragment()).get(FoundViewModel.class);
 
         setUpCategory();
+        // The ViewModel is empty when Android closed the app in the background; the typed place comes back by itself.
+        if (state != null && viewModel.placeChoice.isEmpty()) viewModel.placeChoice = state.getString(STATE_PLACE, "");
+        place = new PlacePicker(binding.foundPlace, R.string.found_field_location,
+                getResources().getConfiguration().getLocales().get(0),
+                viewModel.placeChoice, choice -> viewModel.placeChoice = choice);
         setUpDate();
         shareEmail = new FoundShareEmailOption(this, binding, viewModel);
         binding.submit.setOnClickListener(v -> submit());
@@ -43,8 +51,15 @@ public class FoundFormFragment extends Fragment {
     }
 
     @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (viewModel != null) outState.putString(STATE_PLACE, viewModel.placeChoice);
+    }
+
+    @Override
     public void onDestroyView() {
         binding = null;
+        place = null;
         super.onDestroyView();
     }
 
@@ -119,7 +134,7 @@ public class FoundFormFragment extends Fragment {
                 text(binding.titleInput.getText()),
                 text(binding.descriptionInput.getText()),
                 viewModel.categoryKey,
-                text(binding.locationInput.getText()),
+                place.location(),
                 viewModel.eventDate);
         try {
             FoundForm.validate(draft, LocalDate.now());
@@ -127,7 +142,15 @@ public class FoundFormFragment extends Fragment {
             showError(invalid);
             return;
         }
-        viewModel.submit(draft);
+        String question = text(binding.secretQuestionInput.getText());
+        String answer = text(binding.secretAnswerInput.getText());
+        switch (FoundForm.checkSecret(question, answer)) {
+            case QUESTION_MISSING: markField(binding.secretQuestionLayout, R.string.claim_error_question); return;
+            case ANSWER_MISSING: markField(binding.secretAnswerLayout, R.string.claim_error_answer); return;
+            case TOO_LONG: binding.status.setText(R.string.found_error_other); return;
+            default: break;
+        }
+        viewModel.submit(draft, question, answer);
     }
 
     private static String text(@Nullable Editable value) {
@@ -136,9 +159,11 @@ public class FoundFormFragment extends Fragment {
 
     private void clearErrors() {
         for (TextInputLayout layout : new TextInputLayout[] {binding.titleLayout, binding.descriptionLayout,
-                binding.categoryLayout, binding.locationLayout, binding.dateLayout}) {
+                binding.categoryLayout, binding.dateLayout,
+                binding.secretQuestionLayout, binding.secretAnswerLayout}) {
             layout.setError(null);
         }
+        place.setError(null);
         binding.status.setText(null);
     }
 
@@ -147,7 +172,10 @@ public class FoundFormFragment extends Fragment {
             case TITLE: markField(binding.titleLayout, R.string.found_error_title); break;
             case DESCRIPTION: markField(binding.descriptionLayout, R.string.found_error_description); break;
             case CATEGORY: markField(binding.categoryLayout, R.string.found_error_category); break;
-            case LOCATION: markField(binding.locationLayout, R.string.found_error_location); break;
+            case LOCATION:
+                place.setError(getString(R.string.found_error_location));
+                place.requestFocus();
+                break;
             case DATE:
                 boolean future = FoundForm.isFuture(viewModel.eventDate, LocalDate.now());
                 markField(binding.dateLayout, future ? R.string.found_error_future_date : R.string.found_error_date);
@@ -167,6 +195,7 @@ public class FoundFormFragment extends Fragment {
         boolean saving = status == FoundViewModel.Status.SAVING;
         binding.progress.setVisibility(saving ? View.VISIBLE : View.GONE);
         binding.submit.setEnabled(!saving);
+        place.setEnabled(!saving);
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED: showSaved(); break;
@@ -188,7 +217,9 @@ public class FoundFormFragment extends Fragment {
     private void clearForm() {
         binding.titleInput.setText(null);
         binding.descriptionInput.setText(null);
-        binding.locationInput.setText(null);
+        place.reset();
+        binding.secretQuestionInput.setText(null);
+        binding.secretAnswerInput.setText(null);
         binding.categoryInput.setText(null, false);
         shareEmail.reset();
         showDate();

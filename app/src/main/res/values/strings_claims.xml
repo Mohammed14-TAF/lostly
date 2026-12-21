@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secret ownership question and claims (feature/claims). -->
+<resources>
+    <string name="claim_title">Ownership question</string>
+    <string name="claim_field_question">Secret question (optional)</string>
+    <string name="claim_field_question_hint">Ask about a hidden detail, such as a sticker. Only you can see the answer.</string>
+    <string name="claim_field_correct_answer">Correct answer</string>
+    <string name="claim_error_question">Write the question for this answer.</string>
+    <string name="claim_error_answer">Write the answer to your question.</string>
+    <string name="claim_this_is_mine">This is mine</string>
+    <string name="claim_field_your_answer">Your answer</string>
+    <string name="claim_send">Send answer</string>
+    <string name="claim_error_empty">Write your answer.</string>
+    <string name="claim_withdraw">Withdraw my claim</string>
+    <string name="claim_status_pending">Your claim is pending. The finder will check your answer.</string>
+    <string name="claim_status_accepted">Your claim was accepted. Contact the finder if their email is shown below; open this item again to see a new one.</string>
+    <string name="claim_status_rejected">Your claim was rejected.</string>
+    <string name="claim_compare_hint">Compare each answer with yours. The app does not check it for you.</string>
+    <string name="claim_loading">Loading claims…</string>
+    <string name="claim_none">No claims yet.</string>
+    <string name="claim_number">Claim %1$d</string>
+    <string name="claim_their_answer">Their answer</string>
+    <string name="claim_your_answer">Your answer</string>
+    <string name="claim_accept">Accept</string>
+    <string name="claim_reject">Reject</string>
+    <string name="claim_mark_returned">Mark as returned</string>
+    <string name="claim_accepted_title">Claim accepted</string>
+    <string name="claim_accepted_message">Share your email so they can contact you; everyone signed in will see it. Mark the item as returned once you have handed it over.</string>
+    <string name="claim_status_closed">This item has already been returned.</string>
+    <string name="claim_share_email">Share my email</string>
+    <string name="claim_later">Later</string>
+    <string name="claim_load_failed">Could not load the claims. Check your connection and try again.</string>
+    <string name="claim_failed">That did not work. Check your connection and try again.</string>
+</resources>

@@ -18,6 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.local.LostlyDatabase;
 import com.lostly.campus.data.local.MatchDao;
@@ -167,10 +168,14 @@ public class AccountFragment extends Fragment {
         if (myReportsListener != null) myReportsListener.remove();
         myReportsListener = null;
         myReportsOwner = null;
-        if (binding != null) binding.myReportsList.removeAllViews();
+        if (binding != null) {
+            binding.myReportsList.removeAllViews();
+            binding.returnedBadge.setVisibility(View.GONE);
+        }
     }
 
     private void showMyReportsMessage(StateMessage.Kind kind, @StringRes int message) {
+        binding.returnedBadge.setVisibility(View.GONE);
         binding.myReportsList.removeAllViews();
         StateMessage.show(binding.myReportsMessage, kind, message);
     }
@@ -182,6 +187,7 @@ public class AccountFragment extends Fragment {
         }
         binding.myReportsMessage.setVisibility(View.GONE);
         binding.myReportsList.removeAllViews();
+        ReturnedBadge.show(binding.returnedBadge, reports);
         Locale locale = Locale.getDefault();
         for (DocumentSnapshot report : reports) {
             boolean lost = "lost".equals(report.getString("type"));
@@ -236,7 +242,7 @@ public class AccountFragment extends Fragment {
             row.reportDetails.setText(ReportLabels.join(
                     getString(R.string.account_matches_for, match.lostTitle),
                     CategoryUi.label(match.categoryKey, locale),
-                    match.foundLocation,
+                    CampusPlaces.label(match.foundLocation, locale),
                     ReportLabels.date(match.foundDate, locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, R.id.nav_found));
             binding.matchesList.addView(row.getRoot());

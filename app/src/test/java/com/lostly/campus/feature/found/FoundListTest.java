@@ -230,4 +230,17 @@ public class FoundListTest {
     public void filter_foldingDoesNotMatchDifferentWords() {
         assertTrue(searchIn("kitap", titled("a", "Kütüphane")).isEmpty());
     }
+
+    @Test
+    public void filter_findsACampusPlaceByItsNameInAnyLanguage() {
+        for (String query : new String[] {"library", "Kütüphane", "kutuphane", "المكتبة"}) {
+            assertEquals(query, 1, FoundList.filter(Arrays.asList(at("library")), query, "", false).size());
+        }
+        assertEquals(1, FoundList.filter(Arrays.asList(at("Block c")), "block", "", false).size());
+        assertTrue(FoundList.filter(Arrays.asList(at("library")), "gate", "", false).isEmpty());
+    }
+
+    private static FoundList.Report at(String location) {
+        return new FoundList.Report("a", "found", "Umbrella", "Black", "other", location, "2026-12-05", "open", null, null);
+    }
 }

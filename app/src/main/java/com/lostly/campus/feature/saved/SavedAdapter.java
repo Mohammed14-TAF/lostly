@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import com.lostly.campus.R;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.local.SavedReportRow;
 import com.lostly.campus.databinding.ItemSavedReportBinding;
 import com.lostly.campus.feature.home.ReportLabels;
@@ -62,7 +63,7 @@ final class SavedAdapter extends ListAdapter<SavedReportRow, SavedAdapter.Holder
             views.savedReturned.setVisibility("returned".equals(row.status) ? View.VISIBLE : View.GONE);
             views.savedDetails.setText(ReportLabels.join(
                     SavedReportText.categoryName(locale, row.categoryNameEn, row.categoryNameTr, row.categoryNameAr),
-                    row.location, ReportLabels.date(row.eventDate, locale)));
+                    CampusPlaces.label(row.location, locale), ReportLabels.date(row.eventDate, locale)));
             views.savedNote.setText(row.note);
             views.savedNote.setVisibility(row.note == null ? View.GONE : View.VISIBLE);
             views.getRoot().setOnClickListener(v -> onClick.onClick(row));

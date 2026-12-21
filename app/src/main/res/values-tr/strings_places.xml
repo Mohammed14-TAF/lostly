@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text of the campus place picker (ui/PlacePicker). Place names are in data/CampusPlaces. -->
+<resources>
+    <string name="place_other">Başka bir yer</string>
+    <string name="place_field_custom">Yeri yaz</string>
+    <string name="place_error_choose">Bir yer seç.</string>
+</resources>

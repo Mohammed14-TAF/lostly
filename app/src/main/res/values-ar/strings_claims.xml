@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Secret ownership question and claims (feature/claims). -->
+<resources>
+    <string name="claim_title">سؤال إثبات الملكية</string>
+    <string name="claim_field_question">سؤال سري (اختياري)</string>
+    <string name="claim_field_question_hint">اسأل عن تفصيل خفي، مثل ملصق. أنت وحدك ترى الإجابة.</string>
+    <string name="claim_field_correct_answer">الإجابة الصحيحة</string>
+    <string name="claim_error_question">اكتب السؤال الخاص بهذه الإجابة.</string>
+    <string name="claim_error_answer">اكتب إجابة سؤالك.</string>
+    <string name="claim_this_is_mine">هذا لي</string>
+    <string name="claim_field_your_answer">إجابتك</string>
+    <string name="claim_send">إرسال الإجابة</string>
+    <string name="claim_error_empty">اكتب إجابتك.</string>
+    <string name="claim_withdraw">سحب مطالبتي</string>
+    <string name="claim_status_pending">مطالبتك قيد الانتظار. سيتحقق من وجد الغرض من إجابتك.</string>
+    <string name="claim_status_accepted">قُبلت مطالبتك. تواصل مع من وجد الغرض إذا ظهر بريده أدناه، وافتح الغرض من جديد لترى بريدًا أُضيف للتو.</string>
+    <string name="claim_status_rejected">رُفضت مطالبتك.</string>
+    <string name="claim_compare_hint">قارن كل إجابة بإجابتك. التطبيق لا يتحقق منها نيابةً عنك.</string>
+    <string name="claim_loading">جارٍ تحميل المطالبات…</string>
+    <string name="claim_none">لا توجد مطالبات بعد.</string>
+    <string name="claim_number">المطالبة %1$d</string>
+    <string name="claim_their_answer">إجابة المطالِب</string>
+    <string name="claim_your_answer">إجابتك</string>
+    <string name="claim_accept">قبول</string>
+    <string name="claim_reject">رفض</string>
+    <string name="claim_mark_returned">تحديد كمُعاد</string>
+    <string name="claim_accepted_title">قُبلت المطالبة</string>
+    <string name="claim_accepted_message">شارك بريدك ليتمكن من التواصل معك، وسيراه كل من سجّل الدخول. حدّد الغرض كمُعاد بعد تسليمه.</string>
+    <string name="claim_status_closed">أُعيد هذا الغرض بالفعل.</string>
+    <string name="claim_share_email">مشاركة بريدي</string>
+    <string name="claim_later">لاحقًا</string>
+    <string name="claim_load_failed">تعذّر تحميل المطالبات. تحقق من الاتصال وحاول مجددًا.</string>
+    <string name="claim_failed">لم تنجح العملية. تحقق من الاتصال وحاول مجددًا.</string>
+</resources>

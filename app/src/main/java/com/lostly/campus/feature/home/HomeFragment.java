@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.ItemRepository;
 import com.lostly.campus.databinding.FragmentHomeBinding;
@@ -111,7 +112,7 @@ public class HomeFragment extends Fragment {
             row.reportDetails.setText(ReportLabels.join(
                     getString(lost ? R.string.lost : R.string.found),
                     CategoryUi.label(category, locale),
-                    report.getString("location"),
+                    CampusPlaces.label(report.getString("location"), locale),
                     ReportLabels.date(report.getString("eventDate"), locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, lost ? R.id.nav_lost : R.id.nav_found));
             binding.recentList.addView(row.getRoot());

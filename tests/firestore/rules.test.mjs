@@ -1,7 +1,8 @@
 import { before, after, beforeEach, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, updateDoc, deleteDoc, deleteField, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, deleteField, serverTimestamp, Timestamp,
+  collection, getDocs, writeBatch } from 'firebase/firestore';
 
 let env;
 before(async () => {
@@ -80,4 +81,130 @@ test('unreviewed collections remain private', async () => {
   const profile = doc(env.authenticatedContext('alice').firestore(), 'users/alice');
   await assertFails(setDoc(profile, { email: 'example@example.com' }));
   await assertFails(getDoc(profile));
+});
+
+// ---- Secret ownership question and claims. alice found the item; bob claims it; carol is a stranger. ----
+const found = () => ({ ...item(), type: 'found', ownershipQuestion: 'What sticker is on the back?' });
+const db = (uid) => (uid ? env.authenticatedContext(uid) : env.unauthenticatedContext()).firestore();
+const answerRef = (uid, itemId = 'report') => doc(db(uid), `items/${itemId}/private/answer`);
+const claimRef = (uid, claimant = uid) => doc(db(uid), `items/report/claims/${claimant}`);
+const claim = (uid) => ({ claimantId: uid, answer: 'A red star', status: 'pending', createdAt: serverTimestamp() });
+/** alice posts the found item and its answer in one batch, as the app does. */
+async function post(fields = found()) {
+  const firestore = db('alice');
+  const batch = writeBatch(firestore);
+  batch.set(doc(firestore, 'items/report'), fields);
+  batch.set(doc(firestore, 'items/report/private/answer'), { answer: 'A red star' });
+  await assertSucceeds(batch.commit());
+}
+
+test('a question is allowed on found items only, up to 150 characters', async () => {
+  await assertFails(setDoc(ref('alice'), { ...item(), ownershipQuestion: 'Which colour?' }));
+  await assertFails(setDoc(ref('alice'), { ...found(), ownershipQuestion: '' }));
+  await assertFails(setDoc(ref('alice'), { ...found(), ownershipQuestion: 'a'.repeat(151) }));
+  await assertFails(setDoc(ref('alice'), { ...found(), answer: 'A red star' }));
+  await assertSucceeds(setDoc(ref('alice'), { ...found(), ownershipQuestion: 'a'.repeat(150) }));
+});
+test('only the item owner can read or write the secret answer', async () => {
+  await post();
+  await assertSucceeds(getDoc(answerRef('alice')));
+  await assertFails(getDoc(answerRef('bob')));
+  await assertFails(getDoc(answerRef(null)));
+  await assertFails(setDoc(answerRef('bob'), { answer: 'Mine' }));
+  await assertFails(deleteDoc(answerRef('bob')));
+  await assertFails(setDoc(answerRef('alice'), { answer: '' }));
+  await assertFails(setDoc(answerRef('alice'), { answer: 'a'.repeat(101) }));
+  await assertFails(setDoc(answerRef('alice'), { answer: 'ok', note: 'extra' }));
+});
+test('owning another item does not open this item\'s answer', async () => {
+  await post();
+  await assertSucceeds(setDoc(doc(db('bob'), 'items/other'), { ...found(), ownerId: 'bob' }));
+  await assertFails(getDoc(answerRef('bob')));
+  await assertFails(getDoc(claimRef('bob', 'carol')));
+});
+test('a user can claim under their own UID and see their claim, even before it exists', async () => {
+  await post();
+  await assertSucceeds(getDoc(claimRef('bob')));
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertSucceeds(getDoc(claimRef('bob')));
+});
+test('the owner cannot claim their own item', async () => {
+  await post();
+  await assertFails(setDoc(claimRef('alice'), claim('alice')));
+});
+test('a user cannot claim under someone else\'s UID', async () => {
+  await post();
+  await assertFails(setDoc(claimRef('bob', 'carol'), claim('carol')));
+  await assertFails(setDoc(claimRef('bob', 'carol'), claim('bob')));
+  await assertFails(setDoc(claimRef('bob'), claim('carol')));
+  await assertFails(setDoc(claimRef(null, 'bob'), claim('bob')));
+});
+test('a claim must be pending, dated now and hold only the four fields', async () => {
+  await post();
+  await assertFails(setDoc(claimRef('bob'), { ...claim('bob'), status: 'accepted' }));
+  await assertFails(setDoc(claimRef('bob'), { ...claim('bob'), createdAt: Timestamp.fromMillis(0) }));
+  await assertFails(setDoc(claimRef('bob'), { ...claim('bob'), note: 'extra' }));
+  await assertFails(setDoc(claimRef('bob'), { ...claim('bob'), answer: '' }));
+  await assertFails(setDoc(claimRef('bob'), { ...claim('bob'), answer: 'a'.repeat(101) }));
+});
+test('claims need an open found item with a question', async () => {
+  await post();
+  await assertSucceeds(updateDoc(ref('alice'), { status: 'returned' }));
+  await assertFails(setDoc(claimRef('bob'), claim('bob')));
+  await env.clearFirestore();
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertFails(setDoc(claimRef('bob'), claim('bob')));
+  await env.clearFirestore();
+  const { ownershipQuestion, ...noQuestion } = found();
+  await assertSucceeds(setDoc(ref('alice'), noQuestion));
+  await assertFails(setDoc(claimRef('bob'), claim('bob')));
+});
+test('a claimant cannot change their own claim', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertFails(updateDoc(claimRef('bob'), { status: 'accepted' }));
+  await assertFails(updateDoc(claimRef('bob'), { answer: 'A blue moon' }));
+});
+test('the item owner can accept or reject a claim but change nothing else', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertSucceeds(updateDoc(claimRef('alice', 'bob'), { status: 'accepted' }));
+  await assertSucceeds(updateDoc(claimRef('alice', 'bob'), { status: 'rejected' }));
+  await assertFails(updateDoc(claimRef('alice', 'bob'), { status: 'pending' }));
+  await assertFails(updateDoc(claimRef('alice', 'bob'), { status: 'accepted', answer: 'edited' }));
+  await assertFails(updateDoc(claimRef('carol', 'bob'), { status: 'accepted' }));
+});
+test('a stranger cannot read other users\' claims', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertFails(getDoc(claimRef('carol', 'bob')));
+  await assertFails(getDocs(collection(db('carol'), 'items/report/claims')));
+  await assertSucceeds(getDocs(collection(db('alice'), 'items/report/claims')));
+});
+test('only the claimant can withdraw a claim', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertFails(deleteDoc(claimRef('alice', 'bob')));
+  await assertFails(deleteDoc(claimRef('carol', 'bob')));
+  await assertSucceeds(deleteDoc(claimRef('bob')));
+});
+test('a decided claim cannot be withdrawn or sent again', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await assertSucceeds(updateDoc(claimRef('alice', 'bob'), { status: 'accepted' }));
+  await assertFails(deleteDoc(claimRef('bob')));
+  await assertSucceeds(updateDoc(claimRef('alice', 'bob'), { status: 'rejected' }));
+  await assertFails(deleteDoc(claimRef('bob')));
+  await assertFails(setDoc(claimRef('bob'), claim('bob')));
+});
+test('the question cannot be changed, and an item with one cannot be deleted', async () => {
+  await post();
+  await assertFails(updateDoc(ref('alice'), { ownershipQuestion: 'Another question?' }));
+  await assertFails(updateDoc(ref('alice'), { ownershipQuestion: deleteField() }));
+  await assertFails(deleteDoc(ref('alice')));
+  await assertSucceeds(updateDoc(ref('alice'), { status: 'returned' }));
+  await env.clearFirestore();
+  const { ownershipQuestion, ...noQuestion } = found();
+  await assertSucceeds(setDoc(ref('alice'), noQuestion));
+  await assertFails(updateDoc(ref('alice'), { ownershipQuestion: 'Added later?' }));
 });

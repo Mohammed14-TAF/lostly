@@ -1,6 +1,7 @@
 package com.lostly.campus.feature.found;
 
 import com.lostly.campus.data.Categories;
+import com.lostly.campus.data.ClaimRepository;
 import com.lostly.campus.data.ItemDraft;
 import java.time.LocalDate;
 import java.util.List;
@@ -45,6 +46,19 @@ public final class FoundForm {
         } catch (RuntimeException notADate) {
             return false;
         }
+    }
+
+    /** What is wrong with the optional secret question and answer. */
+    public enum Secret { OK, QUESTION_MISSING, ANSWER_MISSING, TOO_LONG }
+
+    /** Both may be left empty; otherwise both are needed, within the lengths the Firestore rules allow. */
+    public static Secret checkSecret(String question, String answer) {
+        String asked = question == null ? "" : question.trim();
+        String correct = answer == null ? "" : answer.trim();
+        if (asked.isEmpty()) return correct.isEmpty() ? Secret.OK : Secret.QUESTION_MISSING;
+        if (correct.isEmpty()) return Secret.ANSWER_MISSING;
+        return asked.length() > ClaimRepository.QUESTION_MAX || correct.length() > ClaimRepository.ANSWER_MAX
+                ? Secret.TOO_LONG : Secret.OK;
     }
 
     /** Maps an error from {@link #validate} to the input it belongs to. */

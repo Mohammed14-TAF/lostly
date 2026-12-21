@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Returned N items" badge on the Account screen (ReturnedBadge). -->
+<resources>
+    <plurals name="badge_returned">
+        <item quantity="one">%d eşya teslim etti</item>
+        <item quantity="other">%d eşya teslim etti</item>
+    </plurals>
+    <string name="badge_with_tier">%1$s · %2$s</string>
+    <string name="badge_tier_1">Yardımsever</string>
+    <string name="badge_tier_2">Güvenilir bulucu</string>
+    <string name="badge_tier_3">Kampüs kahramanı</string>
+</resources>

@@ -150,6 +150,15 @@
                 android:text="@string/account_check_verification"
                 android:visibility="gone" />
 
+            <!-- ReturnedBadge: shown once at least one of my found items was returned. -->
+            <TextView
+                android:id="@+id/returned_badge"
+                style="@style/Widget.Lostly.Text.Badge.Open"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/my_reports_title"
                 style="@style/Widget.Lostly.Text.SectionTitle"
