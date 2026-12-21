@@ -1,6 +1,7 @@
 package com.lostly.campus.feature.found;
 
 import com.lostly.campus.data.CampusPlaces;
+import com.lostly.campus.data.ReportOptions;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
 import java.util.Locale;
@@ -32,25 +33,35 @@ final class FoundDetails {
     final String date;
     final String description;
     final boolean returned;
+    /** True when the finder left it at a drop-off point; older reports without "handover" count as kept. */
+    final boolean dropoff;
+    /** The drop-off point's name in the given language; empty unless {@link #dropoff}. */
+    final String dropoffPlace;
+    /** The finder's note about the drop-off point; empty unless {@link #dropoff}. */
+    final String dropoffNote;
 
-    private FoundDetails(String title, String category, String location, String date,
-                         String description, boolean returned) {
-        this.title = title;
-        this.category = category;
-        this.location = location;
-        this.date = date;
-        this.description = description;
-        this.returned = returned;
+    private FoundDetails(FoundList.Report report, Locale locale) {
+        title = clean(report.title);
+        category = clean(CategoryUi.label(report.category, locale));
+        location = clean(CampusPlaces.label(report.location, locale));
+        date = clean(ReportLabels.date(clean(report.eventDate), locale));
+        description = clean(report.description);
+        returned = FoundList.isReturned(report);
+        dropoff = ReportOptions.DROPOFF.equals(clean(report.handover));
+        dropoffPlace = dropoff ? clean(CampusPlaces.label(clean(report.dropoffPlace), locale)) : "";
+        dropoffNote = dropoff ? clean(report.dropoffNote) : "";
     }
 
     static FoundDetails of(FoundList.Report report, Locale locale) {
-        return new FoundDetails(
-                clean(report.title),
-                clean(CategoryUi.label(report.category, locale)),
-                clean(CampusPlaces.label(report.location, locale)),
-                clean(ReportLabels.date(clean(report.eventDate), locale)),
-                clean(report.description),
-                FoundList.isReturned(report));
+        return new FoundDetails(report, locale);
+    }
+
+    /**
+     * Whether the contact part (the shared email, or Share / Stop sharing) is shown: only while the finder keeps the
+     * item and it is not returned. A returned report shows no contact details at all.
+     */
+    static boolean showsContact(boolean returned, boolean dropoff) {
+        return !returned && !dropoff;
     }
 
     /**

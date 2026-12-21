@@ -124,7 +124,10 @@ public class FoundBrowseFragment extends Fragment {
                     document.getString("eventDate"),
                     document.getString("status"),
                     document.getString("ownerId"),
-                    document.getString("contactEmail")));
+                    document.getString("contactEmail"),
+                    document.getString("handover"),
+                    document.getString("dropoffPlace"),
+                    document.getString("dropoffNote")));
         }
         return FoundList.onlyFound(reports);
     }

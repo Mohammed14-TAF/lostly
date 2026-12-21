@@ -66,4 +66,14 @@
     <string name="found_saving">İlanın paylaşılıyor…</string>
     <string name="found_saved">Teşekkürler! Bulunan eşya ilanın paylaşıldı.</string>
     <string name="found_failed">İlan paylaşılamadı. Bağlantını kontrol edip tekrar dene. Yazdıkların saklandı.</string>
+
+    <string name="found_handover_title">Sahibi eşyayı nasıl geri alabilir?</string>
+    <string name="found_handover_keep">Bende kalıyor</string>
+    <string name="found_handover_dropoff">Bir teslim noktasına bıraktım</string>
+    <string name="found_field_dropoff_place">Nereye bıraktınız?</string>
+    <string name="found_field_dropoff_note">Not (isteğe bağlı)</string>
+    <string name="found_field_dropoff_note_hint">Örneğin: danışmaya sorun.</string>
+    <string name="found_error_dropoff_note">En fazla 150 karakterlik bir not girin.</string>
+    <string name="found_details_dropoff_title">Bir teslim noktasına bırakıldı</string>
+    <string name="found_details_dropoff_note">Bulan kişinin notu: %1$s</string>
 </resources>

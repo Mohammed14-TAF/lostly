@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.fragment.app.Fragment;
 import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
-import com.lostly.campus.databinding.FragmentFoundFormBinding;
+import com.lostly.campus.databinding.FragmentFoundHandoverBinding;
 import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.home.Tabs;
 
@@ -13,9 +13,9 @@ import com.lostly.campus.feature.home.Tabs;
  * Until the account email is verified the box is disabled and a button leads to the Account tab.
  */
 final class FoundShareEmailOption {
-    private final FragmentFoundFormBinding binding;
+    private final FragmentFoundHandoverBinding binding;
 
-    FoundShareEmailOption(Fragment fragment, FragmentFoundFormBinding binding, FoundViewModel viewModel) {
+    FoundShareEmailOption(Fragment fragment, FragmentFoundHandoverBinding binding, FoundViewModel viewModel) {
         this.binding = binding;
         FirebaseUser user = Session.currentUser(fragment.requireContext());
         boolean verified = user != null && user.isEmailVerified();

@@ -99,7 +99,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
-        <!-- Contact: filled in by FoundDetailsSheet from FoundDetails.contact(...). Hidden parts are gone. -->
+        <!-- Drop-off point: shown by FoundDetailsSheet when the finder left the item there. -->
+        <TextView
+            android:id="@+id/dropoff_title"
+            style="@style/Widget.Lostly.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/found_details_dropoff_title"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/dropoff_place"
+            style="@style/Widget.Lostly.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/dropoff_note"
+            style="@style/Widget.Lostly.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+
+        <!-- Contact: filled in by FoundContactPart from FoundDetails.contact(...). Hidden parts are gone; none for drop-off or returned items. -->
         <TextView
             android:id="@+id/contact_message"
             style="@style/Widget.Lostly.Text.Body"

@@ -6,6 +6,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.data.ItemRepository;
+import com.lostly.campus.data.ReportOptions;
 
 /** Shared state of the Found tab (list or form shown, filters, picked values, saving); survives rotation so nothing is sent twice. */
 public class FoundViewModel extends ViewModel {
@@ -22,6 +23,10 @@ public class FoundViewModel extends ViewModel {
     String placeChoice = "";
     /** The "Show my email" checkbox; unticked by default. */
     boolean shareEmail;
+    /** "I left it at a drop-off point" is chosen; false means "I'm keeping it" (the default). */
+    boolean dropoff;
+    /** The drop-off place dropdown's choice: a CampusPlaces key, CampusPlaces.OTHER or "". */
+    String dropoffChoice = "";
 
     /** Browse filters: search text, category key ("" = all) and the returned-items switch. Kept across rotation. */
     String searchQuery = "";
@@ -62,20 +67,22 @@ public class FoundViewModel extends ViewModel {
     }
 
     /**
-     * Saves an already-validated draft, sharing the email if {@link #shareEmail} is ticked, with the secret
-     * question and answer unless they are blank. Does nothing while a save is running.
+     * Saves an already-validated draft with its options (email sharing, secret question, handover).
+     * Does nothing while a save is running.
      */
-    public void submit(ItemDraft draft, String question, String answer) {
+    public void submit(ItemDraft draft, ReportOptions options) {
         if (isSaving()) return;
         failureMessage = null;
         status.setValue(Status.SAVING);
         try {
-            new ItemRepository().create(draft, shareEmail, question, answer).addOnCompleteListener(result -> {
+            new ItemRepository().create(draft, options).addOnCompleteListener(result -> {
                 if (result.isSuccessful()) {
                     categoryKey = "";
                     placeChoice = "";
                     eventDate = "";
                     shareEmail = false;
+                    dropoff = false;
+                    dropoffChoice = "";
                     clearFormPending = true;
                     status.setValue(Status.SAVED);
                 } else {

@@ -146,44 +146,13 @@
             android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Opt-in email sharing; FoundShareEmailOption disables it until the account email is verified. -->
-    <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/share_email"
+    <!-- How the owner gets it back, with the email option for items the finder keeps: FoundHandoverOption. -->
+    <include
+        android:id="@+id/handover"
+        layout="@layout/fragment_found_handover"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_md"
-        android:minHeight="@dimen/touch_target"
-        android:saveEnabled="false"
-        android:text="@string/found_share_email" />
-
-    <TextView
-        style="@style/Widget.Lostly.Text.Caption"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:text="@string/found_share_email_helper" />
-
-    <LinearLayout
-        android:id="@+id/share_email_unverified"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_sm"
-        android:orientation="vertical"
-        android:visibility="gone">
-
-        <TextView
-            style="@style/Widget.Lostly.Text.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/found_share_email_verify" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/open_account"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/found_open_account" />
-    </LinearLayout>
+        android:layout_marginTop="@dimen/space_md" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/submit"

@@ -19,18 +19,33 @@ final class FoundContactPart {
     private final FoundList.Report report;
     /** Asked each time, as the sheet did, so a sign-out while it is open is seen. */
     private final Supplier<String> myUid;
+    /** Drop-off and returned reports show no contact part; see FoundDetails.showsContact. */
+    private boolean shown;
 
     FoundContactPart(Fragment fragment, FragmentFoundDetailsBinding binding, FoundContactViewModel contact,
-                     FoundList.Report report, Supplier<String> myUid) {
+                     FoundList.Report report, Supplier<String> myUid, boolean shown) {
         this.fragment = fragment;
         this.binding = binding;
         this.contact = contact;
         this.report = report;
         this.myUid = myUid;
+        this.shown = shown;
     }
 
-    /** Shows the contact state for the email the ViewModel holds now. */
+    /** The report was just marked returned: its contact details are gone, so hide them all. */
+    void hide() {
+        shown = false;
+        show();
+    }
+
+    /** Shows the contact state for the email the ViewModel holds now, or nothing when hidden. */
     void show() {
+        if (!shown) {
+            showParts("", "", 0);
+            binding.contactProgress.setVisibility(View.GONE);
+            OptionalText.show(binding.contactError, "");
+            return;
+        }
         String email = FoundDetails.clean(contact.contactEmail());
         FoundDetails.Contact state = FoundDetails.contact(report.ownerId, email, myUid.get());
         String own = fragment.getString(R.string.found_contact_own);

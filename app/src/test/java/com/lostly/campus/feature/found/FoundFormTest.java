@@ -85,4 +85,27 @@ public class FoundFormTest {
         assertEquals(FoundForm.Secret.TOO_LONG, FoundForm.checkSecret(q150 + "a", "A star"));
         assertEquals(FoundForm.Secret.TOO_LONG, FoundForm.checkSecret("Which sticker?", a101));
     }
+
+    @Test
+    public void checkDropoff_needsAPlace() {
+        assertEquals(FoundForm.Dropoff.PLACE_MISSING, FoundForm.checkDropoff(null, null));
+        assertEquals(FoundForm.Dropoff.PLACE_MISSING, FoundForm.checkDropoff("", "At the desk"));
+        assertEquals(FoundForm.Dropoff.PLACE_MISSING, FoundForm.checkDropoff("   ", null));
+    }
+
+    @Test
+    public void checkDropoff_noteIsOptional() {
+        assertEquals(FoundForm.Dropoff.OK, FoundForm.checkDropoff("library", null));
+        assertEquals(FoundForm.Dropoff.OK, FoundForm.checkDropoff("library", "   "));
+        assertEquals(FoundForm.Dropoff.OK, FoundForm.checkDropoff(" Kütüphane girişi ", " Güvenliğe sorun "));
+    }
+
+    @Test
+    public void checkDropoff_limitsCountTrimmedText() {
+        String place = "ı".repeat(120);
+        String note = "ğ".repeat(150);
+        assertEquals(FoundForm.Dropoff.OK, FoundForm.checkDropoff("  " + place + "  ", " " + note + " "));
+        assertEquals(FoundForm.Dropoff.PLACE_TOO_LONG, FoundForm.checkDropoff(place + "ı", null));
+        assertEquals(FoundForm.Dropoff.NOTE_TOO_LONG, FoundForm.checkDropoff("library", note + "ğ"));
+    }
 }

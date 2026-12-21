@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of the found-report form: how the owner gets it back, kept by the finder (default) or left at a drop-off point. Driven by FoundHandoverOption; the email option shows only for "keeping it". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/Widget.Lostly.Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/found_handover_title"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/handover_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/handover_keep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/found_handover_keep" />
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/handover_dropoff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/found_handover_dropoff" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:id="@+id/dropoff_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include
+            android:id="@+id/dropoff_place"
+            layout="@layout/view_place_picker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/dropoff_note_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:hint="@string/found_field_dropoff_note"
+            app:counterEnabled="true"
+            app:counterMaxLength="150"
+            app:helperText="@string/found_field_dropoff_note_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/dropoff_note_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="150"
+                android:minHeight="@dimen/touch_target" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
+    <!-- Opt-in email sharing, only for items the finder keeps; FoundShareEmailOption disables it until the account email is verified. -->
+    <LinearLayout
+        android:id="@+id/share_email_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/share_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:minHeight="@dimen/touch_target"
+            android:saveEnabled="false"
+            android:text="@string/found_share_email" />
+
+        <TextView
+            style="@style/Widget.Lostly.Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:text="@string/found_share_email_helper" />
+
+        <LinearLayout
+            android:id="@+id/share_email_unverified"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Widget.Lostly.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/found_share_email_verify" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/open_account"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/found_open_account" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

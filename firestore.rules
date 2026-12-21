@@ -5,7 +5,8 @@ service cloud.firestore {
     function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
     function validItem(d) {
       return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
-        && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion'])
+        && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion',
+            'handover', 'dropoffPlace', 'dropoffNote'])
         && d.ownerId is string && d.type in ['lost', 'found']
         && text(d.title, 100) && text(d.description, 2000)
         && text(d.category, 50) && text(d.location, 120)
@@ -14,7 +15,19 @@ service cloud.firestore {
         && (!('contactEmail' in d) || (d.contactEmail is string
             && d.contactEmail == request.auth.token.email
             && request.auth.token.email_verified == true))
-        && (!('ownershipQuestion' in d) || (d.type == 'found' && text(d.ownershipQuestion, 150)));
+        && (!('ownershipQuestion' in d) || (d.type == 'found' && text(d.ownershipQuestion, 150)))
+        && validHandover(d) && noContactWhenReturned(d);
+    }
+    // Privacy: once returned, no contact details stay on the report (markReturned removes them in the same write).
+    function noContactWhenReturned(d) {
+      return d.status != 'returned' || !d.keys().hasAny(['contactEmail', 'contactWhatsapp']);
+    }
+    // Found reports only: "keep" (also when missing) or "dropoff" with a place and an optional note.
+    function validHandover(d) {
+      return (!('handover' in d) || (d.type == 'found' && d.handover in ['keep', 'dropoff']))
+        && (!('dropoffPlace' in d) || (d.get('handover', 'keep') == 'dropoff' && text(d.dropoffPlace, 120)))
+        && (!('dropoffNote' in d) || (d.get('handover', 'keep') == 'dropoff' && text(d.dropoffNote, 150)))
+        && (d.get('handover', 'keep') != 'dropoff' || 'dropoffPlace' in d);
     }
     match /items/{itemId} {
       allow read: if signedIn();

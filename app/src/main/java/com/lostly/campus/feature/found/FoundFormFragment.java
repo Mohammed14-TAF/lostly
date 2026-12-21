@@ -26,6 +26,7 @@ public class FoundFormFragment extends Fragment {
     private FoundShareEmailOption shareEmail;
     private FoundDateField date;
     private FoundSecretQuestion secret;
+    private FoundHandoverOption handover;
     private PlacePicker place;
 
     public FoundFormFragment() { super(R.layout.fragment_found_form); }
@@ -43,7 +44,9 @@ public class FoundFormFragment extends Fragment {
                 viewModel.placeChoice, choice -> viewModel.placeChoice = choice);
         date = new FoundDateField(this, binding, viewModel);
         secret = new FoundSecretQuestion(binding);
-        shareEmail = new FoundShareEmailOption(this, binding, viewModel);
+        handover = new FoundHandoverOption(binding.handover, viewModel,
+                getResources().getConfiguration().getLocales().get(0), state);
+        shareEmail = new FoundShareEmailOption(this, binding.handover, viewModel);
         binding.submit.setOnClickListener(v -> submit());
         viewModel.status().observe(getViewLifecycleOwner(), this::render);
     }
@@ -52,6 +55,7 @@ public class FoundFormFragment extends Fragment {
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         if (viewModel != null) outState.putString(STATE_PLACE, viewModel.placeChoice);
+        if (handover != null) handover.saveState(outState);
     }
 
     @Override
@@ -60,6 +64,7 @@ public class FoundFormFragment extends Fragment {
         place = null;
         date = null;
         secret = null;
+        handover = null;
         super.onDestroyView();
     }
 
@@ -93,8 +98,8 @@ public class FoundFormFragment extends Fragment {
             showError(invalid);
             return;
         }
-        if (!secret.check()) return;
-        viewModel.submit(draft, secret.question(), secret.answer());
+        if (!secret.check() || !handover.check()) return;
+        viewModel.submit(draft, handover.options(secret.question(), secret.answer()));
     }
 
     private static String text(@Nullable Editable value) {
@@ -107,6 +112,7 @@ public class FoundFormFragment extends Fragment {
             layout.setError(null);
         }
         secret.clearErrors();
+        handover.clearErrors();
         place.setError(null);
         binding.status.setText(null);
     }
@@ -140,6 +146,7 @@ public class FoundFormFragment extends Fragment {
         binding.progress.setVisibility(saving ? View.VISIBLE : View.GONE);
         binding.submit.setEnabled(!saving);
         place.setEnabled(!saving);
+        handover.setEnabled(!saving);
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED: showSaved(); break;
@@ -163,6 +170,7 @@ public class FoundFormFragment extends Fragment {
         binding.descriptionInput.setText(null);
         place.reset();
         secret.reset();
+        handover.reset();
         binding.categoryInput.setText(null, false);
         shareEmail.reset();
         date.show();

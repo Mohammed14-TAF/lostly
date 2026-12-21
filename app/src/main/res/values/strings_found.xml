@@ -65,4 +65,14 @@
     <string name="found_saving">Posting your report…</string>
     <string name="found_saved">Thanks! Your found report is posted.</string>
     <string name="found_failed">Could not post the report. Check your connection and try again. Your text is kept.</string>
+
+    <string name="found_handover_title">How can the owner get it back?</string>
+    <string name="found_handover_keep">I\'m keeping it</string>
+    <string name="found_handover_dropoff">I left it at a drop-off point</string>
+    <string name="found_field_dropoff_place">Where did you leave it?</string>
+    <string name="found_field_dropoff_note">Note (optional)</string>
+    <string name="found_field_dropoff_note_hint">For example: ask at the front desk.</string>
+    <string name="found_error_dropoff_note">Enter a note of up to 150 characters.</string>
+    <string name="found_details_dropoff_title">Left at a drop-off point</string>
+    <string name="found_details_dropoff_note">Note from the finder: %1$s</string>
 </resources>

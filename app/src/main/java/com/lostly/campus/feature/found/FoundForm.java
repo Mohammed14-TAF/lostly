@@ -3,6 +3,7 @@ package com.lostly.campus.feature.found;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ClaimRepository;
 import com.lostly.campus.data.ItemDraft;
+import com.lostly.campus.data.ReportOptions;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -59,6 +60,18 @@ public final class FoundForm {
         if (correct.isEmpty()) return Secret.ANSWER_MISSING;
         return asked.length() > ClaimRepository.QUESTION_MAX || correct.length() > ClaimRepository.ANSWER_MAX
                 ? Secret.TOO_LONG : Secret.OK;
+    }
+
+    /** What is wrong with the drop-off point fields. */
+    public enum Dropoff { OK, PLACE_MISSING, PLACE_TOO_LONG, NOTE_TOO_LONG }
+
+    /** For "I left it at a drop-off point": the place is required, the note optional, within the rules' lengths. */
+    public static Dropoff checkDropoff(String place, String note) {
+        String where = place == null ? "" : place.trim();
+        String extra = note == null ? "" : note.trim();
+        if (where.isEmpty()) return Dropoff.PLACE_MISSING;
+        if (where.length() > ReportOptions.DROPOFF_PLACE_MAX) return Dropoff.PLACE_TOO_LONG;
+        return extra.length() > ReportOptions.DROPOFF_NOTE_MAX ? Dropoff.NOTE_TOO_LONG : Dropoff.OK;
     }
 
     /** Maps an error from {@link #validate} to the input it belongs to. */

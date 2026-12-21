@@ -10,7 +10,7 @@ import org.junit.Test;
 public class FoundDetailsTest {
     private static FoundList.Report report(String title, String description, String category,
                                            String location, String eventDate, String status) {
-        return new FoundList.Report("r1", "found", title, description, category, location, eventDate, status, null, null);
+        return new FoundList.Report("r1", "found", title, description, category, location, eventDate, status, null, null, null, null, null);
     }
 
     @Test
@@ -132,5 +132,62 @@ public class FoundDetailsTest {
     @Test
     public void mailSubject_keepsTurkishLetters() {
         assertEquals("Lostly: Şemsiye Kütüphane'de", FoundDetails.mailSubject("Şemsiye Kütüphane'de"));
+    }
+
+    private static FoundList.Report handover(String handover, String place, String note, String status) {
+        return new FoundList.Report("r1", "found", "Keys", null, "keys", "library", "2026-12-05", status,
+                "alice", "alice@example.com", handover, place, note);
+    }
+
+    @Test
+    public void of_dropoffShowsPlaceNameAndTrimmedNote() {
+        FoundDetails details = FoundDetails.of(handover("dropoff", " library ", "  Ask at the desk ", "open"), Locale.UK);
+
+        assertTrue(details.dropoff);
+        assertEquals("Library", details.dropoffPlace);
+        assertEquals("Ask at the desk", details.dropoffNote);
+    }
+
+    @Test
+    public void of_dropoffPlaceInTurkishAndArabic() {
+        FoundList.Report report = handover("dropoff", "library", null, "open");
+
+        assertEquals("Kütüphane", FoundDetails.of(report, new Locale("tr")).dropoffPlace);
+        assertEquals("المكتبة", FoundDetails.of(report, new Locale("ar")).dropoffPlace);
+    }
+
+    @Test
+    public void of_typedDropoffPlaceIsShownAsTyped() {
+        FoundDetails details = FoundDetails.of(handover("dropoff", "Güvenlik kulübesi", " ", "open"), Locale.UK);
+
+        assertEquals("Güvenlik kulübesi", details.dropoffPlace);
+        assertEquals("", details.dropoffNote);
+    }
+
+    @Test
+    public void of_keepOrMissingHandoverMeansKept() {
+        for (String kept : new String[] {null, "", "  ", "keep", "mailbox"}) {
+            FoundDetails details = FoundDetails.of(handover(kept, "library", "note", "open"), Locale.UK);
+            assertFalse(details.dropoff);
+            assertEquals("", details.dropoffPlace);
+            assertEquals("", details.dropoffNote);
+        }
+    }
+
+    @Test
+    public void showsContact_onlyForKeptItemsThatAreNotReturned() {
+        assertTrue(FoundDetails.showsContact(false, false));
+        assertFalse(FoundDetails.showsContact(false, true));
+        assertFalse(FoundDetails.showsContact(true, false));
+        assertFalse(FoundDetails.showsContact(true, true));
+    }
+
+    @Test
+    public void showsContact_hiddenForReturnedReportFromItsFields() {
+        FoundDetails returned = FoundDetails.of(handover("keep", null, null, "returned"), Locale.UK);
+        FoundDetails dropoff = FoundDetails.of(handover(" dropoff ", "library", null, "open"), Locale.UK);
+
+        assertFalse(FoundDetails.showsContact(returned.returned, returned.dropoff));
+        assertFalse(FoundDetails.showsContact(dropoff.returned, dropoff.dropoff));
     }
 }
