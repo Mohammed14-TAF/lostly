@@ -11,7 +11,7 @@ import com.lostly.campus.data.ItemRepository;
 import java.util.function.Supplier;
 
 /**
- * Posts or updates a lost report and remembers the form choices (category, date). They are kept in
+ * Posts or updates a lost report and remembers the form choices (category, place, date). They are kept in
  * SavedStateHandle, so they also come back when Android closes the app in the background, like the typed text.
  */
 public class LostFormViewModel extends ViewModel {
@@ -19,6 +19,7 @@ public class LostFormViewModel extends ViewModel {
 
     private static final String CATEGORY = "chosen_category";
     private static final String DATE = "chosen_date";
+    private static final String PLACE = "chosen_place";
 
     private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
     private final SavedStateHandle choices;
@@ -37,6 +38,10 @@ public class LostFormViewModel extends ViewModel {
 
     @NonNull String categoryKey() { return choice(CATEGORY); }
     void setCategoryKey(@NonNull String key) { choices.set(CATEGORY, key); }
+
+    /** The place dropdown's choice: a CampusPlaces key, CampusPlaces.OTHER or "". */
+    @NonNull String placeChoice() { return choice(PLACE); }
+    void setPlaceChoice(@NonNull String place) { choices.set(PLACE, place); }
 
     @NonNull String eventDate() { return choice(DATE); }
     void setEventDate(@NonNull String date) { choices.set(DATE, date); }
@@ -67,6 +72,7 @@ public class LostFormViewModel extends ViewModel {
     /** After a successful save: clear the form choices and go back to idle. */
     void finishSuccess() {
         setCategoryKey("");
+        setPlaceChoice("");
         setEventDate("");
         status.setValue(Status.IDLE);
     }

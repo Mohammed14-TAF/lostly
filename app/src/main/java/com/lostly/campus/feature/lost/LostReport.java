@@ -2,6 +2,7 @@ package com.lostly.campus.feature.lost;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
@@ -104,7 +105,8 @@ public final class LostReport {
     /** The details line of a card: "Bags · Library · 5 Dec 2026" in the given language. Empty parts are left out. */
     @NonNull
     public String details(@NonNull Locale locale) {
-        return ReportLabels.join(CategoryUi.label(category, locale), location, ReportLabels.date(eventDate, locale));
+        return ReportLabels.join(CategoryUi.label(category, locale), CampusPlaces.label(location, locale),
+                ReportLabels.date(eventDate, locale));
     }
 
     @Nullable

@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentManager;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.lostly.campus.R;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.databinding.FragmentLostDetailsBinding;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.saved.SaveReportButton;
@@ -71,7 +72,7 @@ public class LostDetailsSheet extends BottomSheetDialogFragment {
                 "returned".equals(args.getString(ARG_STATUS)));
         OptionalText.show(binding.detailsTitle, args.getString(ARG_TITLE));
         OptionalText.show(binding.detailsCategory, CategoryUi.label(category, locale));
-        OptionalText.show(binding.detailsLocation, args.getString(ARG_LOCATION));
+        OptionalText.show(binding.detailsLocation, CampusPlaces.label(args.getString(ARG_LOCATION), locale));
         String date = ReportLabels.date(args.getString(ARG_EVENT_DATE), locale).trim();
         OptionalText.show(binding.detailsDate, date.isEmpty() ? "" : getString(R.string.lost_details_date, date));
         OptionalText.show(binding.detailsDescription, args.getString(ARG_DESCRIPTION));

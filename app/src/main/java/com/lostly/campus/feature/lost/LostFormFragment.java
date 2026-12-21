@@ -18,6 +18,7 @@ import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentLostFormBinding;
 import com.lostly.campus.ui.CategoryUi;
+import com.lostly.campus.ui.PlacePicker;
 import java.time.LocalDate;
 import java.util.Locale;
 
@@ -41,6 +42,7 @@ public class LostFormFragment extends Fragment {
 
     private FragmentLostFormBinding binding;
     private LostFormViewModel model;
+    private PlacePicker place;
     /** The report being edited, or null when posting a new one. */
     @Nullable private String reportId;
 
@@ -80,11 +82,14 @@ public class LostFormFragment extends Fragment {
             model.setCategoryKey(Categories.KEYS.get(position));
             binding.lostCategoryLayout.setError(null);
         });
+        place = new PlacePicker(binding.lostPlace, R.string.lost_field_location, locale(),
+                model.placeChoice(), model::setPlaceChoice);
+        // As above, only the first time.
+        if (reportId != null && state == null) place.setLocation(requireArguments().getString(ARG_LOCATION));
         binding.lostDateInput.setOnClickListener(v -> openDatePicker());
         binding.lostSave.setOnClickListener(v -> submit());
         clearErrorWhenEdited(binding.lostTitleInput, binding.lostTitleLayout);
         clearErrorWhenEdited(binding.lostDescriptionInput, binding.lostDescriptionLayout);
-        clearErrorWhenEdited(binding.lostLocationInput, binding.lostLocationLayout);
 
         showChoices();
         listenToDatePicker();
@@ -95,12 +100,12 @@ public class LostFormFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+        place = null;
     }
 
     private void fillIn(Bundle report) {
         binding.lostTitleInput.setText(report.getString(ARG_TITLE));
         binding.lostDescriptionInput.setText(report.getString(ARG_DESCRIPTION));
-        binding.lostLocationInput.setText(report.getString(ARG_LOCATION));
         model.setCategoryKey(report.getString(ARG_CATEGORY, ""));
         model.setEventDate(report.getString(ARG_DATE, ""));
     }
@@ -108,14 +113,14 @@ public class LostFormFragment extends Fragment {
     private void submit() {
         String title = text(binding.lostTitleInput);
         String description = text(binding.lostDescriptionInput);
-        String location = text(binding.lostLocationInput);
+        String location = place.location();
         LostFormValidator.Result result = LostFormValidator.validate(
                 title, description, model.categoryKey(), location, model.eventDate(), LocalDate.now());
 
         binding.lostTitleLayout.setError(message(result.title, LostFormValidator.TITLE_MAX, R.string.lost_error_required));
         binding.lostDescriptionLayout.setError(message(result.description, LostFormValidator.DESCRIPTION_MAX, R.string.lost_error_required));
         binding.lostCategoryLayout.setError(message(result.category, 0, R.string.lost_error_category));
-        binding.lostLocationLayout.setError(message(result.location, LostFormValidator.LOCATION_MAX, R.string.lost_error_required));
+        place.setError(message(result.location, LostFormValidator.LOCATION_MAX, R.string.lost_error_required));
         binding.lostDateLayout.setError(message(result.eventDate, 0, R.string.lost_error_required));
         if (!result.isValid()) return;
 
@@ -132,7 +137,7 @@ public class LostFormFragment extends Fragment {
         binding.lostTitleInput.setEnabled(!busy);
         binding.lostDescriptionInput.setEnabled(!busy);
         binding.lostCategoryLayout.setEnabled(!busy);
-        binding.lostLocationInput.setEnabled(!busy);
+        place.setEnabled(!busy);
         binding.lostDateInput.setEnabled(!busy);
 
         if (busy) {

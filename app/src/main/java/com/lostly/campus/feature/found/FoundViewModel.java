@@ -18,6 +18,8 @@ public class FoundViewModel extends ViewModel {
     /** Picked values that are not plain text, kept here so rotation does not lose them. */
     String categoryKey = "";
     String eventDate = "";
+    /** The place dropdown's choice: a CampusPlaces key, CampusPlaces.OTHER or "". */
+    String placeChoice = "";
     /** The "Show my email" checkbox; unticked by default. */
     boolean shareEmail;
 
@@ -68,6 +70,7 @@ public class FoundViewModel extends ViewModel {
             new ItemRepository().create(draft, shareEmail).addOnCompleteListener(result -> {
                 if (result.isSuccessful()) {
                     categoryKey = "";
+                    placeChoice = "";
                     eventDate = "";
                     shareEmail = false;
                     clearFormPending = true;

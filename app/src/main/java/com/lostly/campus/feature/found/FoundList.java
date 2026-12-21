@@ -1,5 +1,6 @@
 package com.lostly.campus.feature.found;
 
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
@@ -22,6 +23,11 @@ public final class FoundList {
     private static final Map<String, String> CATEGORY_NAMES = new HashMap<>();
     static {
         for (String key : Categories.KEYS) CATEGORY_NAMES.put(key, normalize(CategoryUi.allNames(key)));
+    }
+    /** The same for campus places, so a report stored as "library" is found by "Kütüphane" too. */
+    private static final Map<String, String> PLACE_NAMES = new HashMap<>();
+    static {
+        for (String key : CampusPlaces.KEYS) PLACE_NAMES.put(key, normalize(CampusPlaces.allNames(key)));
     }
 
     private FoundList() { }
@@ -95,6 +101,8 @@ public final class FoundList {
         return normalize(report.title).contains(needle)
                 || normalize(report.description).contains(needle)
                 || normalize(report.location).contains(needle)
+                || (report.location != null
+                        && PLACE_NAMES.getOrDefault(report.location.trim(), "").contains(needle))
                 || normalize(report.category).contains(needle)
                 || (report.category != null
                         && CATEGORY_NAMES.getOrDefault(report.category.trim(), "").contains(needle));
@@ -119,7 +127,7 @@ public final class FoundList {
     public static String details(Report report, Locale locale) {
         return ReportLabels.join(
                 CategoryUi.label(report.category, locale),
-                report.location,
+                CampusPlaces.label(report.location, locale),
                 ReportLabels.date(report.eventDate, locale));
     }
 

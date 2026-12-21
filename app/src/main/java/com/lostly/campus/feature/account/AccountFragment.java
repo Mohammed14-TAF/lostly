@@ -18,6 +18,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.lostly.campus.R;
+import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.data.FirebaseProvider;
 import com.lostly.campus.data.local.LostlyDatabase;
 import com.lostly.campus.data.local.MatchDao;
@@ -236,7 +237,7 @@ public class AccountFragment extends Fragment {
             row.reportDetails.setText(ReportLabels.join(
                     getString(R.string.account_matches_for, match.lostTitle),
                     CategoryUi.label(match.categoryKey, locale),
-                    match.foundLocation,
+                    CampusPlaces.label(match.foundLocation, locale),
                     ReportLabels.date(match.foundDate, locale)));
             row.getRoot().setOnClickListener(v -> Tabs.open(this, R.id.nav_found));
             binding.matchesList.addView(row.getRoot());
