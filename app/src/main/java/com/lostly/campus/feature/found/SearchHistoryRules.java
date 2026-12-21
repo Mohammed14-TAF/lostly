@@ -1,5 +1,6 @@
 package com.lostly.campus.feature.found;
 
+import com.lostly.campus.data.SearchText;
 import com.lostly.campus.data.local.SearchHistoryEntity;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +54,7 @@ final class SearchHistoryRules {
 
     /** The same text matching the Found search uses: case, Turkish letters and accents are ignored. */
     private static boolean sameSearch(String a, String b) {
-        return FoundList.normalize(a).equals(FoundList.normalize(b));
+        return SearchText.normalize(a).equals(SearchText.normalize(b));
     }
 
     private static String normalise(String categoryKey) {
