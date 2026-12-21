@@ -21,7 +21,6 @@ public final class CampusPlaces {
     private static final Map<String, String[]> NAMES = new LinkedHashMap<>();
     static {
         NAMES.put("library", new String[] {"Library", "Kütüphane", "المكتبة"});
-        NAMES.put("engineering_faculty", new String[] {"Engineering faculty", "Mühendislik Fakültesi", "كلية الهندسة"});
         NAMES.put("cafeteria", new String[] {"Cafeteria", "Kafeterya", "الكافتيريا"});
         NAMES.put("main_gate", new String[] {"Main gate", "Ana kapı", "البوابة الرئيسية"});
         NAMES.put("dormitories", new String[] {"Dormitories", "Yurtlar", "السكن الجامعي"});
@@ -31,6 +30,25 @@ public final class CampusPlaces {
         NAMES.put("block_c", new String[] {"Block C", "C Blok", "المبنى C"});
         NAMES.put("mosque", new String[] {"Mosque", "Cami", "المسجد"});
         NAMES.put("parking", new String[] {"Parking", "Otopark", "موقف السيارات"});
+        // Faculties of Atatürk University, kept together.
+        NAMES.put("engineering_faculty", new String[] {"Engineering faculty", "Mühendislik Fakültesi", "كلية الهندسة"});
+        NAMES.put("tip_fakultesi", new String[] {"Faculty of Medicine", "Tıp Fakültesi", "كلية الطب"});
+        NAMES.put("eczacilik_fakultesi", new String[] {"Faculty of Pharmacy", "Eczacılık Fakültesi", "كلية الصيدلة"});
+        NAMES.put("hukuk_fakultesi", new String[] {"Faculty of Law", "Hukuk Fakültesi", "كلية الحقوق"});
+        NAMES.put("mimarlik_tasarim_fakultesi",
+                new String[] {"Faculty of Architecture and Design", "Mimarlık ve Tasarım Fakültesi",
+                        "كلية العمارة والتصميم"});
+        NAMES.put("edebiyat_fakultesi", new String[] {"Faculty of Letters", "Edebiyat Fakültesi", "كلية الآداب"});
+        NAMES.put("iletisim_fakultesi",
+                new String[] {"Faculty of Communication", "İletişim Fakültesi", "كلية الاتصال"});
+        NAMES.put("egitim_fakultesi",
+                new String[] {"Kazım Karabekir Faculty of Education", "Kazım Karabekir Eğitim Fakültesi", "كلية التربية"});
+        NAMES.put("dis_hekimligi_fakultesi",
+                new String[] {"Faculty of Dentistry", "Diş Hekimliği Fakültesi", "كلية طب الأسنان"});
+        NAMES.put("ilahiyat_fakultesi", new String[] {"Faculty of Theology", "İlahiyat Fakültesi", "كلية الإلهيات"});
+        NAMES.put("iibf",
+                new String[] {"Faculty of Economics and Administrative Sciences",
+                        "İktisadi ve İdari Bilimler Fakültesi", "كلية الاقتصاد والعلوم الإدارية"});
     }
 
     public static final List<String> KEYS = Collections.unmodifiableList(new ArrayList<>(NAMES.keySet()));

@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.lostly.campus.data.CampusPlaces;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -238,6 +239,18 @@ public class FoundListTest {
         }
         assertEquals(1, FoundList.filter(Arrays.asList(at("Block c")), "block", "", false).size());
         assertTrue(FoundList.filter(Arrays.asList(at("library")), "gate", "", false).isEmpty());
+    }
+
+    @Test
+    public void filter_findsAFacultyByItsNameInAnyLanguage() {
+        assertEquals(1, FoundList.filter(Arrays.asList(at("tip_fakultesi")), "tip fakultesi", "", false).size());
+        assertEquals(1, FoundList.filter(Arrays.asList(at("iletisim_fakultesi")), "iletisim", "", false).size());
+        for (String key : CampusPlaces.KEYS) {
+            for (Locale locale : new Locale[] {Locale.ENGLISH, new Locale("tr"), new Locale("ar")}) {
+                String shown = CampusPlaces.label(key, locale);
+                assertEquals(shown, 1, FoundList.filter(Arrays.asList(at(key)), shown, "", false).size());
+            }
+        }
     }
 
     private static FoundList.Report at(String location) {
