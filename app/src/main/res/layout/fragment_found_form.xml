@@ -104,6 +104,48 @@
             android:minHeight="@dimen/touch_target" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Optional secret question (ClaimRepository): the answer is stored where only the finder can read it. -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/secret_question_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:hint="@string/claim_field_question"
+        app:counterEnabled="true"
+        app:counterMaxLength="150"
+        app:helperText="@string/claim_field_question_hint">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/secret_question_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="150"
+            android:minHeight="@dimen/touch_target" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/secret_answer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:hint="@string/claim_field_correct_answer"
+        app:counterEnabled="true"
+        app:counterMaxLength="100"
+        app:endIconMode="password_toggle">
+
+        <!-- importantForAutofill=no: it is masked like a password, but must not be offered to a password manager. -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/secret_answer_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:maxLength="100"
+            android:minHeight="@dimen/touch_target" />
+    </com.google.android.material.textfield.TextInputLayout>
+
     <!-- Opt-in email sharing; FoundShareEmailOption disables it until the account email is verified. -->
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/share_email"

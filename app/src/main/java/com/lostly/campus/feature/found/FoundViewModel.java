@@ -61,13 +61,16 @@ public class FoundViewModel extends ViewModel {
         if (isBrowsing() != value) browsing.setValue(value);
     }
 
-    /** Saves an already-validated draft, sharing the email if {@link #shareEmail} is ticked. Does nothing while a save is running. */
-    public void submit(ItemDraft draft) {
+    /**
+     * Saves an already-validated draft, sharing the email if {@link #shareEmail} is ticked, with the secret
+     * question and answer unless they are blank. Does nothing while a save is running.
+     */
+    public void submit(ItemDraft draft, String question, String answer) {
         if (isSaving()) return;
         failureMessage = null;
         status.setValue(Status.SAVING);
         try {
-            new ItemRepository().create(draft, shareEmail).addOnCompleteListener(result -> {
+            new ItemRepository().create(draft, shareEmail, question, answer).addOnCompleteListener(result -> {
                 if (result.isSuccessful()) {
                     categoryKey = "";
                     placeChoice = "";

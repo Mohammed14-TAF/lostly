@@ -142,7 +142,15 @@ public class FoundFormFragment extends Fragment {
             showError(invalid);
             return;
         }
-        viewModel.submit(draft);
+        String question = text(binding.secretQuestionInput.getText());
+        String answer = text(binding.secretAnswerInput.getText());
+        switch (FoundForm.checkSecret(question, answer)) {
+            case QUESTION_MISSING: markField(binding.secretQuestionLayout, R.string.claim_error_question); return;
+            case ANSWER_MISSING: markField(binding.secretAnswerLayout, R.string.claim_error_answer); return;
+            case TOO_LONG: binding.status.setText(R.string.found_error_other); return;
+            default: break;
+        }
+        viewModel.submit(draft, question, answer);
     }
 
     private static String text(@Nullable Editable value) {
@@ -151,7 +159,8 @@ public class FoundFormFragment extends Fragment {
 
     private void clearErrors() {
         for (TextInputLayout layout : new TextInputLayout[] {binding.titleLayout, binding.descriptionLayout,
-                binding.categoryLayout, binding.dateLayout}) {
+                binding.categoryLayout, binding.dateLayout,
+                binding.secretQuestionLayout, binding.secretAnswerLayout}) {
             layout.setError(null);
         }
         place.setError(null);
@@ -209,6 +218,8 @@ public class FoundFormFragment extends Fragment {
         binding.titleInput.setText(null);
         binding.descriptionInput.setText(null);
         place.reset();
+        binding.secretQuestionInput.setText(null);
+        binding.secretAnswerInput.setText(null);
         binding.categoryInput.setText(null, false);
         shareEmail.reset();
         showDate();

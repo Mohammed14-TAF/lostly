@@ -5,7 +5,7 @@ service cloud.firestore {
     function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
     function validItem(d) {
       return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
-        && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail'])
+        && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion'])
         && d.ownerId is string && d.type in ['lost', 'found']
         && text(d.title, 100) && text(d.description, 2000)
         && text(d.category, 50) && text(d.location, 120)
@@ -13,7 +13,8 @@ service cloud.firestore {
         && d.status in ['open', 'returned'] && d.createdAt is timestamp
         && (!('contactEmail' in d) || (d.contactEmail is string
             && d.contactEmail == request.auth.token.email
-            && request.auth.token.email_verified == true));
+            && request.auth.token.email_verified == true))
+        && (!('ownershipQuestion' in d) || (d.type == 'found' && text(d.ownershipQuestion, 150)));
     }
     match /items/{itemId} {
       allow read: if signedIn();
@@ -25,8 +26,46 @@ service cloud.firestore {
         && validItem(request.resource.data)
         && request.resource.data.ownerId == resource.data.ownerId
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.type == resource.data.type;
-      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.get('ownershipQuestion', '') == resource.data.get('ownershipQuestion', '');
+      // An item with a question stays: deleting it leaves its answer and claims behind, and whoever
+      // created the same ID again would own, and read, them.
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid
+        && !('ownershipQuestion' in resource.data);
+
+      function item() { return get(/databases/$(database)/documents/items/$(itemId)).data; }
+      // The finder's correct answer, kept out of the item because every signed-in user can read items.
+      match /private/answer {
+        allow read, delete: if signedIn() && item().ownerId == request.auth.uid;
+        // getAfter: the item and its answer are written in one batch.
+        allow create, update: if signedIn()
+          && getAfter(/databases/$(database)/documents/items/$(itemId)).data.ownerId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['answer'])
+          && text(request.resource.data.answer, 100);
+      }
+      // One claim per student, named by their UID. The claimant is checked by that name, so they can
+      // listen for their claim before it exists.
+      match /claims/{claimantUid} {
+        allow read: if signedIn()
+          && (claimantUid == request.auth.uid || item().ownerId == request.auth.uid);
+        allow create: if signedIn() && claimantUid == request.auth.uid
+          && request.resource.data.keys().hasAll(['claimantId', 'answer', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['claimantId', 'answer', 'status', 'createdAt'])
+          && request.resource.data.claimantId == request.auth.uid
+          && text(request.resource.data.answer, 100)
+          && request.resource.data.status == 'pending'
+          && request.resource.data.createdAt == request.time
+          && item().ownerId != request.auth.uid
+          && item().type == 'found' && item().status == 'open'
+          && 'ownershipQuestion' in item();
+        allow update: if signedIn() && item().ownerId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status in ['accepted', 'rejected'];
+        // Only while undecided: withdrawing a rejected claim would allow another guess, and an accepted one is
+        // what lets the finder mark the item returned.
+        allow delete: if signedIn() && claimantUid == request.auth.uid
+          && resource.data.status == 'pending';
+      }
     }
     // All other collections are denied until their access model is reviewed.
     match /{document=**} { allow read, write: if false; }

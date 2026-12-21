@@ -92,6 +92,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md" />
 
+        <!-- Ownership question and claims, filled in by feature/claims/ClaimsSection. -->
+        <include
+            android:id="@+id/claims"
+            layout="@layout/view_claims"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
         <!-- Contact: filled in by FoundDetailsSheet from FoundDetails.contact(...). Hidden parts are gone. -->
         <TextView
             android:id="@+id/contact_message"

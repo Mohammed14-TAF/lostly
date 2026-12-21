@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Returned N items" badge on the Account screen (ReturnedBadge). -->
+<resources>
+    <plurals name="badge_returned">
+        <item quantity="zero">أعاد %d غرض</item>
+        <item quantity="one">أعاد غرضًا واحدًا (%d)</item>
+        <item quantity="two">أعاد غرضين (%d)</item>
+        <item quantity="few">أعاد %d أغراض</item>
+        <item quantity="many">أعاد %d غرضًا</item>
+        <item quantity="other">أعاد %d غرض</item>
+    </plurals>
+    <string name="badge_with_tier">%1$s · %2$s</string>
+    <string name="badge_tier_1">متعاون</string>
+    <string name="badge_tier_2">أمين موثوق</string>
+    <string name="badge_tier_3">بطل الحرم الجامعي</string>
+</resources>

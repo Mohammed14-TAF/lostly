@@ -72,4 +72,17 @@ public class FoundFormTest {
     @Test public void latestPickerDayIsToday() {
         assertEquals("2026-12-08", FoundForm.isoDateFromPickerMillis(FoundForm.latestPickerMillis(TODAY)));
     }
+
+    @Test
+    public void secretQuestionAndAnswerAreBothOrNeither() {
+        assertEquals(FoundForm.Secret.OK, FoundForm.checkSecret("", null));
+        assertEquals(FoundForm.Secret.OK, FoundForm.checkSecret("Which sticker?", "A star"));
+        assertEquals(FoundForm.Secret.ANSWER_MISSING, FoundForm.checkSecret("Which sticker?", "  "));
+        assertEquals(FoundForm.Secret.QUESTION_MISSING, FoundForm.checkSecret(" ", "A star"));
+        String q150 = new String(new char[150]).replace('\0', 'a');
+        String a101 = new String(new char[101]).replace('\0', 'a');
+        assertEquals(FoundForm.Secret.OK, FoundForm.checkSecret(q150, "A star"));
+        assertEquals(FoundForm.Secret.TOO_LONG, FoundForm.checkSecret(q150 + "a", "A star"));
+        assertEquals(FoundForm.Secret.TOO_LONG, FoundForm.checkSecret("Which sticker?", a101));
+    }
 }

@@ -168,10 +168,14 @@ public class AccountFragment extends Fragment {
         if (myReportsListener != null) myReportsListener.remove();
         myReportsListener = null;
         myReportsOwner = null;
-        if (binding != null) binding.myReportsList.removeAllViews();
+        if (binding != null) {
+            binding.myReportsList.removeAllViews();
+            binding.returnedBadge.setVisibility(View.GONE);
+        }
     }
 
     private void showMyReportsMessage(StateMessage.Kind kind, @StringRes int message) {
+        binding.returnedBadge.setVisibility(View.GONE);
         binding.myReportsList.removeAllViews();
         StateMessage.show(binding.myReportsMessage, kind, message);
     }
@@ -183,6 +187,7 @@ public class AccountFragment extends Fragment {
         }
         binding.myReportsMessage.setVisibility(View.GONE);
         binding.myReportsList.removeAllViews();
+        ReturnedBadge.show(binding.returnedBadge, reports);
         Locale locale = Locale.getDefault();
         for (DocumentSnapshot report : reports) {
             boolean lost = "lost".equals(report.getString("type"));
