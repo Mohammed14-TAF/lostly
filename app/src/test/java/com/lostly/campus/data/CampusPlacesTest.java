@@ -4,8 +4,12 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.text.Collator;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import org.junit.Test;
 
 public class CampusPlacesTest {
@@ -26,8 +30,13 @@ public class CampusPlacesTest {
 
     @Test public void everyKeyHasItsOwnNameInAllThreeLanguages() {
         for (Locale locale : new Locale[] {Locale.ENGLISH, TURKISH, ARABIC}) {
-            assertEquals(CampusPlaces.KEYS.size(), new HashSet<>(CampusPlaces.labels(locale)).size());
-            for (String key : CampusPlaces.KEYS) assertFalse(key, key.equals(CampusPlaces.label(key, locale)));
+            Set<String> labels = new HashSet<>();
+            for (String key : CampusPlaces.KEYS) {
+                assertFalse(key, key.equals(CampusPlaces.label(key, locale)));
+                // The picker reads typed text ignoring case and accents, so names must differ after that too.
+                labels.add(SearchText.normalize(CampusPlaces.label(key, locale)));
+            }
+            assertEquals(CampusPlaces.KEYS.size(), labels.size());
         }
     }
 
@@ -79,6 +88,46 @@ public class CampusPlacesTest {
                 "sports_hall", "block_a", "block_b", "block_c", "mosque", "parking"}) {
             assertTrue(key, CampusPlaces.isKnown(key));
         }
+    }
+
+    @Test public void institutesAndCentersAreNamedInAllThreeLanguages() {
+        assertNames("fen_bilimleri_enstitusu", "Graduate School of Natural Sciences",
+                "Fen Bilimleri Enstitüsü", "معهد العلوم الطبيعية");
+        assertNames("sosyal_bilimler_enstitusu", "Graduate School of Social Sciences",
+                "Sosyal Bilimler Enstitüsü", "معهد العلوم الاجتماعية");
+        assertNames("saglik_bilimleri_enstitusu", "Graduate School of Health Sciences",
+                "Sağlık Bilimleri Enstitüsü", "معهد العلوم الصحية");
+        assertNames("yabanci_diller_yuksekokulu", "School of Foreign Languages",
+                "Yabancı Diller Yüksekokulu", "مدرسة اللغات الأجنبية");
+        assertNames("saglik_myo", "Vocational School of Health", "Sağlık Meslek Yüksekokulu", "المعهد المهني الصحي");
+        assertNames("rektorluk", "Rectorate", "Rektörlük", "رئاسة الجامعة");
+        assertNames("bilgisayar_merkezi", "Computer Sciences Center",
+                "Bilgisayar Bilimleri Uygulama ve Araştırma Merkezi", "مركز علوم الحاسوب");
+        assertNames("daytam", "DAYTAM Research Center", "DAYTAM", "مركز DAYTAM للأبحاث");
+        assertNames("nenehatun_kultur_merkezi", "Nenehatun Culture Center",
+                "Nenehatun Kültür Merkezi", "مركز نَنه خاتون الثقافي");
+    }
+
+    @Test public void pickerListsEveryPlaceOnceSortedInEachLanguage() {
+        for (Locale locale : new Locale[] {Locale.ENGLISH, TURKISH, ARABIC}) {
+            List<String> keys = CampusPlaces.search("", locale);
+            assertEquals(CampusPlaces.KEYS.size(), keys.size());
+            assertEquals(new HashSet<>(CampusPlaces.KEYS), new HashSet<>(keys));
+            Collator collator = Collator.getInstance(locale);
+            for (int i = 1; i < keys.size(); i++) {
+                String previous = CampusPlaces.label(keys.get(i - 1), locale);
+                String next = CampusPlaces.label(keys.get(i), locale);
+                assertTrue(previous + " / " + next, collator.compare(previous, next) < 0);
+            }
+        }
+    }
+
+    @Test public void pickerSearchIgnoresCaseAndAccentsAndCoversEveryLanguage() {
+        for (String query : new String[] {"medic", "TIP FAK", "tıp", "الطب"}) {
+            assertTrue(query, CampusPlaces.search(query, Locale.ENGLISH).contains("tip_fakultesi"));
+        }
+        assertEquals(Collections.singletonList("rektorluk"), CampusPlaces.search("rektor", ARABIC));
+        assertTrue(CampusPlaces.search("no such place", Locale.ENGLISH).isEmpty());
     }
 
     @Test public void typedPlacesAreShownAsTheyWereWritten() {

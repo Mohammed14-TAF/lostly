@@ -1,5 +1,6 @@
 package com.lostly.campus.data;
 
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -17,7 +18,7 @@ public final class CampusPlaces {
     /** The dropdown choice for a typed place. It is never stored. */
     public static final String OTHER = "other_place";
 
-    /** English, Turkish and Arabic names per key, in dropdown order. */
+    /** English, Turkish and Arabic names per key. */
     private static final Map<String, String[]> NAMES = new LinkedHashMap<>();
     static {
         NAMES.put("library", new String[] {"Library", "Kütüphane", "المكتبة"});
@@ -73,6 +74,27 @@ public final class CampusPlaces {
         NAMES.put("veteriner_fakultesi",
                 new String[] {"Faculty of Veterinary Medicine", "Veteriner Fakültesi", "كلية الطب البيطري"});
         NAMES.put("ziraat_fakultesi", new String[] {"Faculty of Agriculture", "Ziraat Fakültesi", "كلية الزراعة"});
+        // Institutes, schools and centers.
+        NAMES.put("fen_bilimleri_enstitusu",
+                new String[] {"Graduate School of Natural Sciences", "Fen Bilimleri Enstitüsü",
+                        "معهد العلوم الطبيعية"});
+        NAMES.put("sosyal_bilimler_enstitusu",
+                new String[] {"Graduate School of Social Sciences", "Sosyal Bilimler Enstitüsü",
+                        "معهد العلوم الاجتماعية"});
+        NAMES.put("saglik_bilimleri_enstitusu",
+                new String[] {"Graduate School of Health Sciences", "Sağlık Bilimleri Enstitüsü",
+                        "معهد العلوم الصحية"});
+        NAMES.put("yabanci_diller_yuksekokulu",
+                new String[] {"School of Foreign Languages", "Yabancı Diller Yüksekokulu", "مدرسة اللغات الأجنبية"});
+        NAMES.put("saglik_myo",
+                new String[] {"Vocational School of Health", "Sağlık Meslek Yüksekokulu", "المعهد المهني الصحي"});
+        NAMES.put("rektorluk", new String[] {"Rectorate", "Rektörlük", "رئاسة الجامعة"});
+        NAMES.put("bilgisayar_merkezi",
+                new String[] {"Computer Sciences Center", "Bilgisayar Bilimleri Uygulama ve Araştırma Merkezi",
+                        "مركز علوم الحاسوب"});
+        NAMES.put("daytam", new String[] {"DAYTAM Research Center", "DAYTAM", "مركز DAYTAM للأبحاث"});
+        NAMES.put("nenehatun_kultur_merkezi",
+                new String[] {"Nenehatun Culture Center", "Nenehatun Kültür Merkezi", "مركز نَنه خاتون الثقافي"});
     }
 
     public static final List<String> KEYS = Collections.unmodifiableList(new ArrayList<>(NAMES.keySet()));
@@ -97,11 +119,19 @@ public final class CampusPlaces {
         return names[0];
     }
 
-    /** The names of all KEYS in that order, for a picker: position i is key i. */
-    public static List<String> labels(Locale locale) {
-        List<String> labels = new ArrayList<>();
-        for (String key : KEYS) labels.add(label(key, locale));
-        return labels;
+    /**
+     * For the picker: the keys whose English, Turkish or Arabic name contains {@code query} (all of them when it is
+     * blank), sorted by their name in the given language.
+     */
+    public static List<String> search(String query, Locale locale) {
+        String needle = SearchText.normalize(query);
+        List<String> keys = new ArrayList<>();
+        for (String key : KEYS) {
+            if (SearchText.normalize(allNames(key)).contains(needle)) keys.add(key);
+        }
+        Collator collator = Collator.getInstance(locale);
+        keys.sort((a, b) -> collator.compare(label(a, locale), label(b, locale)));
+        return keys;
     }
 
     /** The English, Turkish and Arabic names in one text, for search. Unknown keys give "". */
