@@ -30,8 +30,9 @@ public final class CampusPlaces {
         NAMES.put("block_c", new String[] {"Block C", "C Blok", "المبنى C"});
         NAMES.put("mosque", new String[] {"Mosque", "Cami", "المسجد"});
         NAMES.put("parking", new String[] {"Parking", "Otopark", "موقف السيارات"});
-        // Faculties of Atatürk University, kept together.
-        NAMES.put("engineering_faculty", new String[] {"Engineering faculty", "Mühendislik Fakültesi", "كلية الهندسة"});
+        // The 23 faculties on atauni.edu.tr/fakulteler (December 2026), kept together.
+        NAMES.put("engineering_faculty",
+                new String[] {"Faculty of Engineering", "Mühendislik Fakültesi", "كلية الهندسة"});
         NAMES.put("tip_fakultesi", new String[] {"Faculty of Medicine", "Tıp Fakültesi", "كلية الطب"});
         NAMES.put("eczacilik_fakultesi", new String[] {"Faculty of Pharmacy", "Eczacılık Fakültesi", "كلية الصيدلة"});
         NAMES.put("hukuk_fakultesi", new String[] {"Faculty of Law", "Hukuk Fakültesi", "كلية الحقوق"});
@@ -42,13 +43,36 @@ public final class CampusPlaces {
         NAMES.put("iletisim_fakultesi",
                 new String[] {"Faculty of Communication", "İletişim Fakültesi", "كلية الاتصال"});
         NAMES.put("egitim_fakultesi",
-                new String[] {"Kazım Karabekir Faculty of Education", "Kazım Karabekir Eğitim Fakültesi", "كلية التربية"});
+                new String[] {"Kazım Karabekir Faculty of Education", "Kazım Karabekir Eğitim Fakültesi",
+                        "كلية التربية"});
         NAMES.put("dis_hekimligi_fakultesi",
                 new String[] {"Faculty of Dentistry", "Diş Hekimliği Fakültesi", "كلية طب الأسنان"});
         NAMES.put("ilahiyat_fakultesi", new String[] {"Faculty of Theology", "İlahiyat Fakültesi", "كلية الإلهيات"});
         NAMES.put("iibf",
                 new String[] {"Faculty of Economics and Administrative Sciences",
                         "İktisadi ve İdari Bilimler Fakültesi", "كلية الاقتصاد والعلوم الإدارية"});
+        NAMES.put("acik_uzaktan_ogretim_fakultesi",
+                new String[] {"Faculty of Open and Distance Education",
+                        "Açık ve Uzaktan Öğretim Fakültesi", "كلية التعليم المفتوح والتعليم عن بعد"});
+        NAMES.put("fen_fakultesi", new String[] {"Faculty of Science", "Fen Fakültesi", "كلية العلوم"});
+        NAMES.put("guzel_sanatlar_fakultesi",
+                new String[] {"Faculty of Fine Arts", "Güzel Sanatlar Fakültesi", "كلية الفنون الجميلة"});
+        NAMES.put("hemsirelik_fakultesi", new String[] {"Faculty of Nursing", "Hemşirelik Fakültesi", "كلية التمريض"});
+        NAMES.put("oltu_beseri_sosyal_bilimler_fakultesi",
+                new String[] {"Oltu Faculty of Humanities and Social Sciences",
+                        "Oltu Beşeri ve Sosyal Bilimler Fakültesi", "كلية العلوم الإنسانية والاجتماعية في أولتو"});
+        NAMES.put("saglik_bilimleri_fakultesi",
+                new String[] {"Faculty of Health Sciences", "Sağlık Bilimleri Fakültesi", "كلية العلوم الصحية"});
+        NAMES.put("spor_bilimleri_fakultesi",
+                new String[] {"Faculty of Sport Sciences", "Spor Bilimleri Fakültesi", "كلية علوم الرياضة"});
+        NAMES.put("su_urunleri_fakultesi",
+                new String[] {"Faculty of Fisheries", "Su Ürünleri Fakültesi", "كلية الثروة السمكية"});
+        NAMES.put("turizm_fakultesi", new String[] {"Faculty of Tourism", "Turizm Fakültesi", "كلية السياحة"});
+        NAMES.put("uygulamali_bilimler_fakultesi",
+                new String[] {"Faculty of Applied Sciences", "Uygulamalı Bilimler Fakültesi", "كلية العلوم التطبيقية"});
+        NAMES.put("veteriner_fakultesi",
+                new String[] {"Faculty of Veterinary Medicine", "Veteriner Fakültesi", "كلية الطب البيطري"});
+        NAMES.put("ziraat_fakultesi", new String[] {"Faculty of Agriculture", "Ziraat Fakültesi", "كلية الزراعة"});
     }
 
     public static final List<String> KEYS = Collections.unmodifiableList(new ArrayList<>(NAMES.keySet()));

@@ -44,7 +44,28 @@ public class CampusPlacesTest {
         assertNames("dis_hekimligi_fakultesi", "Faculty of Dentistry", "Diş Hekimliği Fakültesi", "كلية طب الأسنان");
         assertNames("ilahiyat_fakultesi", "Faculty of Theology", "İlahiyat Fakültesi", "كلية الإلهيات");
         assertNames("iibf",
-                "Faculty of Economics and Administrative Sciences", "İktisadi ve İdari Bilimler Fakültesi", "كلية الاقتصاد والعلوم الإدارية");
+                "Faculty of Economics and Administrative Sciences",
+                "İktisadi ve İdari Bilimler Fakültesi", "كلية الاقتصاد والعلوم الإدارية");
+        assertNames("engineering_faculty", "Faculty of Engineering", "Mühendislik Fakültesi", "كلية الهندسة");
+        assertNames("acik_uzaktan_ogretim_fakultesi", "Faculty of Open and Distance Education",
+                "Açık ve Uzaktan Öğretim Fakültesi", "كلية التعليم المفتوح والتعليم عن بعد");
+        assertNames("fen_fakultesi", "Faculty of Science", "Fen Fakültesi", "كلية العلوم");
+        assertNames("guzel_sanatlar_fakultesi", "Faculty of Fine Arts",
+                "Güzel Sanatlar Fakültesi", "كلية الفنون الجميلة");
+        assertNames("hemsirelik_fakultesi", "Faculty of Nursing", "Hemşirelik Fakültesi", "كلية التمريض");
+        assertNames("oltu_beseri_sosyal_bilimler_fakultesi", "Oltu Faculty of Humanities and Social Sciences",
+                "Oltu Beşeri ve Sosyal Bilimler Fakültesi", "كلية العلوم الإنسانية والاجتماعية في أولتو");
+        assertNames("saglik_bilimleri_fakultesi", "Faculty of Health Sciences",
+                "Sağlık Bilimleri Fakültesi", "كلية العلوم الصحية");
+        assertNames("spor_bilimleri_fakultesi", "Faculty of Sport Sciences",
+                "Spor Bilimleri Fakültesi", "كلية علوم الرياضة");
+        assertNames("su_urunleri_fakultesi", "Faculty of Fisheries", "Su Ürünleri Fakültesi", "كلية الثروة السمكية");
+        assertNames("turizm_fakultesi", "Faculty of Tourism", "Turizm Fakültesi", "كلية السياحة");
+        assertNames("uygulamali_bilimler_fakultesi", "Faculty of Applied Sciences",
+                "Uygulamalı Bilimler Fakültesi", "كلية العلوم التطبيقية");
+        assertNames("veteriner_fakultesi", "Faculty of Veterinary Medicine",
+                "Veteriner Fakültesi", "كلية الطب البيطري");
+        assertNames("ziraat_fakultesi", "Faculty of Agriculture", "Ziraat Fakültesi", "كلية الزراعة");
     }
 
     private static void assertNames(String key, String english, String turkish, String arabic) {
