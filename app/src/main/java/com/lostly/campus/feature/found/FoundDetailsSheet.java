@@ -1,15 +1,11 @@
 package com.lostly.campus.feature.found;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -105,7 +101,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
         contact.start(state != null && state.containsKey(STATE_CONTACT_EMAIL)
                 ? state.getString(STATE_CONTACT_EMAIL) : requireArguments().getString(ARG_CONTACT_EMAIL));
-        contact.status().observe(getViewLifecycleOwner(), status -> showContact());
+        FoundContactPart contactPart = new FoundContactPart(this, binding, contact, report, this::myUid);
+        contact.status().observe(getViewLifecycleOwner(), status -> contactPart.show());
 
         String itemId = requireArguments().getString(ARG_ID);
         String uid = myUid();
@@ -147,62 +144,6 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                 args.getString(ARG_STATUS),
                 args.getString(ARG_OWNER_ID),
                 args.getString(ARG_CONTACT_EMAIL));
-    }
-
-    // ---- Contact: email the finder, or share / stop sharing my own email ----
-
-    private void showContact() {
-        String email = FoundDetails.clean(contact.contactEmail());
-        FoundDetails.Contact state = FoundDetails.contact(
-                requireArguments().getString(ARG_OWNER_ID), email, myUid());
-        String own = getString(R.string.found_contact_own);
-        switch (state) {
-            case CONTACT: showContactParts("", email, R.string.found_contact_by_email); break;
-            case NONE: showContactParts(getString(R.string.found_contact_none), "", 0); break;
-            case OWN_SHARED: showContactParts(own, "", R.string.found_contact_stop_sharing); break;
-            default: showContactParts(own, "", R.string.found_contact_share); break;
-        }
-        binding.contactButton.setOnClickListener(v -> onContactButton(state, email));
-        showSharingState();
-    }
-
-    /** Empty texts are hidden; a {@code button} of 0 hides the button. */
-    private void showContactParts(String message, String email, @StringRes int button) {
-        OptionalText.show(binding.contactMessage, message);
-        OptionalText.show(binding.contactEmail, email);
-        binding.contactButton.setVisibility(button == 0 ? View.GONE : View.VISIBLE);
-        if (button != 0) binding.contactButton.setText(button);
-    }
-
-    /** Progress and a disabled button while Share / Stop sharing runs, then its error if it failed. */
-    private void showSharingState() {
-        boolean saving = contact.isSaving();
-        binding.contactButton.setEnabled(!saving);
-        binding.contactProgress.setVisibility(saving ? View.VISIBLE : View.GONE);
-        String error = "";
-        if (contact.status().getValue() == FoundContactViewModel.Status.FAILED) {
-            error = contact.failureMessage() != null
-                    ? contact.failureMessage() : getString(R.string.found_contact_failed);
-        }
-        OptionalText.show(binding.contactError, error);
-    }
-
-    private void onContactButton(FoundDetails.Contact state, String email) {
-        String reportId = requireArguments().getString(ARG_ID);
-        if (state == FoundDetails.Contact.CONTACT) openEmail(email);
-        else if (reportId != null) contact.setShared(reportId, state == FoundDetails.Contact.OWN_NOT_SHARED);
-    }
-
-    /** Opens an email app addressed to the finder; the address stays on screen if there is none. */
-    private void openEmail(String email) {
-        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
-                .putExtra(Intent.EXTRA_EMAIL, new String[] {email})
-                .putExtra(Intent.EXTRA_SUBJECT, FoundDetails.mailSubject(requireArguments().getString(ARG_TITLE)));
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException noEmailApp) {
-            OptionalText.show(binding.contactError, getString(R.string.found_contact_no_email_app));
-        }
     }
 
     @Nullable
