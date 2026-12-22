@@ -1,17 +1,31 @@
-# Moderators
+# Admins and moderators
 
-A moderator can delete any post, for example one with unethical or offensive content. Deleting also removes the
-post's secret answer and claims. Moderators cannot edit posts, read secret answers or change anything else.
+Two staff roles, stored in `admins/{uid}` with a `role` field:
 
-## Add a moderator
+| Role | Can do |
+| --- | --- |
+| `admin` | Delete any post. See all users and their roles. Make a user a moderator, and take it back. |
+| `moderator` | Delete any post (for example one with unethical or offensive content). |
 
-1. Firebase Console → Authentication → Users: copy the person's **User UID**.
-2. Firebase Console → Firestore → Data → **Start collection** (or open `admins` if it exists).
-3. Collection ID: `admins`. Document ID: the UID from step 1. Add one field, for example `note` = `moderator`.
-4. The person closes and reopens a post: "Delete post (moderator)" appears under Save.
+Deleting also removes the post's secret answer and claims. Staff cannot edit posts or read secret answers.
 
-## Remove a moderator
+## Add the first admin (Firebase Console, once)
 
-Delete their document from `admins` in the Console.
+1. Firebase Console → Authentication → Users: copy your **User UID**.
+2. Firestore → Data → **Start collection** (or open `admins` if it exists). Collection ID: `admins`.
+3. Document ID: the UID from step 1. Add one string field: `role` = `admin`.
+4. Reopen the Account screen: **Users and roles** appears above Sign out.
 
-The app can never write to `admins`; firestore.rules only lets each user check their own entry.
+Admins can only be added or removed in the Console. The app cannot create or remove an admin.
+
+## Make someone a moderator (in the app)
+
+Account → **Users and roles** → find the person → **Make moderator**. **Remove moderator** takes it back.
+A user is listed after they open the app at least once with this version (it records their email in `users/{uid}`).
+
+## Rules in short
+
+- Each user reads only their own `admins` and `users` entry. An admin reads all of them.
+- A user writes only their own `users` entry: their own sign-in email and the time of the visit.
+- An admin may create `admins/{uid}` only with `role: "moderator"`, signed by themselves, for someone else,
+  and may delete only moderator entries.
