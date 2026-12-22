@@ -11,6 +11,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.lostly.campus.R;
 import com.lostly.campus.data.CampusPlaces;
 import com.lostly.campus.databinding.FragmentLostDetailsBinding;
+import com.lostly.campus.feature.admin.AdminDeleteButton;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.saved.SaveReportButton;
 import com.lostly.campus.ui.BottomSheets;
@@ -77,5 +78,6 @@ public class LostDetailsSheet extends BottomSheetDialogFragment {
         OptionalText.show(binding.detailsDate, date.isEmpty() ? "" : getString(R.string.lost_details_date, date));
         OptionalText.show(binding.detailsDescription, args.getString(ARG_DESCRIPTION));
         SaveReportButton.attach(this, binding.saveButton, args.getString(ARG_ID));
+        AdminDeleteButton.attach(this, binding.adminDeleteButton, args.getString(ARG_ID));
     }
 }
