@@ -130,4 +130,22 @@ public class FoundDetailsContactTest {
         assertEquals("https://wa.me/905321234567", FoundDetails.whatsappLink("+905321234567"));
         assertEquals("https://wa.me/963944123456", FoundDetails.whatsappLink(" +963944123456 "));
     }
+
+    @Test
+    public void markReturned_onlyMyOwnOpenReport() {
+        assertTrue(FoundDetails.canMarkReturned("alice", "open", "alice"));
+        assertTrue(FoundDetails.canMarkReturned("alice", null, "alice"));
+        assertFalse(FoundDetails.canMarkReturned("alice", "returned", "alice"));
+        assertFalse(FoundDetails.canMarkReturned("alice", "open", "bob"));
+        assertFalse(FoundDetails.canMarkReturned(null, "open", null));
+    }
+
+    @Test
+    public void delete_onlyMyOwnReportWithoutQuestion() {
+        assertTrue(FoundDetails.canDelete("alice", null, "alice"));
+        assertTrue(FoundDetails.canDelete("alice", " ", "alice"));
+        assertFalse(FoundDetails.canDelete("alice", "What colour is it?", "alice"));
+        assertFalse(FoundDetails.canDelete("alice", null, "bob"));
+        assertFalse(FoundDetails.canDelete("", null, ""));
+    }
 }

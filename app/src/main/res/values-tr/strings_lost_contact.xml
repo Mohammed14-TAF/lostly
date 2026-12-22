@@ -3,7 +3,7 @@
     <string name="lost_contact_form_title">Bulan kişi size nasıl ulaşsın? (isteğe bağlı)</string>
     <string name="lost_contact_title">Buldunuz mu? Sahibine ulaşın</string>
     <string name="lost_contact_none">Sahibi iletişim bilgisi paylaşmadı. Bulduysanız Bulunan bölümünde paylaşın: Olası eşleşmelerinde görünür.</string>
-    <string name="lost_contact_own_shared">Eşyanızı bulan öğrenciler paylaştığınız bilgilerle size ulaşabilir. İade edildi olarak işaretlediğinizde silinirler.</string>
-    <string name="lost_contact_own_none">İletişim bilgisi paylaşmadınız. Eşyanızı bulan kişi onu Bulunan bölümünde paylaşabilir ve Olası eşleşmelerinizde görünür.</string>
+    <string name="lost_contact_own_shared">Eşyanızı bulan öğrenciler paylaştığınız bilgilerle size ulaşabilir. Değiştirmek için Düzenle\'yi kullanın. İade edildi olarak işaretlediğinizde silinirler.</string>
+    <string name="lost_contact_own_none">İletişim bilgisi paylaşmadınız; Düzenle ile ekleyebilirsiniz. Eşyanızı bulan kişi onu Bulunan bölümünde paylaşabilir ve Olası eşleşmelerinizde görünür.</string>
     <string name="lost_contact_email_subject">Lostly: kayıp eşyanız \"%1$s\"</string>
 </resources>

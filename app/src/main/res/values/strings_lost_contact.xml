@@ -4,7 +4,7 @@
     <string name="lost_contact_form_title">How can a finder reach you? (optional)</string>
     <string name="lost_contact_title">Found it? Contact the owner</string>
     <string name="lost_contact_none">The owner didn\'t share contact details. If you found it, post it in Found: it will show up in their Possible matches.</string>
-    <string name="lost_contact_own_shared">Students who find it can contact you with the details you shared. They are removed when you mark it returned.</string>
-    <string name="lost_contact_own_none">You didn\'t share contact details. Someone who finds it can post it in Found, and it will show up in your Possible matches.</string>
+    <string name="lost_contact_own_shared">Students who find it can contact you with the details you shared. Use Edit to change them. They are removed when you mark it returned.</string>
+    <string name="lost_contact_own_none">You didn\'t share contact details; you can add them with Edit. Someone who finds it can post it in Found, and it will show up in your Possible matches.</string>
     <string name="lost_contact_email_subject">Lostly: your lost item \"%1$s\"</string>
 </resources>

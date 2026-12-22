@@ -150,8 +150,8 @@ public class FoundFormFragment extends Fragment {
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED: showSaved(); break;
-            case FAILED: binding.status.setText(viewModel.failureMessage() != null
-                    ? viewModel.failureMessage() : getString(R.string.found_failed)); break;
+            case FAILED: binding.status.setText(viewModel.emailNotVerified()
+                    ? R.string.found_share_email_verify : R.string.found_failed); break;
             case SIGNED_OUT: binding.status.setText(R.string.found_signed_out); break;
             default: break;
         }

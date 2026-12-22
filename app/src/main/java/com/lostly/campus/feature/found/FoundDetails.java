@@ -81,7 +81,7 @@ final class FoundDetails {
      */
     static Contact contact(String ownerId, String contactEmail, String myUid) {
         boolean shared = !clean(contactEmail).isEmpty();
-        boolean mine = !clean(myUid).isEmpty() && myUid.equals(ownerId);
+        boolean mine = isMine(ownerId, myUid);
         if (mine) return shared ? Contact.OWN_SHARED : Contact.OWN_NOT_SHARED;
         return shared ? Contact.CONTACT : Contact.NONE;
     }
@@ -92,13 +92,27 @@ final class FoundDetails {
      */
     static Whatsapp whatsapp(String ownerId, String number, String myUid, boolean contactShown) {
         if (!contactShown || clean(number).isEmpty()) return Whatsapp.NONE;
-        boolean mine = !clean(myUid).isEmpty() && myUid.equals(ownerId);
+        boolean mine = isMine(ownerId, myUid);
         return mine ? Whatsapp.OWN_SHARED : Whatsapp.CONTACT;
     }
 
     /** "The finder didn't share contact details" only when there is neither an email nor a WhatsApp button. */
     static boolean saysNoContact(Contact contact, Whatsapp whatsapp) {
         return contact == Contact.NONE && whatsapp == Whatsapp.NONE;
+    }
+
+    /** My own report, still open: I may mark it returned. */
+    static boolean canMarkReturned(String ownerId, String status, String myUid) {
+        return isMine(ownerId, myUid) && !"returned".equals(clean(status));
+    }
+
+    /** My own report without a secret question: I may delete it (the Firestore rules say the same). */
+    static boolean canDelete(String ownerId, String question, String myUid) {
+        return isMine(ownerId, myUid) && clean(question).isEmpty();
+    }
+
+    private static boolean isMine(String ownerId, String myUid) {
+        return !clean(myUid).isEmpty() && myUid.equals(ownerId);
     }
 
     /** The wa.me chat link for a stored number: "+905321234567" becomes "https://wa.me/905321234567". */

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mark returned and Delete on my own found report (FoundOwnerActions). The questions reuse the lost_* texts. -->
+<resources>
+    <string name="found_marked_returned">Your found report was marked as returned.</string>
+    <string name="found_deleted">Your found report was deleted.</string>
+</resources>

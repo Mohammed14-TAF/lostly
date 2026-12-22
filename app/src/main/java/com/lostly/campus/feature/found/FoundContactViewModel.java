@@ -21,7 +21,7 @@ public class FoundContactViewModel extends ViewModel {
     private boolean started;
     @Nullable private String contactEmail;
     @Nullable private String whatsapp;
-    @Nullable private String failureMessage;
+    private boolean emailNotVerified;
 
     /** Sets the email and number shown at first. Ignored after rotation, when this model already has the latest ones. */
     void start(@Nullable String email, @Nullable String number) {
@@ -41,9 +41,8 @@ public class FoundContactViewModel extends ViewModel {
     @Nullable
     String whatsapp() { return whatsapp; }
 
-    /** Why the last change failed, when the repository said so; null means "show the general error". */
-    @Nullable
-    String failureMessage() { return failureMessage; }
+    /** True when the last failure was an unverified email; the screen then says so in the app's language. */
+    boolean emailNotVerified() { return emailNotVerified; }
 
     /** Shares the verified account email on the report, or removes it. Does nothing while a change is running. */
     void setShared(String reportId, boolean share) {
@@ -59,7 +58,7 @@ public class FoundContactViewModel extends ViewModel {
     /** Runs one change; on success applies it here, then the sheet redraws from {@link #status}. */
     private void run(Supplier<Task<Void>> change, Runnable onSuccess) {
         if (isSaving()) return;
-        failureMessage = null;
+        emailNotVerified = false;
         status.setValue(Status.SAVING);
         try {
             change.get().addOnCompleteListener(result -> {
@@ -83,7 +82,7 @@ public class FoundContactViewModel extends ViewModel {
     }
 
     private void fail(@Nullable Exception error) {
-        failureMessage = error instanceof IllegalStateException ? error.getMessage() : null;
+        emailNotVerified = error instanceof IllegalStateException;
         status.setValue(Status.FAILED);
     }
 }

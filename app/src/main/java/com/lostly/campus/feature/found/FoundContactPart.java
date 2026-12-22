@@ -102,8 +102,8 @@ final class FoundContactPart {
         binding.contactProgress.setVisibility(saving ? View.VISIBLE : View.GONE);
         String error = "";
         if (contact.status().getValue() == FoundContactViewModel.Status.FAILED) {
-            error = contact.failureMessage() != null
-                    ? contact.failureMessage() : fragment.getString(R.string.found_contact_failed);
+            error = fragment.getString(contact.emailNotVerified()
+                    ? R.string.found_share_email_verify : R.string.found_contact_failed);
         }
         OptionalText.show(binding.contactError, error);
     }

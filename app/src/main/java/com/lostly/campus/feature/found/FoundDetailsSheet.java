@@ -51,6 +51,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     private FoundContactViewModel contact;
     /** Present when signed in; it owns the claim listeners. */
     @Nullable private ClaimsSection claims;
+    /** Present when signed in; shows Mark returned and Delete on my own report. */
+    @Nullable private FoundOwnerActions ownerActions;
 
     public static FoundDetailsSheet newInstance(FoundList.Report report) {
         Bundle args = new Bundle();
@@ -130,6 +132,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                         contactPart.hide();
                     });
             claims.start();
+            ownerActions = new FoundOwnerActions(this, binding, itemId, uid);
+            ownerActions.start();
         }
     }
 
@@ -147,6 +151,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     public void onDestroyView() {
         if (claims != null) claims.stop();
         claims = null;
+        if (ownerActions != null) ownerActions.stop();
+        ownerActions = null;
         binding = null;
         super.onDestroyView();
     }
