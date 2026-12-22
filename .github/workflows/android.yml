@@ -24,6 +24,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+      # The tests above run without Firebase. If the GOOGLE_SERVICES_JSON_BASE64 secret is set (the same one the
+      # release uses), rebuild the debug APK with it, so the downloadable APK connects to Firebase on a phone.
+      - name: Rebuild the debug APK with Firebase config (only when the secret is set)
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "GOOGLE_SERVICES_JSON_BASE64 is not set: the debug APK has no Firebase config."
+            exit 0
+          fi
+          echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+          ./gradlew --no-daemon assembleDebug
+          rm app/google-services.json
       - uses: actions/upload-artifact@v4
         with:
           name: lostly-starter-debug
