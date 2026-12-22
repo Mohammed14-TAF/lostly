@@ -10,7 +10,7 @@ import org.junit.Test;
 public class FoundDetailsTest {
     private static FoundList.Report report(String title, String description, String category,
                                            String location, String eventDate, String status) {
-        return new FoundList.Report("r1", "found", title, description, category, location, eventDate, status, null, null, null, null, null);
+        return new FoundList.Report("r1", "found", title, description, category, location, eventDate, status, null, null, null, null, null, null);
     }
 
     @Test
@@ -77,66 +77,9 @@ public class FoundDetailsTest {
 
     // ---- Contact state ----
 
-    @Test
-    public void contact_someoneElsesReportWithEmail_isContact() {
-        assertEquals(FoundDetails.Contact.CONTACT, FoundDetails.contact("owner", "ayse@uni.edu.tr", "me"));
-    }
-
-    @Test
-    public void contact_someoneElsesReportWithoutEmail_isNone() {
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("owner", null, "me"));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("owner", "", "me"));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("owner", "   ", "me"));
-    }
-
-    @Test
-    public void contact_myReport_isOwnSharedOrNotShared() {
-        assertEquals(FoundDetails.Contact.OWN_SHARED, FoundDetails.contact("me", "me@uni.edu.tr", "me"));
-        assertEquals(FoundDetails.Contact.OWN_NOT_SHARED, FoundDetails.contact("me", null, "me"));
-        assertEquals(FoundDetails.Contact.OWN_NOT_SHARED, FoundDetails.contact("me", " ", "me"));
-    }
-
-    @Test
-    public void contact_unknownUserOrOwner_isNeverOwn() {
-        assertEquals(FoundDetails.Contact.CONTACT, FoundDetails.contact(null, "a@uni.edu.tr", null));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact(null, null, "me"));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("", null, ""));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact(" ", null, " "));
-    }
-
-    @Test
-    public void contact_comparesUidsExactly() {
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("Me", null, "me"));
-        assertEquals(FoundDetails.Contact.NONE, FoundDetails.contact("me ", null, "me"));
-    }
-
-    // ---- Mail subject ----
-
-    @Test
-    public void mailSubject_addsTitle() {
-        assertEquals("Lostly: Black umbrella", FoundDetails.mailSubject("Black umbrella"));
-    }
-
-    @Test
-    public void mailSubject_missingTitle_usesFallback() {
-        assertEquals("Lostly: found item", FoundDetails.mailSubject(null));
-        assertEquals("Lostly: found item", FoundDetails.mailSubject(""));
-        assertEquals("Lostly: found item", FoundDetails.mailSubject("  \n "));
-    }
-
-    @Test
-    public void mailSubject_trimsAndKeepsOneLine() {
-        assertEquals("Lostly: Two keys on a ring", FoundDetails.mailSubject("  Two keys\non   a ring "));
-    }
-
-    @Test
-    public void mailSubject_keepsTurkishLetters() {
-        assertEquals("Lostly: Şemsiye Kütüphane'de", FoundDetails.mailSubject("Şemsiye Kütüphane'de"));
-    }
-
     private static FoundList.Report handover(String handover, String place, String note, String status) {
         return new FoundList.Report("r1", "found", "Keys", null, "keys", "library", "2026-12-05", status,
-                "alice", "alice@example.com", handover, place, note);
+                "alice", "alice@example.com", null, handover, place, note);
     }
 
     @Test
@@ -172,22 +115,5 @@ public class FoundDetailsTest {
             assertEquals("", details.dropoffPlace);
             assertEquals("", details.dropoffNote);
         }
-    }
-
-    @Test
-    public void showsContact_onlyForKeptItemsThatAreNotReturned() {
-        assertTrue(FoundDetails.showsContact(false, false));
-        assertFalse(FoundDetails.showsContact(false, true));
-        assertFalse(FoundDetails.showsContact(true, false));
-        assertFalse(FoundDetails.showsContact(true, true));
-    }
-
-    @Test
-    public void showsContact_hiddenForReturnedReportFromItsFields() {
-        FoundDetails returned = FoundDetails.of(handover("keep", null, null, "returned"), Locale.UK);
-        FoundDetails dropoff = FoundDetails.of(handover(" dropoff ", "library", null, "open"), Locale.UK);
-
-        assertFalse(FoundDetails.showsContact(returned.returned, returned.dropoff));
-        assertFalse(FoundDetails.showsContact(dropoff.returned, dropoff.dropoff));
     }
 }

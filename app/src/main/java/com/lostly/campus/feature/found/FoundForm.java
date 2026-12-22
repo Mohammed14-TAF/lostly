@@ -3,6 +3,7 @@ package com.lostly.campus.feature.found;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ClaimRepository;
 import com.lostly.campus.data.ItemDraft;
+import com.lostly.campus.data.PhoneNumbers;
 import com.lostly.campus.data.ReportOptions;
 import java.time.LocalDate;
 import java.util.List;
@@ -72,6 +73,16 @@ public final class FoundForm {
         if (where.isEmpty()) return Dropoff.PLACE_MISSING;
         if (where.length() > ReportOptions.DROPOFF_PLACE_MAX) return Dropoff.PLACE_TOO_LONG;
         return extra.length() > ReportOptions.DROPOFF_NOTE_MAX ? Dropoff.NOTE_TOO_LONG : Dropoff.OK;
+    }
+
+    /** The optional WhatsApp number to store: null when left blank, otherwise PhoneNumbers' "+<digits>" form. */
+    public static String whatsapp(String typed) {
+        return typed == null || typed.trim().isEmpty() ? null : PhoneNumbers.normalize(typed);
+    }
+
+    /** True when something was typed in the WhatsApp field that is not a valid phone number. */
+    public static boolean isWhatsappInvalid(String typed) {
+        return typed != null && !typed.trim().isEmpty() && PhoneNumbers.normalize(typed) == null;
     }
 
     /** Maps an error from {@link #validate} to the input it belongs to. */

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Part of the found-report form: how the owner gets it back, kept by the finder (default) or left at a drop-off point. Driven by FoundHandoverOption; the email option shows only for "keeping it". -->
+<!-- Part of the found-report form: how the owner gets it back, kept by the finder (default) or left at a drop-off point. Driven by FoundHandoverOption; the email and WhatsApp options show only for "keeping it". -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -69,9 +69,10 @@
         </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 
-    <!-- Opt-in email sharing, only for items the finder keeps; FoundShareEmailOption disables it until the account email is verified. -->
+    <!-- Contact options, only for items the finder keeps. FoundShareEmailOption disables the email box until the
+         account email is verified; the WhatsApp number is optional and normalized on submit (data/PhoneNumbers). -->
     <LinearLayout
-        android:id="@+id/share_email_group"
+        android:id="@+id/keep_contact_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
@@ -113,5 +114,23 @@
                 android:layout_height="wrap_content"
                 android:text="@string/found_open_account" />
         </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/whatsapp_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:hint="@string/found_field_whatsapp"
+            app:helperText="@string/found_whatsapp_warning">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/whatsapp_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="phone"
+                android:inputType="phone"
+                android:maxLength="25"
+                android:minHeight="@dimen/touch_target" />
+        </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 </LinearLayout>

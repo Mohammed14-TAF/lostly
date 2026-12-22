@@ -6,7 +6,7 @@ service cloud.firestore {
     function validItem(d) {
       return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
         && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion',
-            'handover', 'dropoffPlace', 'dropoffNote'])
+            'handover', 'dropoffPlace', 'dropoffNote', 'contactWhatsapp'])
         && d.ownerId is string && d.type in ['lost', 'found']
         && text(d.title, 100) && text(d.description, 2000)
         && text(d.category, 50) && text(d.location, 120)
@@ -16,6 +16,8 @@ service cloud.firestore {
             && d.contactEmail == request.auth.token.email
             && request.auth.token.email_verified == true))
         && (!('ownershipQuestion' in d) || (d.type == 'found' && text(d.ownershipQuestion, 150)))
+        && (!('contactWhatsapp' in d)
+            || (d.contactWhatsapp is string && d.contactWhatsapp.matches('^[+][1-9][0-9]{7,14}$')))
         && validHandover(d) && noContactWhenReturned(d);
     }
     // Privacy: once returned, no contact details stay on the report (markReturned removes them in the same write).

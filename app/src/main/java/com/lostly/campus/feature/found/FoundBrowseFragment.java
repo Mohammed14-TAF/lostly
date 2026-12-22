@@ -125,6 +125,7 @@ public class FoundBrowseFragment extends Fragment {
                     document.getString("status"),
                     document.getString("ownerId"),
                     document.getString("contactEmail"),
+                    document.getString("contactWhatsapp"),
                     document.getString("handover"),
                     document.getString("dropoffPlace"),
                     document.getString("dropoffNote")));

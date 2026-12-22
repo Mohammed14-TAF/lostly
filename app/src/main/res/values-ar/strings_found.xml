@@ -21,7 +21,7 @@
     <string name="found_contact_own">هذا بلاغك</string>
     <string name="found_contact_share">مشاركة بريدي الإلكتروني</string>
     <string name="found_contact_stop_sharing">إيقاف مشاركة بريدي الإلكتروني</string>
-    <string name="found_contact_failed">تعذّر تغيير مشاركة البريد الإلكتروني. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="found_contact_failed">تعذّر تغيير بيانات التواصل التي تشاركها. تحقّق من اتصالك وحاول مرة أخرى.</string>
 
     <string name="found_search_hint">ابحث في العنوان أو الوصف أو المكان</string>
     <string name="found_filter_all">الكل</string>
@@ -80,4 +80,10 @@
     <string name="found_error_dropoff_note">أدخل ملاحظة لا تتجاوز 150 حرفًا.</string>
     <string name="found_details_dropoff_title">تُرك في نقطة تسليم</string>
     <string name="found_details_dropoff_note">ملاحظة من الشخص الذي وجده: %1$s</string>
+    <string name="found_field_whatsapp">رقم واتساب (اختياري)</string>
+    <string name="found_whatsapp_warning">سيكون رقمك ظاهرًا لطلاب الجامعة حتى يُعاد الغرض.</string>
+    <string name="found_error_whatsapp">أدخل رقم هاتف صحيحًا، مثل 0532 123 45 67 أو ‎+90 532 123 45 67.</string>
+    <string name="found_contact_whatsapp">واتساب</string>
+    <string name="found_contact_stop_whatsapp">إيقاف مشاركة رقم واتساب</string>
+    <string name="found_contact_no_whatsapp_app">لا يوجد تطبيق يفتح روابط واتساب</string>
 </resources>

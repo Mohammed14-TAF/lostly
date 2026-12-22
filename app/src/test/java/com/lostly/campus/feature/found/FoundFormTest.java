@@ -2,6 +2,7 @@ package com.lostly.campus.feature.found;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -107,5 +108,28 @@ public class FoundFormTest {
         assertEquals(FoundForm.Dropoff.OK, FoundForm.checkDropoff("  " + place + "  ", " " + note + " "));
         assertEquals(FoundForm.Dropoff.PLACE_TOO_LONG, FoundForm.checkDropoff(place + "ı", null));
         assertEquals(FoundForm.Dropoff.NOTE_TOO_LONG, FoundForm.checkDropoff("library", note + "ğ"));
+    }
+
+    @Test
+    public void whatsapp_blankMeansNotShared() {
+        assertNull(FoundForm.whatsapp(null));
+        assertNull(FoundForm.whatsapp(""));
+        assertNull(FoundForm.whatsapp("   "));
+        assertFalse(FoundForm.isWhatsappInvalid(null));
+        assertFalse(FoundForm.isWhatsappInvalid("   "));
+    }
+
+    @Test
+    public void whatsapp_typedNumbersAreNormalized() {
+        assertEquals("+905321234567", FoundForm.whatsapp("(0532) 123-45-67"));
+        assertEquals("+963944123456", FoundForm.whatsapp("+963 944 123 456"));
+        assertFalse(FoundForm.isWhatsappInvalid("0532 123 45 67"));
+    }
+
+    @Test
+    public void whatsapp_invalidNumbersAreFlagged() {
+        assertTrue(FoundForm.isWhatsappInvalid("0532"));
+        assertTrue(FoundForm.isWhatsappInvalid("numaram yok"));
+        assertTrue(FoundForm.isWhatsappInvalid("+1234567890123456"));
     }
 }

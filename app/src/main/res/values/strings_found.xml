@@ -21,7 +21,7 @@
     <string name="found_contact_own">This is your report</string>
     <string name="found_contact_share">Share my email</string>
     <string name="found_contact_stop_sharing">Stop sharing my email</string>
-    <string name="found_contact_failed">Could not change email sharing. Check your connection and try again.</string>
+    <string name="found_contact_failed">Could not change your shared contact details. Check your connection and try again.</string>
 
     <string name="found_search_hint">Search title, description or place</string>
     <string name="found_filter_all">All</string>
@@ -75,4 +75,10 @@
     <string name="found_error_dropoff_note">Enter a note of up to 150 characters.</string>
     <string name="found_details_dropoff_title">Left at a drop-off point</string>
     <string name="found_details_dropoff_note">Note from the finder: %1$s</string>
+    <string name="found_field_whatsapp">WhatsApp number (optional)</string>
+    <string name="found_whatsapp_warning">Your number will be visible to university students until the item is returned.</string>
+    <string name="found_error_whatsapp">Enter a valid phone number, for example 0532 123 45 67 or +90 532 123 45 67.</string>
+    <string name="found_contact_whatsapp">WhatsApp</string>
+    <string name="found_contact_stop_whatsapp">Stop sharing my WhatsApp</string>
+    <string name="found_contact_no_whatsapp_app">No app can open WhatsApp links</string>
 </resources>
