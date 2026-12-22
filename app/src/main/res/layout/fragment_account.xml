@@ -201,6 +201,16 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
+            <!-- Shown while notifications are off (feature/matches). -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/matches_alerts_button"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/match_alerts_turn_on"
+                android:visibility="gone" />
+
             <!-- Admins only: feature/admin/AdminUsersButton shows it; it opens the users and roles list. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/admin_users_button"
