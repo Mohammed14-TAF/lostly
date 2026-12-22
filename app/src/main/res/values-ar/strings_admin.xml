@@ -7,4 +7,21 @@
     <string name="admin_delete_cancel">إلغاء</string>
     <string name="admin_delete_done">تم حذف المنشور.</string>
     <string name="admin_delete_failed">تعذّر حذف المنشور. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="admin_users_button">المستخدمون والأدوار</string>
+    <string name="admin_users_title">المستخدمون والأدوار</string>
+    <string name="admin_users_loading">جارٍ تحميل المستخدمين…</string>
+    <string name="admin_users_hint">يظهر المستخدمون هنا بعد أن يفتحوا التطبيق.</string>
+    <string name="admin_users_empty">لا يوجد مستخدمون بعد. يظهر المستخدمون هنا بعد أن يفتحوا التطبيق.</string>
+    <string name="admin_users_error">تعذّر تحميل المستخدمين. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="admin_role_admin">مدير</string>
+    <string name="admin_role_moderator">مشرف</string>
+    <string name="admin_role_student">طالب</string>
+    <string name="admin_role_you">%1$s (أنت)</string>
+    <string name="admin_promote">تعيين كمشرف</string>
+    <string name="admin_demote">إزالة الإشراف</string>
+    <string name="admin_promote_title">تعيين %1$s مشرفاً؟</string>
+    <string name="admin_promote_message">سيتمكن من حذف أي منشور.</string>
+    <string name="admin_demote_title">إزالة %1$s من المشرفين؟</string>
+    <string name="admin_demote_message">لن يتمكن بعد الآن من حذف منشورات الآخرين.</string>
+    <string name="admin_role_failed">تعذّر تغيير الدور. حاول مرة أخرى.</string>
 </resources>
