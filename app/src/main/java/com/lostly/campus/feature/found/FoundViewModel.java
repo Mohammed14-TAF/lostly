@@ -14,7 +14,7 @@ public class FoundViewModel extends ViewModel {
 
     private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
     private boolean clearFormPending;
-    @Nullable private String failureMessage;
+    private boolean emailNotVerified;
 
     /** Picked values that are not plain text, kept here so rotation does not lose them. */
     String categoryKey = "";
@@ -72,7 +72,7 @@ public class FoundViewModel extends ViewModel {
      */
     public void submit(ItemDraft draft, ReportOptions options) {
         if (isSaving()) return;
-        failureMessage = null;
+        emailNotVerified = false;
         status.setValue(Status.SAVING);
         try {
             new ItemRepository().create(draft, options).addOnCompleteListener(result -> {
@@ -96,15 +96,14 @@ public class FoundViewModel extends ViewModel {
         }
     }
 
-    /** Marks the save as failed; an IllegalStateException keeps its message (e.g. "Verify your email before sharing it."). */
+    /** Marks the save as failed; ItemRepository reports an unverified email as an IllegalStateException. */
     private void fail(@Nullable Exception error) {
-        failureMessage = error instanceof IllegalStateException ? error.getMessage() : null;
+        emailNotVerified = error instanceof IllegalStateException;
         status.setValue(Status.FAILED);
     }
 
-    /** Why the last save failed, when the repository said so; null means "show the general error". */
-    @Nullable
-    String failureMessage() { return failureMessage; }
+    /** True when the last failure was an unverified email; the screen then says so in the app's language. */
+    boolean emailNotVerified() { return emailNotVerified; }
 
     /** True once after a successful save, so the form is cleared only once (not again after rotation). */
     boolean takeClearForm() {
