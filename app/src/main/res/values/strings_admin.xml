@@ -8,4 +8,21 @@
     <string name="admin_delete_cancel">Cancel</string>
     <string name="admin_delete_done">Post deleted.</string>
     <string name="admin_delete_failed">Couldn\'t delete the post. Check your connection and try again.</string>
+    <string name="admin_users_button">Users and roles</string>
+    <string name="admin_users_title">Users and roles</string>
+    <string name="admin_users_loading">Loading users…</string>
+    <string name="admin_users_hint">Users appear here after they open the app.</string>
+    <string name="admin_users_empty">No users yet. Users appear here after they open the app.</string>
+    <string name="admin_users_error">Couldn\'t load users. Check your connection and try again.</string>
+    <string name="admin_role_admin">Admin</string>
+    <string name="admin_role_moderator">Moderator</string>
+    <string name="admin_role_student">Student</string>
+    <string name="admin_role_you">%1$s (you)</string>
+    <string name="admin_promote">Make moderator</string>
+    <string name="admin_demote">Remove moderator</string>
+    <string name="admin_promote_title">Make %1$s a moderator?</string>
+    <string name="admin_promote_message">They will be able to delete any post.</string>
+    <string name="admin_demote_title">Remove %1$s as a moderator?</string>
+    <string name="admin_demote_message">They will no longer be able to delete other people\'s posts.</string>
+    <string name="admin_role_failed">Couldn\'t change the role. Try again.</string>
 </resources>
