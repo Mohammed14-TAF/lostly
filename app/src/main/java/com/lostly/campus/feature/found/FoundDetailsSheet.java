@@ -1,15 +1,11 @@
 package com.lostly.campus.feature.found;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -40,6 +36,9 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     private static final String ARG_STATUS = "status";
     private static final String ARG_OWNER_ID = "ownerId";
     private static final String ARG_CONTACT_EMAIL = "contactEmail";
+    private static final String ARG_HANDOVER = "handover";
+    private static final String ARG_DROPOFF_PLACE = "dropoffPlace";
+    private static final String ARG_DROPOFF_NOTE = "dropoffNote";
     /** The contact email as last shown, which may differ from the arguments after Share / Stop sharing. */
     private static final String STATE_CONTACT_EMAIL = "currentContactEmail";
     private static final String STATE_CLAIMING = "claiming";
@@ -60,6 +59,9 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         args.putString(ARG_STATUS, report.status);
         args.putString(ARG_OWNER_ID, report.ownerId);
         args.putString(ARG_CONTACT_EMAIL, report.contactEmail);
+        args.putString(ARG_HANDOVER, report.handover);
+        args.putString(ARG_DROPOFF_PLACE, report.dropoffPlace);
+        args.putString(ARG_DROPOFF_NOTE, report.dropoffNote);
         FoundDetailsSheet sheet = new FoundDetailsSheet();
         sheet.setArguments(args);
         return sheet;
@@ -99,13 +101,16 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         OptionalText.show(binding.detailsDate,
                 details.date.isEmpty() ? "" : getString(R.string.found_details_date, details.date));
         OptionalText.show(binding.detailsDescription, details.description);
+        showDropoff(details);
 
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
 
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
         contact.start(state != null && state.containsKey(STATE_CONTACT_EMAIL)
                 ? state.getString(STATE_CONTACT_EMAIL) : requireArguments().getString(ARG_CONTACT_EMAIL));
-        contact.status().observe(getViewLifecycleOwner(), status -> showContact());
+        FoundContactPart contactPart = new FoundContactPart(this, binding, contact, report, this::myUid,
+                FoundDetails.showsContact(details.returned, details.dropoff));
+        contact.status().observe(getViewLifecycleOwner(), status -> contactPart.show());
 
         String itemId = requireArguments().getString(ARG_ID);
         String uid = myUid();
@@ -113,7 +118,9 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
             claims = new ClaimsSection(binding.claims, itemId, uid, state != null && state.getBoolean(STATE_CLAIMING),
                     () -> contact.setShared(itemId, true),
                     () -> {
-                        if (binding != null) binding.detailsReturned.setVisibility(View.VISIBLE);
+                        if (binding == null) return;
+                        binding.detailsReturned.setVisibility(View.VISIBLE);
+                        contactPart.hide();
                     });
             claims.start();
         }
@@ -146,63 +153,18 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                 args.getString(ARG_EVENT_DATE),
                 args.getString(ARG_STATUS),
                 args.getString(ARG_OWNER_ID),
-                args.getString(ARG_CONTACT_EMAIL));
+                args.getString(ARG_CONTACT_EMAIL),
+                args.getString(ARG_HANDOVER),
+                args.getString(ARG_DROPOFF_PLACE),
+                args.getString(ARG_DROPOFF_NOTE));
     }
 
-    // ---- Contact: email the finder, or share / stop sharing my own email ----
-
-    private void showContact() {
-        String email = FoundDetails.clean(contact.contactEmail());
-        FoundDetails.Contact state = FoundDetails.contact(
-                requireArguments().getString(ARG_OWNER_ID), email, myUid());
-        String own = getString(R.string.found_contact_own);
-        switch (state) {
-            case CONTACT: showContactParts("", email, R.string.found_contact_by_email); break;
-            case NONE: showContactParts(getString(R.string.found_contact_none), "", 0); break;
-            case OWN_SHARED: showContactParts(own, "", R.string.found_contact_stop_sharing); break;
-            default: showContactParts(own, "", R.string.found_contact_share); break;
-        }
-        binding.contactButton.setOnClickListener(v -> onContactButton(state, email));
-        showSharingState();
-    }
-
-    /** Empty texts are hidden; a {@code button} of 0 hides the button. */
-    private void showContactParts(String message, String email, @StringRes int button) {
-        OptionalText.show(binding.contactMessage, message);
-        OptionalText.show(binding.contactEmail, email);
-        binding.contactButton.setVisibility(button == 0 ? View.GONE : View.VISIBLE);
-        if (button != 0) binding.contactButton.setText(button);
-    }
-
-    /** Progress and a disabled button while Share / Stop sharing runs, then its error if it failed. */
-    private void showSharingState() {
-        boolean saving = contact.isSaving();
-        binding.contactButton.setEnabled(!saving);
-        binding.contactProgress.setVisibility(saving ? View.VISIBLE : View.GONE);
-        String error = "";
-        if (contact.status().getValue() == FoundContactViewModel.Status.FAILED) {
-            error = contact.failureMessage() != null
-                    ? contact.failureMessage() : getString(R.string.found_contact_failed);
-        }
-        OptionalText.show(binding.contactError, error);
-    }
-
-    private void onContactButton(FoundDetails.Contact state, String email) {
-        String reportId = requireArguments().getString(ARG_ID);
-        if (state == FoundDetails.Contact.CONTACT) openEmail(email);
-        else if (reportId != null) contact.setShared(reportId, state == FoundDetails.Contact.OWN_NOT_SHARED);
-    }
-
-    /** Opens an email app addressed to the finder; the address stays on screen if there is none. */
-    private void openEmail(String email) {
-        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
-                .putExtra(Intent.EXTRA_EMAIL, new String[] {email})
-                .putExtra(Intent.EXTRA_SUBJECT, FoundDetails.mailSubject(requireArguments().getString(ARG_TITLE)));
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException noEmailApp) {
-            OptionalText.show(binding.contactError, getString(R.string.found_contact_no_email_app));
-        }
+    /** "Left at a drop-off point" with the place and the finder's note; hidden for items the finder keeps. */
+    private void showDropoff(FoundDetails details) {
+        binding.dropoffTitle.setVisibility(details.dropoff ? View.VISIBLE : View.GONE);
+        OptionalText.show(binding.dropoffPlace, details.dropoffPlace);
+        OptionalText.show(binding.dropoffNote,
+                details.dropoffNote.isEmpty() ? "" : getString(R.string.found_details_dropoff_note, details.dropoffNote));
     }
 
     @Nullable

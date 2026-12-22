@@ -70,4 +70,14 @@
     <string name="found_saving">جارٍ نشر بلاغك…</string>
     <string name="found_saved">شكرًا! تم نشر بلاغ العثور.</string>
     <string name="found_failed">تعذّر نشر البلاغ. تحقّق من اتصالك وحاول مرة أخرى. النص الذي كتبته محفوظ.</string>
+
+    <string name="found_handover_title">كيف يمكن لصاحب الغرض استعادته؟</string>
+    <string name="found_handover_keep">سأحتفظ به</string>
+    <string name="found_handover_dropoff">تركته في نقطة تسليم</string>
+    <string name="found_field_dropoff_place">أين تركته؟</string>
+    <string name="found_field_dropoff_note">ملاحظة (اختيارية)</string>
+    <string name="found_field_dropoff_note_hint">مثلًا: اسأل في مكتب الاستقبال.</string>
+    <string name="found_error_dropoff_note">أدخل ملاحظة لا تتجاوز 150 حرفًا.</string>
+    <string name="found_details_dropoff_title">تُرك في نقطة تسليم</string>
+    <string name="found_details_dropoff_note">ملاحظة من الشخص الذي وجده: %1$s</string>
 </resources>

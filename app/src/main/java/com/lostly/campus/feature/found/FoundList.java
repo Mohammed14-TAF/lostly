@@ -44,9 +44,15 @@ public final class FoundList {
         public final String ownerId;
         /** The email the owner chose to share; null when not shared. */
         public final String contactEmail;
+        /** "dropoff" or "keep"; null (older reports) means keep. */
+        public final String handover;
+        /** Where a dropped-off item is: a CampusPlaces key or typed text; null otherwise. */
+        public final String dropoffPlace;
+        public final String dropoffNote;
 
         public Report(String id, String type, String title, String description, String category,
-                      String location, String eventDate, String status, String ownerId, String contactEmail) {
+                      String location, String eventDate, String status, String ownerId, String contactEmail,
+                      String handover, String dropoffPlace, String dropoffNote) {
             this.id = id;
             this.type = type;
             this.title = title;
@@ -57,6 +63,9 @@ public final class FoundList {
             this.status = status;
             this.ownerId = ownerId;
             this.contactEmail = contactEmail;
+            this.handover = handover;
+            this.dropoffPlace = dropoffPlace;
+            this.dropoffNote = dropoffNote;
         }
     }
 

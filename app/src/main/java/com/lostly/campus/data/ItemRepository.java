@@ -8,6 +8,7 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.WriteBatch;
 import java.util.Collections;
 import java.util.Map;
 
@@ -15,34 +16,35 @@ import java.util.Map;
 public final class ItemRepository {
     private final FirebaseFirestore database = FirebaseFirestore.getInstance();
     public Task<DocumentReference> create(ItemDraft draft) {
-        return database.collection("items").add(newReport(draft));
+        return create(draft, ReportOptions.email(false));
     }
     /** Creates a report; with shareEmail true it also stores the verified account email as contactEmail. */
     public Task<DocumentReference> create(ItemDraft draft, boolean shareEmail) {
-        if (!shareEmail) return create(draft);
-        return verifiedEmail().onSuccessTask(email -> {
-            Map<String, Object> fields = newReport(draft);
-            fields.put("contactEmail", email);
-            return database.collection("items").add(fields);
-        });
+        return create(draft, ReportOptions.email(shareEmail));
+    }
+    /** Creates a found report with a secret question (see {@link #create(ItemDraft, ReportOptions)}). */
+    public Task<?> create(ItemDraft draft, boolean shareEmail, String question, String answer) {
+        return create(draft, new ReportOptions(shareEmail, question, answer, null, null, null));
     }
     /**
-     * Creates a found report that asks claimants a secret question. The question goes on the report, the correct
-     * answer in private/answer (owner only), both in one batch. A blank question creates an ordinary report.
+     * Creates a report with its options: the verified account email as contactEmail when shared, the handover
+     * fields of a found report, and a secret question. The question goes on the report, the correct answer in
+     * private/answer (owner only), both in one batch. Throws at once when signed out or a field is invalid.
      */
-    public Task<?> create(ItemDraft draft, boolean shareEmail, String question, String answer) {
-        if (question == null || question.trim().isEmpty()) return create(draft, shareEmail);
-        Task<String> email = shareEmail ? verifiedEmail() : Tasks.forResult(null);
+    public Task<DocumentReference> create(ItemDraft draft, ReportOptions options) {
+        Map<String, Object> fields = newReport(draft);
+        fields.putAll(options.handoverFields(draft.type));
+        Task<String> email = options.shareEmail ? verifiedEmail() : Tasks.forResult(null);
         return email.onSuccessTask(shared -> {
-            Map<String, Object> fields = newReport(draft);
-            fields.put("ownershipQuestion", question.trim());
             if (shared != null) fields.put("contactEmail", shared);
+            if (options.hasQuestion()) fields.put("ownershipQuestion", options.question);
             DocumentReference item = database.collection("items").document();
-            return database.batch()
-                    .set(item, fields)
-                    .set(item.collection("private").document("answer"),
-                            Collections.singletonMap("answer", answer.trim()))
-                    .commit();
+            WriteBatch batch = database.batch().set(item, fields);
+            if (options.hasQuestion()) {
+                batch.set(item.collection("private").document("answer"),
+                        Collections.singletonMap("answer", options.answer));
+            }
+            return batch.commit().onSuccessTask(unused -> Tasks.forResult(item));
         });
     }
     /** The fields every new report starts with, owned by the signed-in user. */
@@ -82,8 +84,10 @@ public final class ItemRepository {
     public Task<Void> update(String id, ItemDraft draft) {
         return database.collection("items").document(id).update(draft.fields());
     }
+    /** Marks a report returned and, in the same write, removes its contact details (the rules require both). */
     public Task<Void> markReturned(String id) {
-        return database.collection("items").document(id).update("status", "returned");
+        return database.collection("items").document(id).update("status", "returned",
+                "contactEmail", FieldValue.delete(), "contactWhatsapp", FieldValue.delete());
     }
     public Task<Void> delete(String id) {
         return database.collection("items").document(id).delete();

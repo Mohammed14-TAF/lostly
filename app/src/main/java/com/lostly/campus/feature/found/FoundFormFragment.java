@@ -8,27 +8,25 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import com.google.android.material.datepicker.CalendarConstraints;
-import com.google.android.material.datepicker.DateValidatorPointBackward;
-import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputLayout;
 import com.lostly.campus.R;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.databinding.FragmentFoundFormBinding;
-import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.ui.CategoryUi;
 import com.lostly.campus.ui.PlacePicker;
 import java.time.LocalDate;
 import java.util.Locale;
 
-/** "Report found item": the form with category, date picker, email opt-in, submit and error messages. */
+/** "Report found item": the form with category, place, date, secret question, email opt-in, submit and error messages. */
 public class FoundFormFragment extends Fragment {
-    private static final String DATE_PICKER_TAG = "found_date_picker";
     private static final String STATE_PLACE = "found_place_choice";
 
     private FragmentFoundFormBinding binding;
     private FoundViewModel viewModel;
     private FoundShareEmailOption shareEmail;
+    private FoundDateField date;
+    private FoundSecretQuestion secret;
+    private FoundHandoverOption handover;
     private PlacePicker place;
 
     public FoundFormFragment() { super(R.layout.fragment_found_form); }
@@ -44,8 +42,11 @@ public class FoundFormFragment extends Fragment {
         place = new PlacePicker(binding.foundPlace, R.string.found_field_location,
                 getResources().getConfiguration().getLocales().get(0),
                 viewModel.placeChoice, choice -> viewModel.placeChoice = choice);
-        setUpDate();
-        shareEmail = new FoundShareEmailOption(this, binding, viewModel);
+        date = new FoundDateField(this, binding, viewModel);
+        secret = new FoundSecretQuestion(binding);
+        handover = new FoundHandoverOption(binding.handover, viewModel,
+                getResources().getConfiguration().getLocales().get(0), state);
+        shareEmail = new FoundShareEmailOption(this, binding.handover, viewModel);
         binding.submit.setOnClickListener(v -> submit());
         viewModel.status().observe(getViewLifecycleOwner(), this::render);
     }
@@ -54,12 +55,16 @@ public class FoundFormFragment extends Fragment {
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         if (viewModel != null) outState.putString(STATE_PLACE, viewModel.placeChoice);
+        if (handover != null) handover.saveState(outState);
     }
 
     @Override
     public void onDestroyView() {
         binding = null;
         place = null;
+        date = null;
+        secret = null;
+        handover = null;
         super.onDestroyView();
     }
 
@@ -74,55 +79,6 @@ public class FoundFormFragment extends Fragment {
         });
         // Restore the picked category after rotation without opening the list.
         binding.categoryInput.setText(CategoryUi.label(viewModel.categoryKey, Locale.getDefault()), false);
-    }
-
-    // ---- Date: picked with MaterialDatePicker, stored as YYYY-MM-DD, never in the future ----
-
-    private void setUpDate() {
-        binding.dateInput.setOnClickListener(v -> openDatePicker());
-        binding.dateLayout.setEndIconOnClickListener(v -> openDatePicker());
-        showDate();
-        // After rotation the picker may still be open: reconnect it to this new screen.
-        Object open = getChildFragmentManager().findFragmentByTag(DATE_PICKER_TAG);
-        if (open instanceof MaterialDatePicker) listenTo(castPicker(open));
-    }
-
-    private void openDatePicker() {
-        if (getChildFragmentManager().findFragmentByTag(DATE_PICKER_TAG) != null) return;
-        long latest = FoundForm.latestPickerMillis(LocalDate.now());
-        CalendarConstraints constraints = new CalendarConstraints.Builder()
-                .setEnd(latest)
-                .setValidator(DateValidatorPointBackward.before(latest))
-                .build();
-        long selection = viewModel.eventDate.isEmpty()
-                ? latest : FoundForm.pickerMillisFromIsoDate(viewModel.eventDate);
-        MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
-                .setTitleText(R.string.found_pick_date)
-                .setCalendarConstraints(constraints)
-                .setSelection(selection)
-                .build();
-        listenTo(picker);
-        picker.show(getChildFragmentManager(), DATE_PICKER_TAG);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static MaterialDatePicker<Long> castPicker(Object picker) {
-        return (MaterialDatePicker<Long>) picker;
-    }
-
-    private void listenTo(MaterialDatePicker<Long> picker) {
-        picker.clearOnPositiveButtonClickListeners();
-        picker.addOnPositiveButtonClickListener(millis -> {
-            if (millis == null) return;
-            viewModel.eventDate = FoundForm.isoDateFromPickerMillis(millis);
-            if (binding == null) return;
-            binding.dateLayout.setError(null);
-            showDate();
-        });
-    }
-
-    private void showDate() {
-        binding.dateInput.setText(ReportLabels.date(viewModel.eventDate, Locale.getDefault()));
     }
 
     // ---- Submit ----
@@ -142,15 +98,8 @@ public class FoundFormFragment extends Fragment {
             showError(invalid);
             return;
         }
-        String question = text(binding.secretQuestionInput.getText());
-        String answer = text(binding.secretAnswerInput.getText());
-        switch (FoundForm.checkSecret(question, answer)) {
-            case QUESTION_MISSING: markField(binding.secretQuestionLayout, R.string.claim_error_question); return;
-            case ANSWER_MISSING: markField(binding.secretAnswerLayout, R.string.claim_error_answer); return;
-            case TOO_LONG: binding.status.setText(R.string.found_error_other); return;
-            default: break;
-        }
-        viewModel.submit(draft, question, answer);
+        if (!secret.check() || !handover.check()) return;
+        viewModel.submit(draft, handover.options(secret.question(), secret.answer()));
     }
 
     private static String text(@Nullable Editable value) {
@@ -159,10 +108,11 @@ public class FoundFormFragment extends Fragment {
 
     private void clearErrors() {
         for (TextInputLayout layout : new TextInputLayout[] {binding.titleLayout, binding.descriptionLayout,
-                binding.categoryLayout, binding.dateLayout,
-                binding.secretQuestionLayout, binding.secretAnswerLayout}) {
+                binding.categoryLayout, binding.dateLayout}) {
             layout.setError(null);
         }
+        secret.clearErrors();
+        handover.clearErrors();
         place.setError(null);
         binding.status.setText(null);
     }
@@ -196,6 +146,7 @@ public class FoundFormFragment extends Fragment {
         binding.progress.setVisibility(saving ? View.VISIBLE : View.GONE);
         binding.submit.setEnabled(!saving);
         place.setEnabled(!saving);
+        handover.setEnabled(!saving);
         switch (status) {
             case SAVING: binding.status.setText(R.string.found_saving); break;
             case SAVED: showSaved(); break;
@@ -218,11 +169,11 @@ public class FoundFormFragment extends Fragment {
         binding.titleInput.setText(null);
         binding.descriptionInput.setText(null);
         place.reset();
-        binding.secretQuestionInput.setText(null);
-        binding.secretAnswerInput.setText(null);
+        secret.reset();
+        handover.reset();
         binding.categoryInput.setText(null, false);
         shareEmail.reset();
-        showDate();
+        date.show();
         binding.titleInput.clearFocus();
     }
 }

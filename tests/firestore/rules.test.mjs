@@ -77,6 +77,60 @@ test('other users cannot add or remove contactEmail on someone else\'s report', 
   await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: 'alice@example.com' }));
   await assertFails(updateDoc(mail('bob', 'bob@example.com'), { contactEmail: deleteField() }));
 });
+// ---- Handover of found items: "keep" (or missing) or "dropoff" with a place and an optional note. ----
+const dropoff = () => ({ ...item(), type: 'found', handover: 'dropoff', dropoffPlace: 'library', dropoffNote: 'Ask at the desk' });
+test('a found report can say it was left at a drop-off point or kept', async () => {
+  await assertSucceeds(setDoc(ref('alice'), dropoff()));
+  await env.clearFirestore();
+  const { dropoffNote, ...noNote } = dropoff();
+  await assertSucceeds(setDoc(ref('alice'), noNote));
+  await env.clearFirestore();
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found', handover: 'keep' }));
+});
+test('handover is only for found reports and only "keep" or "dropoff"', async () => {
+  await assertFails(setDoc(ref('alice'), { ...dropoff(), type: 'lost' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), handover: 'keep' }));
+  await assertFails(setDoc(ref('alice'), { ...dropoff(), handover: 'mailbox' }));
+});
+test('drop-off place and note need handover "dropoff"', async () => {
+  await assertFails(setDoc(ref('alice'), { ...item(), type: 'found', dropoffPlace: 'library' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), type: 'found', handover: 'keep', dropoffPlace: 'library' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), type: 'found', handover: 'keep', dropoffNote: 'At the desk' }));
+  const { dropoffPlace, ...noPlace } = dropoff();
+  await assertFails(setDoc(ref('alice'), noPlace));
+});
+test('drop-off place and note have length limits', async () => {
+  await assertFails(setDoc(ref('alice'), { ...dropoff(), dropoffNote: 'a'.repeat(151) }));
+  await assertFails(setDoc(ref('alice'), { ...dropoff(), dropoffNote: '' }));
+  await assertFails(setDoc(ref('alice'), { ...dropoff(), dropoffPlace: 'a'.repeat(121) }));
+  await assertSucceeds(setDoc(ref('alice'), { ...dropoff(), dropoffPlace: 'a'.repeat(120), dropoffNote: 'a'.repeat(150) }));
+});
+test('a drop-off cannot be turned back into "keep" while its place stays', async () => {
+  await assertSucceeds(setDoc(ref('alice'), dropoff()));
+  await assertFails(updateDoc(ref('alice'), { handover: 'keep' }));
+  await assertSucceeds(updateDoc(ref('alice'), { handover: 'keep', dropoffPlace: deleteField(), dropoffNote: deleteField() }));
+});
+test('an old report without the new fields can still be updated and returned', async () => {
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found' }));
+  await assertSucceeds(updateDoc(ref('alice'), { title: 'Blue notebook' }));
+  await assertSucceeds(updateDoc(ref('alice'), { status: 'returned' }));
+});
+
+// ---- Privacy: a returned report holds no contact details. ----
+test('a returned report cannot keep or get contactEmail', async () => {
+  await assertSucceeds(setDoc(mail('alice', 'alice@example.com'), { ...item(), contactEmail: 'alice@example.com' }));
+  await assertFails(updateDoc(mail('alice', 'alice@example.com'), { status: 'returned' }));
+  await env.clearFirestore();
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertSucceeds(updateDoc(ref('alice'), { status: 'returned' }));
+  await assertFails(updateDoc(mail('alice', 'alice@example.com'), { contactEmail: 'alice@example.com' }));
+});
+test('marking returned while deleting the contact fields in the same update passes', async () => {
+  await assertSucceeds(setDoc(mail('alice', 'alice@example.com'),
+    { ...item(), type: 'found', handover: 'keep', contactEmail: 'alice@example.com' }));
+  await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'),
+    { status: 'returned', contactEmail: deleteField(), contactWhatsapp: deleteField() }));
+});
 test('unreviewed collections remain private', async () => {
   const profile = doc(env.authenticatedContext('alice').firestore(), 'users/alice');
   await assertFails(setDoc(profile, { email: 'example@example.com' }));
