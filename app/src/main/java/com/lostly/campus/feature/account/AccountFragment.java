@@ -28,6 +28,8 @@ import com.lostly.campus.databinding.ItemHomeReportBinding;
 import com.lostly.campus.feature.admin.AdminUsersButton;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.home.Tabs;
+import com.lostly.campus.feature.matches.MatchAlerts;
+import com.lostly.campus.feature.matches.MatchPermission;
 import com.lostly.campus.ui.CategoryUi;
 import com.lostly.campus.ui.StateMessage;
 import java.util.List;
@@ -41,6 +43,7 @@ public class AccountFragment extends Fragment {
     private String myReportsOwner;
     private LiveData<List<ReportMatch>> matches;
     private String matchesOwner;
+    private final MatchPermission matchAlerts = new MatchPermission(this, this::showAlertsButton);
 
     public AccountFragment() { super(R.layout.fragment_account); }
 
@@ -65,8 +68,23 @@ public class AccountFragment extends Fragment {
         binding.signOut.setOnClickListener(v -> model.signOut());
         binding.resendVerification.setOnClickListener(v -> model.resendVerification());
         binding.checkVerification.setOnClickListener(v -> model.refreshVerification());
+        binding.matchesAlertsButton.setOnClickListener(v -> matchAlerts.turnOn());
         binding.email.addTextChangedListener(clearErrorWhenEdited(binding.emailLayout));
         binding.password.addTextChangedListener(clearErrorWhenEdited(binding.passwordLayout));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The student may be coming back from the phone's notification settings.
+        MatchAlerts.checkLocal(requireContext());
+        showAlertsButton();
+    }
+
+    /** "Notify me about matches", only while notifications are off. */
+    private void showAlertsButton() {
+        if (binding == null) return;
+        binding.matchesAlertsButton.setVisibility(MatchAlerts.enabled(requireContext()) ? View.GONE : View.VISIBLE);
     }
 
     @Override
