@@ -43,6 +43,8 @@ public class LostFormFragment extends Fragment {
     private static final String ARG_CATEGORY = "category";
     private static final String ARG_LOCATION = "location";
     private static final String ARG_DATE = "eventDate";
+    private static final String ARG_EMAIL_SHARED = "emailShared";
+    private static final String ARG_WHATSAPP = "contactWhatsapp";
     private static final String DATE_PICKER_TAG = "lost_date_picker";
 
     private FragmentLostFormBinding binding;
@@ -63,6 +65,8 @@ public class LostFormFragment extends Fragment {
         arguments.putString(ARG_CATEGORY, report.editableCategory());
         arguments.putString(ARG_LOCATION, report.location);
         arguments.putString(ARG_DATE, report.editableDate());
+        arguments.putBoolean(ARG_EMAIL_SHARED, !LostContact.clean(report.contactEmail).isEmpty());
+        arguments.putString(ARG_WHATSAPP, report.contactWhatsapp);
         LostFormFragment form = new LostFormFragment();
         form.setArguments(arguments);
         return form;
@@ -115,6 +119,8 @@ public class LostFormFragment extends Fragment {
         binding.lostDescriptionInput.setText(report.getString(ARG_DESCRIPTION));
         model.setCategoryKey(report.getString(ARG_CATEGORY, ""));
         model.setEventDate(report.getString(ARG_DATE, ""));
+        model.setShareEmail(report.getBoolean(ARG_EMAIL_SHARED));
+        binding.lostWhatsappInput.setText(report.getString(ARG_WHATSAPP));
     }
 
     private void submit() {
@@ -132,10 +138,6 @@ public class LostFormFragment extends Fragment {
         if (!result.isValid()) return;
 
         ItemDraft draft = new ItemDraft("lost", title, description, model.categoryKey(), location, model.eventDate());
-        if (reportId != null) {
-            model.update(reportId, draft);
-            return;
-        }
         // Optional WhatsApp number: empty is fine, anything else must be a valid number.
         String typedNumber = text(binding.lostWhatsappInput).trim();
         String number = typedNumber.isEmpty() ? null : PhoneNumbers.normalize(typedNumber);
@@ -144,18 +146,20 @@ public class LostFormFragment extends Fragment {
             binding.lostWhatsappLayout.requestFocus();
             return;
         }
-        model.post(draft, new ReportOptions(model.shareEmail() && emailVerified(), number, null, null, null, null, null));
+        boolean share = model.shareEmail() && emailVerified();
+        if (reportId == null) {
+            model.post(draft, new ReportOptions(share, number, null, null, null, null, null));
+        } else {
+            boolean sharedBefore = requireArguments().getBoolean(ARG_EMAIL_SHARED);
+            model.update(reportId, draft, share == sharedBefore ? null : share, number);
+        }
     }
 
     /**
-     * The contact part, for new reports only: editing keeps whatever the report already shares. The email box is
-     * disabled until the account email is verified, with a button to the Account tab.
+     * The contact part. When editing it starts with what the report shares now, so the owner can also stop sharing.
+     * The email box is disabled until the account email is verified, with a button to the Account tab.
      */
     private void setUpContact() {
-        if (reportId != null) {
-            binding.lostContactGroup.setVisibility(View.GONE);
-            return;
-        }
         boolean verified = emailVerified();
         if (!verified) model.setShareEmail(false);
         binding.lostShareEmail.setEnabled(verified);
@@ -180,7 +184,7 @@ public class LostFormFragment extends Fragment {
         binding.lostCategoryLayout.setEnabled(!busy);
         place.setEnabled(!busy);
         binding.lostDateInput.setEnabled(!busy);
-        binding.lostShareEmail.setEnabled(!busy && reportId == null && emailVerified());
+        binding.lostShareEmail.setEnabled(!busy && emailVerified());
         binding.lostWhatsappInput.setEnabled(!busy);
 
         if (busy) {

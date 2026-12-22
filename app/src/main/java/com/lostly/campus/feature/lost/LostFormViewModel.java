@@ -1,6 +1,7 @@
 package com.lostly.campus.feature.lost;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
@@ -48,7 +49,7 @@ public class LostFormViewModel extends ViewModel {
     @NonNull String eventDate() { return choice(DATE); }
     void setEventDate(@NonNull String date) { choices.set(DATE, date); }
 
-    /** The "Show my email" box of a new report. */
+    /** The "Show my email" box. */
     boolean shareEmail() { return Boolean.TRUE.equals(choices.get(SHARE_EMAIL)); }
     void setShareEmail(boolean share) { choices.set(SHARE_EMAIL, share); }
 
@@ -57,9 +58,13 @@ public class LostFormViewModel extends ViewModel {
         save(() -> repository.create(draft, options));
     }
 
-    /** Saves changes to a report the signed-in user owns; the Firestore rules reject anyone else. */
-    void update(@NonNull String reportId, @NonNull ItemDraft draft) {
-        save(() -> repository.update(reportId, draft));
+    /**
+     * Saves changes to a report the signed-in user owns; the Firestore rules reject anyone else.
+     * See ItemRepository.update for {@code shareEmail} (null = unchanged) and {@code whatsapp} (null = none).
+     */
+    void update(@NonNull String reportId, @NonNull ItemDraft draft, @Nullable Boolean shareEmail,
+                @Nullable String whatsapp) {
+        save(() -> repository.update(reportId, draft, shareEmail, whatsapp));
     }
 
     private void save(Supplier<Task<?>> write) {
