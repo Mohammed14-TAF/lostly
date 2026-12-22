@@ -11,7 +11,7 @@ import com.lostly.campus.databinding.FragmentFoundDetailsBinding;
 import com.lostly.campus.ui.OptionalText;
 import java.util.function.Supplier;
 
-/** The details sheet's contact part: email the finder, or share / stop sharing my own email. */
+/** The details sheet's contact part: email or WhatsApp the finder, or share / stop sharing my own contact details. */
 final class FoundContactPart {
     private final Fragment fragment;
     private final FragmentFoundDetailsBinding binding;
@@ -38,8 +38,12 @@ final class FoundContactPart {
         show();
     }
 
-    /** Shows the contact state for the email the ViewModel holds now, or nothing when hidden. */
+    /** Shows the contact state for the email and number the ViewModel holds now, or nothing when hidden. */
     void show() {
+        String uid = myUid.get();
+        String number = FoundDetails.clean(contact.whatsapp());
+        FoundDetails.Whatsapp chat = FoundDetails.whatsapp(report.ownerId, number, uid, shown);
+        showWhatsapp(chat, number);
         if (!shown) {
             showParts("", "", 0);
             binding.contactProgress.setVisibility(View.GONE);
@@ -47,16 +51,40 @@ final class FoundContactPart {
             return;
         }
         String email = FoundDetails.clean(contact.contactEmail());
-        FoundDetails.Contact state = FoundDetails.contact(report.ownerId, email, myUid.get());
+        FoundDetails.Contact state = FoundDetails.contact(report.ownerId, email, uid);
         String own = fragment.getString(R.string.found_contact_own);
+        String none = FoundDetails.saysNoContact(state, chat) ? fragment.getString(R.string.found_contact_none) : "";
         switch (state) {
             case CONTACT: showParts("", email, R.string.found_contact_by_email); break;
-            case NONE: showParts(fragment.getString(R.string.found_contact_none), "", 0); break;
+            case NONE: showParts(none, "", 0); break;
             case OWN_SHARED: showParts(own, "", R.string.found_contact_stop_sharing); break;
             default: showParts(own, "", R.string.found_contact_share); break;
         }
         binding.contactButton.setOnClickListener(v -> onButton(state, email));
         showSharingState();
+    }
+
+    /** "WhatsApp" opens a chat with the finder; on my own report "Stop sharing my WhatsApp" removes the number. */
+    private void showWhatsapp(FoundDetails.Whatsapp chat, String number) {
+        binding.whatsappButton.setVisibility(chat == FoundDetails.Whatsapp.NONE ? View.GONE : View.VISIBLE);
+        binding.whatsappButton.setEnabled(!contact.isSaving());
+        if (chat == FoundDetails.Whatsapp.NONE) return;
+        boolean mine = chat == FoundDetails.Whatsapp.OWN_SHARED;
+        binding.whatsappButton.setText(mine ? R.string.found_contact_stop_whatsapp : R.string.found_contact_whatsapp);
+        binding.whatsappButton.setOnClickListener(v -> {
+            if (!mine) openWhatsapp(number);
+            else if (report.id != null) contact.stopWhatsapp(report.id);
+        });
+    }
+
+    /** Opens the wa.me link (WhatsApp, or the browser when it is not installed). */
+    private void openWhatsapp(String number) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(FoundDetails.whatsappLink(number)));
+        try {
+            fragment.startActivity(intent);
+        } catch (ActivityNotFoundException noApp) {
+            OptionalText.show(binding.contactError, fragment.getString(R.string.found_contact_no_whatsapp_app));
+        }
     }
 
     /** Empty texts are hidden; a {@code button} of 0 hides the button. */

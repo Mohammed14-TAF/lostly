@@ -36,11 +36,14 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     private static final String ARG_STATUS = "status";
     private static final String ARG_OWNER_ID = "ownerId";
     private static final String ARG_CONTACT_EMAIL = "contactEmail";
+    private static final String ARG_CONTACT_WHATSAPP = "contactWhatsapp";
     private static final String ARG_HANDOVER = "handover";
     private static final String ARG_DROPOFF_PLACE = "dropoffPlace";
     private static final String ARG_DROPOFF_NOTE = "dropoffNote";
     /** The contact email as last shown, which may differ from the arguments after Share / Stop sharing. */
     private static final String STATE_CONTACT_EMAIL = "currentContactEmail";
+    /** The same for the WhatsApp number, after Stop sharing. */
+    private static final String STATE_WHATSAPP = "currentWhatsapp";
     private static final String STATE_CLAIMING = "claiming";
 
     private FragmentFoundDetailsBinding binding;
@@ -59,6 +62,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         args.putString(ARG_STATUS, report.status);
         args.putString(ARG_OWNER_ID, report.ownerId);
         args.putString(ARG_CONTACT_EMAIL, report.contactEmail);
+        args.putString(ARG_CONTACT_WHATSAPP, report.contactWhatsapp);
         args.putString(ARG_HANDOVER, report.handover);
         args.putString(ARG_DROPOFF_PLACE, report.dropoffPlace);
         args.putString(ARG_DROPOFF_NOTE, report.dropoffNote);
@@ -106,8 +110,9 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
 
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
-        contact.start(state != null && state.containsKey(STATE_CONTACT_EMAIL)
-                ? state.getString(STATE_CONTACT_EMAIL) : requireArguments().getString(ARG_CONTACT_EMAIL));
+        boolean restored = state != null && state.containsKey(STATE_CONTACT_EMAIL);
+        contact.start(restored ? state.getString(STATE_CONTACT_EMAIL) : report.contactEmail,
+                restored ? state.getString(STATE_WHATSAPP) : report.contactWhatsapp);
         FoundContactPart contactPart = new FoundContactPart(this, binding, contact, report, this::myUid,
                 FoundDetails.showsContact(details.returned, details.dropoff));
         contact.status().observe(getViewLifecycleOwner(), status -> contactPart.show());
@@ -129,7 +134,10 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (contact != null) outState.putString(STATE_CONTACT_EMAIL, contact.contactEmail());
+        if (contact != null) {
+            outState.putString(STATE_CONTACT_EMAIL, contact.contactEmail());
+            outState.putString(STATE_WHATSAPP, contact.whatsapp());
+        }
         if (claims != null) outState.putBoolean(STATE_CLAIMING, claims.isClaiming());
     }
 
@@ -154,6 +162,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                 args.getString(ARG_STATUS),
                 args.getString(ARG_OWNER_ID),
                 args.getString(ARG_CONTACT_EMAIL),
+                args.getString(ARG_CONTACT_WHATSAPP),
                 args.getString(ARG_HANDOVER),
                 args.getString(ARG_DROPOFF_PLACE),
                 args.getString(ARG_DROPOFF_NOTE));

@@ -13,7 +13,7 @@ import org.junit.Test;
 
 public class FoundListTest {
     private static FoundList.Report report(String id, String type, String status) {
-        return new FoundList.Report(id, type, "Black umbrella", "Wooden handle", "accessories", "Library", "2026-12-05", status, null, null, null, null, null);
+        return new FoundList.Report(id, type, "Black umbrella", "Wooden handle", "accessories", "Library", "2026-12-05", status, null, null, null, null, null, null);
     }
 
     @Test
@@ -60,10 +60,10 @@ public class FoundListTest {
 
     @Test
     public void details_leavesOutMissingParts() {
-        FoundList.Report noLocation = new FoundList.Report("a", "found", "Keys", "Three keys", "keys", null, "2026-12-05", "open", null, null, null, null, null);
+        FoundList.Report noLocation = new FoundList.Report("a", "found", "Keys", "Three keys", "keys", null, "2026-12-05", "open", null, null, null, null, null, null);
         assertEquals("Keys · 5 Dec 2026", FoundList.details(noLocation, Locale.ENGLISH));
 
-        FoundList.Report nothing = new FoundList.Report("b", "found", "Keys", null, null, null, null, "open", null, null, null, null, null);
+        FoundList.Report nothing = new FoundList.Report("b", "found", "Keys", null, null, null, null, "open", null, null, null, null, null, null);
         assertEquals("", FoundList.details(nothing, Locale.ENGLISH));
     }
 
@@ -77,10 +77,10 @@ public class FoundListTest {
     // ---- filter ----
 
     private static final List<FoundList.Report> SAMPLE = Arrays.asList(
-            new FoundList.Report("phone", "found", "Black Phone", "Cracked screen", "electronics", "Library", "2026-12-01", "open", null, null, null, null, null),
-            new FoundList.Report("keys", "found", "Car keys", "Toyota key ring", "keys", "Main gate", "2026-12-02", "returned", null, null, null, null, null),
-            new FoundList.Report("bag", "found", "حقيبة زرقاء", "فيها كتب", "bags", "المكتبة", "2026-12-03", "open", null, null, null, null, null),
-            new FoundList.Report("card", "found", "Student card", null, "cards", null, "2026-12-04", null, null, null, null, null, null));
+            new FoundList.Report("phone", "found", "Black Phone", "Cracked screen", "electronics", "Library", "2026-12-01", "open", null, null, null, null, null, null),
+            new FoundList.Report("keys", "found", "Car keys", "Toyota key ring", "keys", "Main gate", "2026-12-02", "returned", null, null, null, null, null, null),
+            new FoundList.Report("bag", "found", "حقيبة زرقاء", "فيها كتب", "bags", "المكتبة", "2026-12-03", "open", null, null, null, null, null, null),
+            new FoundList.Report("card", "found", "Student card", null, "cards", null, "2026-12-04", null, null, null, null, null, null, null));
 
     private static List<String> ids(List<FoundList.Report> reports) {
         List<String> ids = new ArrayList<>();
@@ -193,7 +193,7 @@ public class FoundListTest {
     }
 
     private static FoundList.Report titled(String id, String title) {
-        return new FoundList.Report(id, "found", title, null, "other", null, "2026-12-01", "open", null, null, null, null, null);
+        return new FoundList.Report(id, "found", title, null, "other", null, "2026-12-01", "open", null, null, null, null, null, null);
     }
 
     @Test
@@ -254,6 +254,6 @@ public class FoundListTest {
     }
 
     private static FoundList.Report at(String location) {
-        return new FoundList.Report("a", "found", "Umbrella", "Black", "other", location, "2026-12-05", "open", null, null, null, null, null);
+        return new FoundList.Report("a", "found", "Umbrella", "Black", "other", location, "2026-12-05", "open", null, null, null, null, null, null);
     }
 }

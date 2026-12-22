@@ -131,6 +131,38 @@ test('marking returned while deleting the contact fields in the same update pass
   await assertSucceeds(updateDoc(mail('alice', 'alice@example.com'),
     { status: 'returned', contactEmail: deleteField(), contactWhatsapp: deleteField() }));
 });
+// ---- Optional WhatsApp number, stored as "+<digits>" (data/PhoneNumbers). ----
+const phone = '+905321234567';
+test('a valid WhatsApp number is allowed on found and on lost reports', async () => {
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found', contactWhatsapp: phone }));
+  await env.clearFirestore();
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), contactWhatsapp: '+963944123456' }));
+});
+test('an invalid WhatsApp number is rejected', async () => {
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: '05321234567' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: '+90 532 123 45 67' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: '+90abcdefghij' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: '+1234567' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: '+1234567890123456' }));
+  await assertFails(setDoc(ref('alice'), { ...item(), contactWhatsapp: 905321234567 }));
+});
+test('a returned report cannot keep or get a WhatsApp number', async () => {
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found', contactWhatsapp: phone }));
+  await assertFails(updateDoc(ref('alice'), { status: 'returned' }));
+  await assertSucceeds(updateDoc(ref('alice'), { status: 'returned', contactEmail: deleteField(), contactWhatsapp: deleteField() }));
+  await assertFails(updateDoc(ref('alice'), { contactWhatsapp: phone }));
+});
+test('owner can add and remove their WhatsApp number later', async () => {
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found' }));
+  await assertSucceeds(updateDoc(ref('alice'), { contactWhatsapp: phone }));
+  await assertSucceeds(updateDoc(ref('alice'), { contactWhatsapp: deleteField() }));
+});
+test('other users cannot add or remove a WhatsApp number on someone else\'s report', async () => {
+  await assertSucceeds(setDoc(ref('alice'), { ...item(), type: 'found' }));
+  await assertFails(updateDoc(ref('bob'), { contactWhatsapp: '+905559876543' }));
+  await assertSucceeds(updateDoc(ref('alice'), { contactWhatsapp: phone }));
+  await assertFails(updateDoc(ref('bob'), { contactWhatsapp: deleteField() }));
+});
 test('unreviewed collections remain private', async () => {
   const profile = doc(env.authenticatedContext('alice').firestore(), 'users/alice');
   await assertFails(setDoc(profile, { email: 'example@example.com' }));

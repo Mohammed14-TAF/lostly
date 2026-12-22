@@ -23,6 +23,17 @@ final class FoundDetails {
         OWN_NOT_SHARED
     }
 
+    /** What the WhatsApp part of the contact section shows. */
+    enum Whatsapp {
+        /** Nothing: no number, my report without one, a drop-off, or a returned report. */
+        NONE,
+        /** Someone else's report with a number: a "WhatsApp" button. */
+        CONTACT,
+        /** My report with a number: "Stop sharing my WhatsApp". */
+        OWN_SHARED
+    }
+
+    static final String WHATSAPP_LINK = "https://wa.me/";
     static final String MAIL_SUBJECT_PREFIX = "Lostly: ";
     static final String MAIL_SUBJECT_NO_TITLE = "Lostly: found item";
 
@@ -73,6 +84,26 @@ final class FoundDetails {
         boolean mine = !clean(myUid).isEmpty() && myUid.equals(ownerId);
         if (mine) return shared ? Contact.OWN_SHARED : Contact.OWN_NOT_SHARED;
         return shared ? Contact.CONTACT : Contact.NONE;
+    }
+
+    /**
+     * Picks the WhatsApp state. {@code contactShown} comes from {@link #showsContact} (kept, not returned); a blank
+     * number counts as not shared; the report is mine only when {@code myUid} is known and equals {@code ownerId}.
+     */
+    static Whatsapp whatsapp(String ownerId, String number, String myUid, boolean contactShown) {
+        if (!contactShown || clean(number).isEmpty()) return Whatsapp.NONE;
+        boolean mine = !clean(myUid).isEmpty() && myUid.equals(ownerId);
+        return mine ? Whatsapp.OWN_SHARED : Whatsapp.CONTACT;
+    }
+
+    /** "The finder didn't share contact details" only when there is neither an email nor a WhatsApp button. */
+    static boolean saysNoContact(Contact contact, Whatsapp whatsapp) {
+        return contact == Contact.NONE && whatsapp == Whatsapp.NONE;
+    }
+
+    /** The wa.me chat link for a stored number: "+905321234567" becomes "https://wa.me/905321234567". */
+    static String whatsappLink(String number) {
+        return WHATSAPP_LINK + clean(number).replaceAll("[^0-9]", "");
     }
 
     /** "Lostly: <title>" on one line (line breaks and repeated spaces become one space). */

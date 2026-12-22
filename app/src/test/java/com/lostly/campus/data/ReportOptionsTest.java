@@ -11,7 +11,7 @@ import org.junit.Test;
 /** Checks the handover fields ReportOptions stores, against the limits in firestore.rules. */
 public class ReportOptionsTest {
     private static ReportOptions handover(String handover, String place, String note) {
-        return new ReportOptions(false, null, null, handover, place, note);
+        return new ReportOptions(false, null, null, null, handover, place, note);
     }
 
     @Test public void noHandoverStoresNothing() {
@@ -63,12 +63,19 @@ public class ReportOptionsTest {
     }
 
     @Test public void questionIsTrimmedAndBlankMeansNone() {
-        ReportOptions options = new ReportOptions(true, "  Which sticker? ", " A star ", null, null, null);
+        ReportOptions options = new ReportOptions(true, null, "  Which sticker? ", " A star ", null, null, null);
         assertTrue(options.hasQuestion());
         assertEquals("Which sticker?", options.question);
         assertEquals("A star", options.answer);
         assertTrue(options.shareEmail);
-        assertFalse(new ReportOptions(false, "   ", null, null, null, null).hasQuestion());
+        assertFalse(new ReportOptions(false, null, "   ", null, null, null, null).hasQuestion());
         assertFalse(ReportOptions.email(false).hasQuestion());
+    }
+
+    @Test public void whatsappIsTrimmedAndBlankMeansNone() {
+        assertEquals("+905321234567", new ReportOptions(false, " +905321234567 ", null, null, null, null, null).whatsapp);
+        assertTrue(new ReportOptions(false, "+905321234567", null, null, null, null, null).hasWhatsapp());
+        assertFalse(new ReportOptions(false, "   ", null, null, null, null, null).hasWhatsapp());
+        assertFalse(ReportOptions.email(true).hasWhatsapp());
     }
 }

@@ -12,7 +12,7 @@ import com.lostly.campus.ui.PlacePicker;
 import java.util.Locale;
 
 /**
- * The form's "How can the owner get it back?" choice: "I'm keeping it" (default, shows the email option) or
+ * The form's "How can the owner get it back?" choice: "I'm keeping it" (default, shows the email and WhatsApp options) or
  * "I left it at a drop-off point" (shows a place picker and an optional note). The choice lives in FoundViewModel.
  */
 final class FoundHandoverOption {
@@ -49,9 +49,9 @@ final class FoundHandoverOption {
         outState.putString(STATE_TYPED, text(binding.dropoffPlace.customPlaceInput.getText()));
     }
 
-    /** Shows the first drop-off problem on its field; true when the report may be sent. */
+    /** Shows the first problem (WhatsApp number, or drop-off fields) on its field; true when the report may be sent. */
     boolean check() {
-        if (!viewModel.dropoff) return true;
+        if (!viewModel.dropoff) return checkWhatsapp();
         switch (FoundForm.checkDropoff(place.location(), note())) {
             case PLACE_MISSING:
             case PLACE_TOO_LONG:
@@ -67,17 +67,26 @@ final class FoundHandoverOption {
         }
     }
 
-    /** The report's options; email sharing only applies while the finder keeps the item. */
+    private boolean checkWhatsapp() {
+        if (!FoundForm.isWhatsappInvalid(whatsapp())) return true;
+        binding.whatsappLayout.setError(binding.getRoot().getContext().getString(R.string.found_error_whatsapp));
+        binding.whatsappLayout.requestFocus();
+        return false;
+    }
+
+    /** The report's options; email and WhatsApp sharing only apply while the finder keeps the item. */
     ReportOptions options(String question, String answer) {
         if (!viewModel.dropoff) {
-            return new ReportOptions(viewModel.shareEmail, question, answer, ReportOptions.KEEP, null, null);
+            return new ReportOptions(viewModel.shareEmail, FoundForm.whatsapp(whatsapp()), question, answer,
+                    ReportOptions.KEEP, null, null);
         }
-        return new ReportOptions(false, question, answer, ReportOptions.DROPOFF, place.location(), note());
+        return new ReportOptions(false, null, question, answer, ReportOptions.DROPOFF, place.location(), note());
     }
 
     void clearErrors() {
         place.setError(null);
         binding.dropoffNoteLayout.setError(null);
+        binding.whatsappLayout.setError(null);
     }
 
     void setEnabled(boolean enabled) {
@@ -85,6 +94,7 @@ final class FoundHandoverOption {
         binding.handoverDropoff.setEnabled(enabled);
         place.setEnabled(enabled);
         binding.dropoffNoteInput.setEnabled(enabled);
+        binding.whatsappInput.setEnabled(enabled);
     }
 
     /** Back to "I'm keeping it" with empty drop-off fields, after a report is posted. */
@@ -92,11 +102,16 @@ final class FoundHandoverOption {
         binding.handoverGroup.check(R.id.handover_keep);
         place.reset();
         binding.dropoffNoteInput.setText(null);
+        binding.whatsappInput.setText(null);
     }
 
     private void showChoice() {
         binding.dropoffGroup.setVisibility(viewModel.dropoff ? View.VISIBLE : View.GONE);
-        binding.shareEmailGroup.setVisibility(viewModel.dropoff ? View.GONE : View.VISIBLE);
+        binding.keepContactGroup.setVisibility(viewModel.dropoff ? View.GONE : View.VISIBLE);
+    }
+
+    private String whatsapp() {
+        return text(binding.whatsappInput.getText());
     }
 
     private String note() {

@@ -24,16 +24,18 @@ public final class ItemRepository {
     }
     /** Creates a found report with a secret question (see {@link #create(ItemDraft, ReportOptions)}). */
     public Task<?> create(ItemDraft draft, boolean shareEmail, String question, String answer) {
-        return create(draft, new ReportOptions(shareEmail, question, answer, null, null, null));
+        return create(draft, new ReportOptions(shareEmail, null, question, answer, null, null, null));
     }
     /**
-     * Creates a report with its options: the verified account email as contactEmail when shared, the handover
+     * Creates a report with its options: the verified account email as contactEmail when shared, the WhatsApp
+     * number as contactWhatsapp when set (lost or found), the handover
      * fields of a found report, and a secret question. The question goes on the report, the correct answer in
      * private/answer (owner only), both in one batch. Throws at once when signed out or a field is invalid.
      */
     public Task<DocumentReference> create(ItemDraft draft, ReportOptions options) {
         Map<String, Object> fields = newReport(draft);
         fields.putAll(options.handoverFields(draft.type));
+        if (options.hasWhatsapp()) fields.put("contactWhatsapp", options.whatsapp);
         Task<String> email = options.shareEmail ? verifiedEmail() : Tasks.forResult(null);
         return email.onSuccessTask(shared -> {
             if (shared != null) fields.put("contactEmail", shared);
@@ -62,6 +64,11 @@ public final class ItemRepository {
         if (!share) return database.collection("items").document(id).update("contactEmail", FieldValue.delete());
         return verifiedEmail().onSuccessTask(email ->
                 database.collection("items").document(id).update("contactEmail", email));
+    }
+    /** Shares a WhatsApp number (normalized by PhoneNumbers) on one report; null removes contactWhatsapp. */
+    public Task<Void> setWhatsapp(String id, String number) {
+        return database.collection("items").document(id)
+                .update("contactWhatsapp", number == null ? FieldValue.delete() : number);
     }
     /** Reloads the user and refreshes the ID token so the rules see the current email_verified; fails unless the email is verified. */
     private Task<String> verifiedEmail() {
