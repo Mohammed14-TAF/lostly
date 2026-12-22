@@ -7,4 +7,21 @@
     <string name="admin_delete_cancel">İptal</string>
     <string name="admin_delete_done">Gönderi silindi.</string>
     <string name="admin_delete_failed">Gönderi silinemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="admin_users_button">Kullanıcılar ve roller</string>
+    <string name="admin_users_title">Kullanıcılar ve roller</string>
+    <string name="admin_users_loading">Kullanıcılar yükleniyor…</string>
+    <string name="admin_users_hint">Kullanıcılar uygulamayı açtıktan sonra burada görünür.</string>
+    <string name="admin_users_empty">Henüz kullanıcı yok. Kullanıcılar uygulamayı açtıktan sonra burada görünür.</string>
+    <string name="admin_users_error">Kullanıcılar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="admin_role_admin">Yönetici</string>
+    <string name="admin_role_moderator">Moderatör</string>
+    <string name="admin_role_student">Öğrenci</string>
+    <string name="admin_role_you">%1$s (siz)</string>
+    <string name="admin_promote">Moderatör yap</string>
+    <string name="admin_demote">Moderatörlükten çıkar</string>
+    <string name="admin_promote_title">%1$s moderatör yapılsın mı?</string>
+    <string name="admin_promote_message">Herhangi bir gönderiyi silebilecek.</string>
+    <string name="admin_demote_title">%1$s moderatörlükten çıkarılsın mı?</string>
+    <string name="admin_demote_message">Artık başkalarının gönderilerini silemeyecek.</string>
+    <string name="admin_role_failed">Rol değiştirilemedi. Tekrar deneyin.</string>
 </resources>
