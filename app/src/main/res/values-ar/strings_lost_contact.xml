@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lost_contact_form_title">كيف يتواصل معك من يجد غرضك؟ (اختياري)</string>
+    <string name="lost_contact_title">وجدته؟ تواصل مع صاحبه</string>
+    <string name="lost_contact_none">صاحب البلاغ لم يشارك وسيلة تواصل. إذا وجدت الغرض، انشره في قسم الموجودات وسيظهر له في التطابقات المحتملة.</string>
+    <string name="lost_contact_own_shared">من يجد غرضك يستطيع التواصل معك بالوسيلة التي شاركتها. تُحذف عندما تضع علامة «تم الإرجاع».</string>
+    <string name="lost_contact_own_none">لم تشارك وسيلة تواصل. من يجد غرضك يستطيع نشره في قسم الموجودات، وسيظهر لك في التطابقات المحتملة.</string>
+    <string name="lost_contact_email_subject">Lostly: غرضك المفقود «%1$s»</string>
+</resources>
