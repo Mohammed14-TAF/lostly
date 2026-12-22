@@ -201,6 +201,16 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
+            <!-- Admins only: feature/admin/AdminUsersButton shows it; it opens the users and roles list. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/admin_users_button"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/admin_users_button"
+                android:visibility="gone" />
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/sign_out"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
