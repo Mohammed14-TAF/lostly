@@ -2,6 +2,7 @@ package com.lostly.campus.data.local;
 
 import static com.lostly.campus.data.local.LiveDataTestUtil.getOrAwaitValue;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.database.sqlite.SQLiteConstraintException;
@@ -93,6 +94,21 @@ public class LocalDatabaseTest {
         assertEquals("F1", matches.get(0).foundId);
         assertEquals("L2", matches.get(1).lostId);
         assertEquals("F3", matches.get(1).foundId);
+    }
+
+    @Test public void backgroundCheckQueries() {
+        assertNull(db.reports().newestCreatedAt());
+        assertEquals(0, db.reports().openLostCount("me"));
+        db.reports().upsertAll(Arrays.asList(
+                report("L1", "me", "lost", "Black wallet", "wallet", "2026-12-10", "open", 3),
+                report("L2", "me", "lost", "Old keys", "keys", "2026-12-05", "returned", 1),
+                report("X1", "bob", "lost", "Phone", "electronics", "2026-12-10", "open", 2),
+                report("F1", "bob", "found", "Leather wallet", "wallet", "2026-12-12", "open", 7)));
+        assertEquals(1, db.reports().openLostCount("me"));
+        assertEquals(Long.valueOf(7), db.reports().newestCreatedAt());
+        List<ReportMatch> matches = db.matches().now("me", MatchDao.DEFAULT_DAYS, MatchDao.LIMIT);
+        assertEquals(1, matches.size());
+        assertEquals("F1", matches.get(0).foundId);
     }
 
     @Test public void signOutClearsEverythingButCategories() throws Exception {
