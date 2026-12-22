@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Lost item details, shown by LostDetailsSheet when a Lost card is tapped. Empty lines are hidden. Scrolls when the description is long. -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
@@ -111,6 +112,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_lg" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/share_button"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:contentDescription="@string/share_report"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/share_button"
+            app:icon="@drawable/ic_share" />
 
         <!-- Moderators only: feature/admin/AdminDeleteButton shows it for accounts listed in admins/. -->
         <com.google.android.material.button.MaterialButton

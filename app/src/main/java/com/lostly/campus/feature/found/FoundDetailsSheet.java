@@ -16,6 +16,7 @@ import com.lostly.campus.feature.account.Session;
 import com.lostly.campus.feature.admin.AdminDeleteButton;
 import com.lostly.campus.feature.claims.ClaimsSection;
 import com.lostly.campus.feature.saved.SaveReportButton;
+import com.lostly.campus.feature.share.ShareReportButton;
 import com.lostly.campus.ui.BottomSheets;
 import com.lostly.campus.ui.CategoryUi;
 import com.lostly.campus.ui.OptionalText;
@@ -111,6 +112,8 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         showDropoff(details);
 
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
+        ShareReportButton.attach(this, binding.shareButton, R.string.share_type_found, report.status,
+                report.title, report.location, report.eventDate);
         AdminDeleteButton.attach(this, binding.adminDeleteButton, requireArguments().getString(ARG_ID));
 
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
@@ -129,6 +132,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                     () -> {
                         if (binding == null) return;
                         binding.detailsReturned.setVisibility(View.VISIBLE);
+                        binding.shareButton.setVisibility(View.GONE);
                         contactPart.hide();
                     });
             claims.start();
