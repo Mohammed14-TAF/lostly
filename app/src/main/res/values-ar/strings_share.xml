@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_button">مشاركة</string>
+    <string name="share_report">مشاركة هذا البلاغ</string>
+    <string name="share_no_app">لا يوجد تطبيق على هذا الهاتف يمكنه مشاركة النص.</string>
+    <string name="share_type_lost">غرض مفقود</string>
+    <string name="share_type_found">غرض موجود</string>
+    <string name="share_place">المكان: %1$s</string>
+    <string name="share_date">التاريخ: %1$s</string>
+    <string name="share_download">تنزيل Lostly: %1$s</string>
+</resources>

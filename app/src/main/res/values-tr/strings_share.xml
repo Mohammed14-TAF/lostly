@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_button">Paylaş</string>
+    <string name="share_report">Bu bildirimi paylaş</string>
+    <string name="share_no_app">Bu telefonda metin paylaşabilen bir uygulama yok.</string>
+    <string name="share_type_lost">Kayıp eşya</string>
+    <string name="share_type_found">Bulunan eşya</string>
+    <string name="share_place">Yer: %1$s</string>
+    <string name="share_date">Tarih: %1$s</string>
+    <string name="share_download">Lostly\'yi indir: %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Share button on the Lost and Found details sheets (feature/share). ReportShareTextTest reads this file. -->
+<resources>
+    <string name="share_button">Share</string>
+    <string name="share_report">Share this report</string>
+    <string name="share_no_app">No app on this phone can share text.</string>
+    <string name="share_type_lost">Lost item</string>
+    <string name="share_type_found">Found item</string>
+    <string name="share_place">Place: %1$s</string>
+    <string name="share_date">Date: %1$s</string>
+    <string name="share_download">Download Lostly: %1$s</string>
+</resources>
