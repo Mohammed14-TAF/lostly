@@ -29,10 +29,15 @@ public final class LostReport {
     @Nullable public final String eventDate;
     /** "open" or "returned". */
     @Nullable public final String status;
+    /** The owner's verified email, only when they chose to share it (removed when the report is returned). */
+    @Nullable public final String contactEmail;
+    /** The owner's WhatsApp number, "+905321234567", only when they shared one (removed when returned). */
+    @Nullable public final String contactWhatsapp;
 
     LostReport(@NonNull String id, @Nullable String ownerId, @Nullable String type, @Nullable String title,
                @Nullable String description, @Nullable String category, @Nullable String location,
-               @Nullable String eventDate, @Nullable String status) {
+               @Nullable String eventDate, @Nullable String status, @Nullable String contactEmail,
+               @Nullable String contactWhatsapp) {
         this.id = id;
         this.ownerId = ownerId;
         this.type = type;
@@ -42,6 +47,8 @@ public final class LostReport {
         this.location = location;
         this.eventDate = eventDate;
         this.status = status;
+        this.contactEmail = contactEmail;
+        this.contactWhatsapp = contactWhatsapp;
     }
 
     /** {@code id} is the Firestore document ID; {@code fields} is the document's data (may be null). */
@@ -55,7 +62,9 @@ public final class LostReport {
                 text(fields, "category"),
                 text(fields, "location"),
                 text(fields, "eventDate"),
-                text(fields, "status"));
+                text(fields, "status"),
+                text(fields, "contactEmail"),
+                text(fields, "contactWhatsapp"));
     }
 
     /**
@@ -130,11 +139,14 @@ public final class LostReport {
                 && Objects.equals(category, that.category)
                 && Objects.equals(location, that.location)
                 && Objects.equals(eventDate, that.eventDate)
-                && Objects.equals(status, that.status);
+                && Objects.equals(status, that.status)
+                && Objects.equals(contactEmail, that.contactEmail)
+                && Objects.equals(contactWhatsapp, that.contactWhatsapp);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, ownerId, type, title, description, category, location, eventDate, status);
+        return Objects.hash(id, ownerId, type, title, description, category, location, eventDate, status,
+                contactEmail, contactWhatsapp);
     }
 }

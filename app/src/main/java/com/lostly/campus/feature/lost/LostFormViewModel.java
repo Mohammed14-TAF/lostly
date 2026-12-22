@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel;
 import com.google.android.gms.tasks.Task;
 import com.lostly.campus.data.ItemDraft;
 import com.lostly.campus.data.ItemRepository;
+import com.lostly.campus.data.ReportOptions;
 import java.util.function.Supplier;
 
 /**
@@ -20,6 +21,7 @@ public class LostFormViewModel extends ViewModel {
     private static final String CATEGORY = "chosen_category";
     private static final String DATE = "chosen_date";
     private static final String PLACE = "chosen_place";
+    private static final String SHARE_EMAIL = "share_email";
 
     private final MutableLiveData<Status> status = new MutableLiveData<>(Status.IDLE);
     private final SavedStateHandle choices;
@@ -46,9 +48,13 @@ public class LostFormViewModel extends ViewModel {
     @NonNull String eventDate() { return choice(DATE); }
     void setEventDate(@NonNull String date) { choices.set(DATE, date); }
 
+    /** The "Show my email" box of a new report. */
+    boolean shareEmail() { return Boolean.TRUE.equals(choices.get(SHARE_EMAIL)); }
+    void setShareEmail(boolean share) { choices.set(SHARE_EMAIL, share); }
+
     /** Call only when Firebase is configured and someone is signed in (LostFragment checks both). */
-    void post(@NonNull ItemDraft draft) {
-        save(() -> repository.create(draft));
+    void post(@NonNull ItemDraft draft, @NonNull ReportOptions options) {
+        save(() -> repository.create(draft, options));
     }
 
     /** Saves changes to a report the signed-in user owns; the Firestore rules reject anyone else. */
@@ -74,6 +80,7 @@ public class LostFormViewModel extends ViewModel {
         setCategoryKey("");
         setPlaceChoice("");
         setEventDate("");
+        setShareEmail(false);
         status.setValue(Status.IDLE);
     }
 

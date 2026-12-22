@@ -69,6 +69,41 @@
             android:layout_marginTop="@dimen/space_md"
             android:textIsSelectable="true" />
 
+        <!-- Reaching the owner: LostDetailsSheet fills these in from the shared email and WhatsApp number. -->
+        <TextView
+            android:id="@+id/contact_title"
+            style="@style/Widget.Lostly.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/lost_contact_title"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/contact_message"
+            style="@style/Widget.Lostly.Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/contact_email_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/found_contact_by_email"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/contact_whatsapp_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/found_contact_whatsapp"
+            android:visibility="gone" />
+
         <!-- Nur's SaveReportButton fills in the text and icon. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/save_button"

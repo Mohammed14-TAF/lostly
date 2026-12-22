@@ -112,6 +112,78 @@
                 android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- How a finder can reach the owner. New reports only (LostFormFragment hides it when editing). The email box
+             works once the account email is verified; the WhatsApp number is normalized on submit (data/PhoneNumbers). -->
+        <LinearLayout
+            android:id="@+id/lost_contact_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Widget.Lostly.Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/lost_contact_form_title"
+                android:textStyle="bold" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/lost_share_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:saveEnabled="false"
+                android:text="@string/found_share_email" />
+
+            <TextView
+                style="@style/Widget.Lostly.Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:text="@string/found_share_email_helper" />
+
+            <LinearLayout
+                android:id="@+id/lost_share_email_unverified"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Widget.Lostly.Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/found_share_email_verify" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lost_open_account"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/found_open_account" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/lost_whatsapp_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:hint="@string/found_field_whatsapp"
+                app:helperText="@string/found_whatsapp_warning">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/lost_whatsapp_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="phone"
+                    android:inputType="phone"
+                    android:maxLength="25"
+                    android:minHeight="@dimen/touch_target" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/lost_save"
             android:layout_width="match_parent"
