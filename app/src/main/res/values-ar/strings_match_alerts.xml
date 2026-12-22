@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications about possible matches (feature/matches). In match_alert_text: 1 found title, 2 my lost title, 3 place. -->
+<resources>
+    <string name="match_alerts_channel">تطابقات محتملة</string>
+    <string name="match_alert_title">ربما وجد أحدهم غرضك</string>
+    <string name="match_alert_text">نُشر «&#x2068;%1$s&#x2069;» في الموجودات، والمكان: &#x2068;%3$s&#x2069;. قد يكون غرضك «&#x2068;%2$s&#x2069;».</string>
+    <string name="match_alert_many_title">تطابقات محتملة جديدة: %1$d</string>
+    <string name="match_alert_many_text">افتح صفحة الحساب لرؤيتها.</string>
+    <string name="match_alerts_turn_on">أرسل لي إشعاراً عند وجود تطابق</string>
+</resources>

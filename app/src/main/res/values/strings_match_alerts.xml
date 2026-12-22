@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications about possible matches (feature/matches). In match_alert_text: 1 found title, 2 my lost title, 3 place. -->
+<resources>
+    <string name="match_alerts_channel">Possible matches</string>
+    <string name="match_alert_title">Someone may have found your item</string>
+    <string name="match_alert_text">“%1$s” was posted in Found at %3$s. It may be your “%2$s”.</string>
+    <string name="match_alert_many_title">New possible matches: %1$d</string>
+    <string name="match_alert_many_text">Open Account to see them.</string>
+    <string name="match_alerts_turn_on">Notify me about matches</string>
+</resources>

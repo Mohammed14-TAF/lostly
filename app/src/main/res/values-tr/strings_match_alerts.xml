@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications about possible matches (feature/matches). In match_alert_text: 1 found title, 2 my lost title, 3 place. -->
+<resources>
+    <string name="match_alerts_channel">Olası eşleşmeler</string>
+    <string name="match_alert_title">Biri eşyanı bulmuş olabilir</string>
+    <string name="match_alert_text">Bulunan bölümünde “%1$s” paylaşıldı. Yer: %3$s. Bu, “%2$s” eşyan olabilir.</string>
+    <string name="match_alert_many_title">Yeni olası eşleşme: %1$d</string>
+    <string name="match_alert_many_text">Görmek için Hesap bölümünü aç.</string>
+    <string name="match_alerts_turn_on">Eşleşme olunca bana bildir</string>
+</resources>

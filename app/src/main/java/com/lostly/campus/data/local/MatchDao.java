@@ -31,4 +31,8 @@ public interface MatchDao {
     /** Updates by itself whenever the reports table changes. */
     @Query(SQL)
     LiveData<List<ReportMatch>> forOwner(String ownerId, int days, int limit);
+
+    /** The same matches once, for the background check. Blocks, so call it off the main thread. */
+    @Query(SQL)
+    List<ReportMatch> now(String ownerId, int days, int limit);
 }

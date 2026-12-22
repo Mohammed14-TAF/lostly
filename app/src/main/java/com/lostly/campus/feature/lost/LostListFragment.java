@@ -14,6 +14,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentLostListBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.matches.MatchPermission;
 import com.lostly.campus.ui.StateMessage;
 import java.util.function.Consumer;
 
@@ -27,6 +28,7 @@ public class LostListFragment extends Fragment {
     private FragmentLostListBinding binding;
     private LostListViewModel model;
     private LostReportAdapter adapter;
+    private final MatchPermission matchAlerts = new MatchPermission(this, () -> { });
 
     public LostListFragment() { super(R.layout.fragment_lost_list); }
 
@@ -73,7 +75,10 @@ public class LostListFragment extends Fragment {
 
         // The form sends one of these after a successful save, then closes; it arrives once the list is back on screen.
         getParentFragmentManager().setFragmentResultListener(LostFormFragment.RESULT_POSTED, getViewLifecycleOwner(),
-                (key, result) -> showMessage(R.string.lost_posted, Snackbar.LENGTH_LONG));
+                (key, result) -> {
+                    showMessage(R.string.lost_posted, Snackbar.LENGTH_LONG);
+                    matchAlerts.askOnce(); // now an alert about a match makes sense
+                });
         getParentFragmentManager().setFragmentResultListener(LostFormFragment.RESULT_UPDATED, getViewLifecycleOwner(),
                 (key, result) -> showMessage(R.string.lost_updated, Snackbar.LENGTH_LONG));
         onConfirmed(LostConfirmDialog.Action.DELETE, model::delete);
