@@ -191,5 +191,24 @@
             android:accessibilityLiveRegion="polite"
             android:textColor="?attr/colorError"
             android:visibility="gone" />
+
+        <!-- My own report only: FoundOwnerActions shows them. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/owner_returned_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/lost_mark_returned"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/owner_delete_button"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/lost_delete"
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
