@@ -25,6 +25,7 @@ import com.lostly.campus.data.local.MatchDao;
 import com.lostly.campus.data.local.ReportMatch;
 import com.lostly.campus.databinding.FragmentAccountBinding;
 import com.lostly.campus.databinding.ItemHomeReportBinding;
+import com.lostly.campus.feature.admin.AdminUsersButton;
 import com.lostly.campus.feature.home.ReportLabels;
 import com.lostly.campus.feature.home.Tabs;
 import com.lostly.campus.ui.CategoryUi;
@@ -121,6 +122,7 @@ public class AccountFragment extends Fragment {
         binding.signedInGroup.setVisibility(user == null ? View.GONE : View.VISIBLE);
         setFormEnabled(!busy);
         binding.signOut.setEnabled(!busy);
+        AdminUsersButton.attach(this, binding.adminUsersButton);
 
         if (user != null) {
             binding.password.setText(null);

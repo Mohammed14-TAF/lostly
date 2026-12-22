@@ -164,7 +164,7 @@ test('other users cannot add or remove a WhatsApp number on someone else\'s repo
   await assertFails(updateDoc(ref('bob'), { contactWhatsapp: deleteField() }));
 });
 test('unreviewed collections remain private', async () => {
-  const profile = doc(env.authenticatedContext('alice').firestore(), 'users/alice');
+  const profile = doc(env.authenticatedContext('alice').firestore(), 'profiles/alice');
   await assertFails(setDoc(profile, { email: 'example@example.com' }));
   await assertFails(getDoc(profile));
 });
@@ -334,4 +334,54 @@ test('the moderator list cannot be written from the app, and users only see thei
   await assertFails(setDoc(doc(db('bob'), 'admins/bob'), { note: 'me' }));
   await assertFails(setDoc(doc(db('dana'), 'admins/bob'), { note: 'friend' }));
   await assertFails(deleteDoc(doc(db('dana'), 'admins/dana')));
+});
+
+// ---- Admins, the users directory and promotions. erin is the admin (role "admin", set in the Console). ----
+async function setRole(uid, role) {
+  await env.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), `admins/${uid}`), { role }));
+}
+const person = (uid) => env.authenticatedContext(uid, { email: `${uid}@example.com`, email_verified: true }).firestore();
+const visit = (uid) => ({ email: `${uid}@example.com`, lastSeen: serverTimestamp() });
+const promotion = (by) => ({ role: 'moderator', promotedBy: by, promotedAt: serverTimestamp() });
+test('each user writes only their own directory entry, with their own email', async () => {
+  await assertSucceeds(setDoc(doc(person('bob'), 'users/bob'), visit('bob')));
+  await assertSucceeds(setDoc(doc(person('bob'), 'users/bob'), visit('bob')));
+  await assertSucceeds(getDoc(doc(person('bob'), 'users/bob')));
+  await assertFails(setDoc(doc(person('bob'), 'users/carol'), visit('carol')));
+  await assertFails(setDoc(doc(person('bob'), 'users/bob'), { email: 'other@example.com', lastSeen: serverTimestamp() }));
+  await assertFails(setDoc(doc(person('bob'), 'users/bob'), { ...visit('bob'), role: 'admin' }));
+  await assertFails(setDoc(doc(person('bob'), 'users/bob'), { email: 'bob@example.com', lastSeen: Timestamp.fromMillis(0) }));
+});
+test('only an admin can list users and roles; moderators and students cannot', async () => {
+  await assertSucceeds(setDoc(doc(person('bob'), 'users/bob'), visit('bob')));
+  await setRole('erin', 'admin');
+  await setRole('dana', 'moderator');
+  await assertSucceeds(getDocs(collection(person('erin'), 'users')));
+  await assertSucceeds(getDocs(collection(person('erin'), 'admins')));
+  await assertFails(getDocs(collection(person('dana'), 'users')));
+  await assertFails(getDocs(collection(person('dana'), 'admins')));
+  await assertFails(getDoc(doc(person('carol'), 'users/bob')));
+  await assertFails(getDoc(doc(person('carol'), 'admins/erin')));
+});
+test('an admin can make a user a moderator and take it back', async () => {
+  await setRole('erin', 'admin');
+  await assertSucceeds(setDoc(doc(person('erin'), 'admins/bob'), promotion('erin')));
+  await assertSucceeds(getDoc(doc(person('bob'), 'admins/bob')));
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertSucceeds(deleteDoc(ref('bob')));
+  await assertSucceeds(deleteDoc(doc(person('erin'), 'admins/bob')));
+});
+test('promotions are limited: no new admins, no self-promotion, no edits, admins stay', async () => {
+  await setRole('erin', 'admin');
+  await setRole('frank', 'admin');
+  await setRole('dana', 'moderator');
+  await assertFails(setDoc(doc(person('erin'), 'admins/bob'), { ...promotion('erin'), role: 'admin' }));
+  await assertFails(setDoc(doc(person('erin'), 'admins/bob'), promotion('frank')));
+  await assertFails(setDoc(doc(person('erin'), 'admins/bob'), { ...promotion('erin'), promotedAt: Timestamp.fromMillis(0) }));
+  await assertFails(setDoc(doc(person('erin'), 'admins/erin'), promotion('erin')));
+  await assertFails(deleteDoc(doc(person('erin'), 'admins/frank')));
+  await assertFails(updateDoc(doc(person('erin'), 'admins/dana'), { role: 'admin' }));
+  await assertFails(setDoc(doc(person('dana'), 'admins/bob'), promotion('dana')));
+  await assertFails(deleteDoc(doc(person('dana'), 'admins/dana')));
+  await assertFails(setDoc(doc(person('bob'), 'admins/bob'), promotion('bob')));
 });

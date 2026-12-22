@@ -12,6 +12,7 @@ import com.lostly.campus.databinding.ActivityMainBinding;
 import com.lostly.campus.feature.account.AccountFragment;
 import com.lostly.campus.feature.account.AppSettings;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.admin.AdminRepository;
 import com.lostly.campus.feature.found.FoundFragment;
 import com.lostly.campus.feature.home.HomeFragment;
 import com.lostly.campus.feature.lost.LostFragment;
@@ -66,6 +67,7 @@ public class MainActivity extends AppCompatActivity {
         FirebaseUser user = Session.currentUser(this);
         ReportSync sync = ReportSync.get(this);
         if (user != null) {
+            if (!user.getUid().equals(syncedUid)) AdminRepository.recordVisit(user); // for the admin's users list
             sync.start(user.getUid());
             syncedUid = user.getUid();
         } else {

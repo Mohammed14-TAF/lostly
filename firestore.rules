@@ -3,8 +3,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
-    // Moderators are listed by UID in admins/{uid}. They are added by hand in the Firebase Console; the app cannot.
+    // Staff are listed by UID in admins/{uid}, with role "admin" or "moderator". Both may delete any post.
+    // The first admin is added by hand in the Firebase Console; an admin promotes moderators from the app.
     function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isHeadAdmin() {
+      return isAdmin() && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
     function validItem(d) {
       return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
         && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion',
@@ -86,9 +90,26 @@ service cloud.firestore {
           && resource.data.status == 'pending') || isAdmin();
       }
     }
-    // Each user may only check whether they are a moderator. Nobody writes here from the app.
+    // Each user may check their own role; an admin sees everyone's. An admin may make another user a moderator
+    // and take that back, but cannot create or remove admins: those are changed in the Console only.
     match /admins/{uid} {
-      allow read: if signedIn() && uid == request.auth.uid;
+      allow read: if signedIn() && (uid == request.auth.uid || isHeadAdmin());
+      allow create: if isHeadAdmin() && uid != request.auth.uid
+        && request.resource.data.keys().hasAll(['role', 'promotedBy', 'promotedAt'])
+        && request.resource.data.keys().hasOnly(['role', 'promotedBy', 'promotedAt'])
+        && request.resource.data.role == 'moderator'
+        && request.resource.data.promotedBy == request.auth.uid
+        && request.resource.data.promotedAt == request.time;
+      allow delete: if isHeadAdmin() && resource.data.get('role', '') == 'moderator';
+    }
+    // A small directory so an admin can find users: each user writes only their own email and last visit.
+    match /users/{uid} {
+      allow read: if signedIn() && (uid == request.auth.uid || isHeadAdmin());
+      allow create, update: if signedIn() && uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['email', 'lastSeen'])
+        && request.resource.data.keys().hasOnly(['email', 'lastSeen'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.lastSeen == request.time;
     }
     // All other collections are denied until their access model is reviewed.
     match /{document=**} { allow read, write: if false; }
