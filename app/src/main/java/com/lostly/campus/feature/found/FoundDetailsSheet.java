@@ -13,6 +13,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.databinding.FragmentFoundDetailsBinding;
 import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.admin.AdminDeleteButton;
 import com.lostly.campus.feature.claims.ClaimsSection;
 import com.lostly.campus.feature.saved.SaveReportButton;
 import com.lostly.campus.ui.BottomSheets;
@@ -108,6 +109,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         showDropoff(details);
 
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
+        AdminDeleteButton.attach(this, binding.adminDeleteButton, requireArguments().getString(ARG_ID));
 
         contact = new ViewModelProvider(this).get(FoundContactViewModel.class);
         boolean restored = state != null && state.containsKey(STATE_CONTACT_EMAIL);

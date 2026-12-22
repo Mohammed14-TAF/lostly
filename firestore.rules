@@ -3,6 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
+    // Moderators are listed by UID in admins/{uid}. They are added by hand in the Firebase Console; the app cannot.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function validItem(d) {
       return d.keys().hasAll(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt'])
         && d.keys().hasOnly(['ownerId', 'type', 'title', 'description', 'category', 'location', 'eventDate', 'status', 'createdAt', 'contactEmail', 'ownershipQuestion',
@@ -45,13 +47,15 @@ service cloud.firestore {
         && request.resource.data.get('ownershipQuestion', '') == resource.data.get('ownershipQuestion', '');
       // An item with a question stays: deleting it leaves its answer and claims behind, and whoever
       // created the same ID again would own, and read, them.
-      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid
-        && !('ownershipQuestion' in resource.data);
+      // A moderator may delete any report (for unethical content), together with its answer and claims.
+      allow delete: if (signedIn() && resource.data.ownerId == request.auth.uid
+        && !('ownershipQuestion' in resource.data)) || isAdmin();
 
       function item() { return get(/databases/$(database)/documents/items/$(itemId)).data; }
       // The finder's correct answer, kept out of the item because every signed-in user can read items.
       match /private/answer {
-        allow read, delete: if signedIn() && item().ownerId == request.auth.uid;
+        allow read: if signedIn() && item().ownerId == request.auth.uid;
+        allow delete: if isAdmin() || (signedIn() && item().ownerId == request.auth.uid);
         // getAfter: the item and its answer are written in one batch.
         allow create, update: if signedIn()
           && getAfter(/databases/$(database)/documents/items/$(itemId)).data.ownerId == request.auth.uid
@@ -62,7 +66,7 @@ service cloud.firestore {
       // listen for their claim before it exists.
       match /claims/{claimantUid} {
         allow read: if signedIn()
-          && (claimantUid == request.auth.uid || item().ownerId == request.auth.uid);
+          && (claimantUid == request.auth.uid || isAdmin() || item().ownerId == request.auth.uid);
         allow create: if signedIn() && claimantUid == request.auth.uid
           && request.resource.data.keys().hasAll(['claimantId', 'answer', 'status', 'createdAt'])
           && request.resource.data.keys().hasOnly(['claimantId', 'answer', 'status', 'createdAt'])
@@ -78,9 +82,13 @@ service cloud.firestore {
           && request.resource.data.status in ['accepted', 'rejected'];
         // Only while undecided: withdrawing a rejected claim would allow another guess, and an accepted one is
         // what lets the finder mark the item returned.
-        allow delete: if signedIn() && claimantUid == request.auth.uid
-          && resource.data.status == 'pending';
+        allow delete: if (signedIn() && claimantUid == request.auth.uid
+          && resource.data.status == 'pending') || isAdmin();
       }
+    }
+    // Each user may only check whether they are a moderator. Nobody writes here from the app.
+    match /admins/{uid} {
+      allow read: if signedIn() && uid == request.auth.uid;
     }
     // All other collections are denied until their access model is reviewed.
     match /{document=**} { allow read, write: if false; }

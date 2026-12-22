@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="admin_delete_button">حذف المنشور (مشرف)</string>
+    <string name="admin_delete_title">حذف هذا المنشور؟</string>
+    <string name="admin_delete_message">سيُحذف عند الجميع مع الطلبات المرتبطة به. لا يمكن التراجع عن ذلك.</string>
+    <string name="admin_delete_confirm">حذف</string>
+    <string name="admin_delete_cancel">إلغاء</string>
+    <string name="admin_delete_done">تم حذف المنشور.</string>
+    <string name="admin_delete_failed">تعذّر حذف المنشور. تحقق من الاتصال وحاول مرة أخرى.</string>
+</resources>

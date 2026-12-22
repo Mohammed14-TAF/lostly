@@ -294,3 +294,44 @@ test('the question cannot be changed, and an item with one cannot be deleted', a
   await assertSucceeds(setDoc(ref('alice'), noQuestion));
   await assertFails(updateDoc(ref('alice'), { ownershipQuestion: 'Added later?' }));
 });
+
+// ---- Moderators. dana is listed in admins/; the list is written only with the rules turned off (the Console). ----
+async function makeAdmin(uid) {
+  await env.withSecurityRulesDisabled((context) => setDoc(doc(context.firestore(), `admins/${uid}`), { note: 'moderator' }));
+}
+test('a moderator can delete any report, with its answer and claims, but cannot edit it', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await makeAdmin('dana');
+  await assertFails(updateDoc(ref('dana'), { title: 'Changed' }));
+  await assertFails(getDoc(answerRef('dana')));
+  const firestore = db('dana');
+  const claims = await assertSucceeds(getDocs(collection(firestore, 'items/report/claims')));
+  const batch = writeBatch(firestore);
+  claims.docs.forEach((c) => batch.delete(c.ref));
+  batch.delete(doc(firestore, 'items/report/private/answer'));
+  batch.delete(doc(firestore, 'items/report'));
+  await assertSucceeds(batch.commit());
+  await assertSucceeds(setDoc(ref('alice'), item()));
+  await assertSucceeds(deleteDoc(ref('dana')));
+});
+test('non-moderators still cannot delete others\' reports, answers or claims', async () => {
+  await post();
+  await assertSucceeds(setDoc(claimRef('bob'), claim('bob')));
+  await makeAdmin('dana');
+  await assertFails(deleteDoc(ref('carol')));
+  await assertFails(deleteDoc(answerRef('carol')));
+  await assertFails(deleteDoc(claimRef('carol', 'bob')));
+  await assertFails(getDocs(collection(db('carol'), 'items/report/claims')));
+});
+test('the moderator list cannot be written from the app, and users only see their own entry', async () => {
+  await makeAdmin('dana');
+  await assertSucceeds(getDoc(doc(db('dana'), 'admins/dana')));
+  await assertSucceeds(getDoc(doc(db('bob'), 'admins/bob')));
+  await assertFails(getDoc(doc(db('bob'), 'admins/dana')));
+  await assertFails(getDoc(doc(db(null), 'admins/dana')));
+  await assertFails(getDocs(collection(db('dana'), 'admins')));
+  await assertFails(setDoc(doc(db('bob'), 'admins/bob'), { note: 'me' }));
+  await assertFails(setDoc(doc(db('dana'), 'admins/bob'), { note: 'friend' }));
+  await assertFails(deleteDoc(doc(db('dana'), 'admins/dana')));
+});
