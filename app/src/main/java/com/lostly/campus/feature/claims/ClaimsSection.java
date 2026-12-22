@@ -72,7 +72,6 @@ public final class ClaimsSection {
             claiming = false;
             render();
         }));
-        views.claimMarkReturned.setOnClickListener(v -> confirmReturned());
         listeners.add(repository.item().addSnapshotListener(onLoaded(snapshot -> {
             boolean wasOpen = isOpen();
             item = snapshot;
@@ -160,12 +159,10 @@ public final class ClaimsSection {
         if (all == null) StateMessage.show(views.claimMessage, StateMessage.Kind.LOADING, R.string.claim_loading);
         else if (all.isEmpty()) StateMessage.show(views.claimMessage, StateMessage.Kind.EMPTY, R.string.claim_none);
         else views.claimMessage.setVisibility(View.GONE);
-        boolean accepted = false;
         LayoutInflater inflater = LayoutInflater.from(context());
         for (int i = 0; all != null && i < all.size(); i++) {
             DocumentSnapshot claim = all.get(i);
             String status = claim.getString("status");
-            accepted |= ClaimRepository.ACCEPTED.equals(status);
             ItemClaimBinding row = ItemClaimBinding.inflate(inflater, views.claimList, false);
             row.claimNumber.setText(context().getString(R.string.claim_number, i + 1));
             row.claimTheirs.setText(claim.getString("answer"));
@@ -180,8 +177,6 @@ public final class ClaimsSection {
                     repository.decide(claim.getId(), ClaimRepository.REJECTED), null));
             views.claimList.addView(row.getRoot());
         }
-        // Stays after the suggestion is closed, so "later" is possible.
-        show(views.claimMarkReturned, open && accepted);
     }
 
     private void send() {
