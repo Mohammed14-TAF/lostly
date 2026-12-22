@@ -88,8 +88,19 @@ public final class ItemRepository {
     public Query latest() {
         return database.collection("items").orderBy("createdAt", Query.Direction.DESCENDING).limit(50);
     }
-    public Task<Void> update(String id, ItemDraft draft) {
-        return database.collection("items").document(id).update(draft.fields());
+    /**
+     * Saves changes to a lost report with its contact details. {@code shareEmail}: true shares the verified account
+     * email, false removes it, null leaves it as it is. A null {@code whatsapp} removes the number.
+     */
+    public Task<Void> update(String id, ItemDraft draft, Boolean shareEmail, String whatsapp) {
+        Map<String, Object> fields = draft.fields();
+        fields.put("contactWhatsapp", whatsapp == null ? FieldValue.delete() : whatsapp);
+        if (Boolean.FALSE.equals(shareEmail)) fields.put("contactEmail", FieldValue.delete());
+        Task<String> email = Boolean.TRUE.equals(shareEmail) ? verifiedEmail() : Tasks.forResult(null);
+        return email.onSuccessTask(shared -> {
+            if (shared != null) fields.put("contactEmail", shared);
+            return database.collection("items").document(id).update(fields);
+        });
     }
     /** Marks a report returned and, in the same write, removes its contact details (the rules require both). */
     public Task<Void> markReturned(String id) {
