@@ -3,17 +3,21 @@ package com.lostly.campus.data.local;
 import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentChange;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.firestore.Source;
 import com.lostly.campus.data.ItemRepository;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Copies Firestore reports into the local "reports" table while the app is open and someone is signed in.
@@ -68,6 +72,23 @@ public final class ReportSync {
         latest = null;
         mine = null;
         uid = null;
+    }
+
+    /**
+     * For the background check while the app is closed: downloads the reports posted after the newest local one
+     * (at most 50), so a check with nothing new costs about one read. Blocks, so call it off the main thread.
+     */
+    public static void fetchNew(@NonNull LostlyDatabase database) throws Exception {
+        Long newest = database.reports().newestCreatedAt();
+        Query query = new ItemRepository().latest();
+        if (newest != null) query = query.whereGreaterThan("createdAt", new Timestamp(new Date(newest)));
+        QuerySnapshot snapshot = Tasks.await(query.get(Source.SERVER), 30, TimeUnit.SECONDS);
+        List<ReportEntity> rows = new ArrayList<>();
+        for (DocumentSnapshot document : snapshot.getDocuments()) {
+            ReportEntity row = toRow(document);
+            if (row != null) rows.add(row);
+        }
+        if (!rows.isEmpty()) database.reports().upsertAll(rows);
     }
 
     /** On sign-out: forget the local reports, saved reports and search history of the student who left. */
