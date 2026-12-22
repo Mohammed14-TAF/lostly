@@ -13,10 +13,15 @@ import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.DateValidatorPointBackward;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseUser;
 import com.lostly.campus.R;
 import com.lostly.campus.data.Categories;
 import com.lostly.campus.data.ItemDraft;
+import com.lostly.campus.data.PhoneNumbers;
+import com.lostly.campus.data.ReportOptions;
 import com.lostly.campus.databinding.FragmentLostFormBinding;
+import com.lostly.campus.feature.account.Session;
+import com.lostly.campus.feature.home.Tabs;
 import com.lostly.campus.ui.CategoryUi;
 import com.lostly.campus.ui.PlacePicker;
 import java.time.LocalDate;
@@ -87,9 +92,11 @@ public class LostFormFragment extends Fragment {
         // As above, only the first time.
         if (reportId != null && state == null) place.setLocation(requireArguments().getString(ARG_LOCATION));
         binding.lostDateInput.setOnClickListener(v -> openDatePicker());
+        setUpContact();
         binding.lostSave.setOnClickListener(v -> submit());
         clearErrorWhenEdited(binding.lostTitleInput, binding.lostTitleLayout);
         clearErrorWhenEdited(binding.lostDescriptionInput, binding.lostDescriptionLayout);
+        clearErrorWhenEdited(binding.lostWhatsappInput, binding.lostWhatsappLayout);
 
         showChoices();
         listenToDatePicker();
@@ -125,8 +132,42 @@ public class LostFormFragment extends Fragment {
         if (!result.isValid()) return;
 
         ItemDraft draft = new ItemDraft("lost", title, description, model.categoryKey(), location, model.eventDate());
-        if (reportId == null) model.post(draft);
-        else model.update(reportId, draft);
+        if (reportId != null) {
+            model.update(reportId, draft);
+            return;
+        }
+        // Optional WhatsApp number: empty is fine, anything else must be a valid number.
+        String typedNumber = text(binding.lostWhatsappInput).trim();
+        String number = typedNumber.isEmpty() ? null : PhoneNumbers.normalize(typedNumber);
+        if (!typedNumber.isEmpty() && number == null) {
+            binding.lostWhatsappLayout.setError(getString(R.string.found_error_whatsapp));
+            binding.lostWhatsappLayout.requestFocus();
+            return;
+        }
+        model.post(draft, new ReportOptions(model.shareEmail() && emailVerified(), number, null, null, null, null, null));
+    }
+
+    /**
+     * The contact part, for new reports only: editing keeps whatever the report already shares. The email box is
+     * disabled until the account email is verified, with a button to the Account tab.
+     */
+    private void setUpContact() {
+        if (reportId != null) {
+            binding.lostContactGroup.setVisibility(View.GONE);
+            return;
+        }
+        boolean verified = emailVerified();
+        if (!verified) model.setShareEmail(false);
+        binding.lostShareEmail.setEnabled(verified);
+        binding.lostShareEmail.setChecked(model.shareEmail());
+        binding.lostShareEmail.setOnCheckedChangeListener((box, checked) -> model.setShareEmail(checked));
+        binding.lostShareEmailUnverified.setVisibility(verified ? View.GONE : View.VISIBLE);
+        binding.lostOpenAccount.setOnClickListener(v -> Tabs.open(this, R.id.nav_account));
+    }
+
+    private boolean emailVerified() {
+        FirebaseUser user = Session.currentUser(requireContext());
+        return user != null && user.isEmailVerified();
     }
 
     private void render(LostFormViewModel.Status status) {
@@ -139,6 +180,8 @@ public class LostFormFragment extends Fragment {
         binding.lostCategoryLayout.setEnabled(!busy);
         place.setEnabled(!busy);
         binding.lostDateInput.setEnabled(!busy);
+        binding.lostShareEmail.setEnabled(!busy && reportId == null && emailVerified());
+        binding.lostWhatsappInput.setEnabled(!busy);
 
         if (busy) {
             binding.lostFormStatus.setText(editing ? R.string.lost_updating : R.string.lost_posting);
