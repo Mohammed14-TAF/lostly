@@ -63,6 +63,12 @@ public class ReportShareTextTest {
         assertNoContact(lost("values-ar", "library", ARABIC));
     }
 
+    @Test public void onlyReturnedReportsCannotBeShared() {
+        assertFalse(ReportShareText.canShare("returned"));
+        assertTrue(ReportShareText.canShare("open"));
+        assertTrue(ReportShareText.canShare(null));
+    }
+
     private static void assertNoContact(String text) {
         assertFalse(text, text.contains("@"));
         assertFalse(text, text.contains("wa.me"));

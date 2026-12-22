@@ -93,7 +93,7 @@ public class LostDetailsSheet extends BottomSheetDialogFragment {
         OptionalText.show(binding.detailsDescription, args.getString(ARG_DESCRIPTION));
         showContact(binding, args);
         SaveReportButton.attach(this, binding.saveButton, args.getString(ARG_ID));
-        ShareReportButton.attach(this, binding.shareButton, R.string.share_type_lost,
+        ShareReportButton.attach(this, binding.shareButton, R.string.share_type_lost, args.getString(ARG_STATUS),
                 args.getString(ARG_TITLE), args.getString(ARG_LOCATION), args.getString(ARG_EVENT_DATE));
         AdminDeleteButton.attach(this, binding.adminDeleteButton, args.getString(ARG_ID));
     }

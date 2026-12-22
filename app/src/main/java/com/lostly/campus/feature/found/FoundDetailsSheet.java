@@ -112,7 +112,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
         showDropoff(details);
 
         SaveReportButton.attach(this, binding.saveButton, requireArguments().getString(ARG_ID));
-        ShareReportButton.attach(this, binding.shareButton, R.string.share_type_found,
+        ShareReportButton.attach(this, binding.shareButton, R.string.share_type_found, report.status,
                 report.title, report.location, report.eventDate);
         AdminDeleteButton.attach(this, binding.adminDeleteButton, requireArguments().getString(ARG_ID));
 
@@ -132,6 +132,7 @@ public class FoundDetailsSheet extends BottomSheetDialogFragment {
                     () -> {
                         if (binding == null) return;
                         binding.detailsReturned.setVisibility(View.VISIBLE);
+                        binding.shareButton.setVisibility(View.GONE);
                         contactPart.hide();
                     });
             claims.start();

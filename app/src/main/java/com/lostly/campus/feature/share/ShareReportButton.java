@@ -2,6 +2,7 @@ package com.lostly.campus.feature.share;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.view.View;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,9 +16,11 @@ import java.util.Locale;
 public final class ShareReportButton {
     private ShareReportButton() { }
 
-    /** Call once in onViewCreated. {@code type} is share_type_lost or share_type_found. */
+    /** Call once in onViewCreated. {@code type} is share_type_lost or share_type_found. Hidden for a returned report. */
     public static void attach(@NonNull Fragment fragment, @NonNull MaterialButton button, @StringRes int type,
-                              @Nullable String title, @Nullable String location, @Nullable String eventDate) {
+                              @Nullable String status, @Nullable String title, @Nullable String location,
+                              @Nullable String eventDate) {
+        button.setVisibility(ReportShareText.canShare(status) ? View.VISIBLE : View.GONE);
         button.setOnClickListener(v -> {
             // The language the strings come from, so the place and date match them.
             Locale locale = fragment.getResources().getConfiguration().getLocales().get(0);

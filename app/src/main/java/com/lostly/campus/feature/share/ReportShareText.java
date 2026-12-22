@@ -15,6 +15,11 @@ public final class ReportShareText {
 
     private ReportShareText() { }
 
+    /** A returned report is closed, so it is not shared. Any other status counts as open. */
+    public static boolean canShare(String status) {
+        return !"returned".equals(status);
+    }
+
     /**
      * Builds the text; a missing title, place or date leaves its line out.
      *
