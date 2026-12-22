@@ -257,7 +257,8 @@ public class LostReportTest {
     @Test
     public void equals_anyChangedFieldIsNotEqual() {
         LostReport original = report("a", "lost");
-        String[] keys = {"ownerId", "type", "title", "description", "category", "location", "eventDate", "status"};
+        String[] keys = {"ownerId", "type", "title", "description", "category", "location", "eventDate", "status",
+                "contactEmail", "contactWhatsapp"};
         for (String key : keys) {
             Map<String, Object> changed = fields("lost");
             changed.put(key, "changed");
