@@ -1,6 +1,6 @@
 # Lostly
 
-A campus lost-and-found Android app for Atatürk University, built by a team of three. Java + XML, with Firebase (free Spark plan) for login and shared data and Room for the copy on the phone.
+A campus lost-and-found Android app for Atatürk University, built by a team of four. Java + XML, with Firebase (free Spark plan) for login and shared data and Room for the copy on the phone.
 
 **Download the app:** [latest release](https://github.com/Mohammed14-TAF/lostly/releases/latest) (APK, Android 8.0+)
 
@@ -22,8 +22,9 @@ A campus lost-and-found Android app for Atatürk University, built by a team of 
 | Member | Who | Worked on |
 | --- | --- | --- |
 | 1 | Mohammed ([@Mohammed14-TAF](https://github.com/Mohammed14-TAF)), repo and Firebase owner | Accounts, home, navigation, Room and matches, settings, roles, contact on lost reports, notifications, releases |
-| 2 | Almouh ([@a-almouh](https://github.com/a-almouh)) | Lost reports, design and translations, campus places, secret question, badges, sharing |
+| 2 | Almouh ([@a-almouh](https://github.com/a-almouh)) | Lost reports, translations, campus places, secret question, badges, sharing |
 | 3 | Nur ([@itsNur01](https://github.com/itsNur01)) | Found reports, search and filters, contact, saved items, recent searches, statistics, drop-off points |
+| 4 | Mahmoud (work pushed from Almouh's account) | User interface: colours, theme, icons and screen layout |
 
 ## Where the code is
 
