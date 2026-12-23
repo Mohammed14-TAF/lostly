@@ -27,6 +27,10 @@
     <string name="claim_accepted_title">قُبلت المطالبة</string>
     <string name="claim_accepted_message">شارك بريدك ليتمكن من التواصل معك، وسيراه كل من سجّل الدخول. حدّد الغرض كمُعاد بعد تسليمه.</string>
     <string name="claim_status_closed">أُعيد هذا الغرض بالفعل.</string>
+    <!-- What the finder reads next to each claim. -->
+    <string name="claim_decision_pending">بانتظار قرارك.</string>
+    <string name="claim_decision_accepted">لقد قبلت هذه المطالبة.</string>
+    <string name="claim_decision_rejected">لقد رفضت هذه المطالبة.</string>
     <string name="claim_share_email">مشاركة بريدي</string>
     <string name="claim_later">لاحقًا</string>
     <string name="claim_load_failed">تعذّر تحميل المطالبات. تحقق من الاتصال وحاول مجددًا.</string>

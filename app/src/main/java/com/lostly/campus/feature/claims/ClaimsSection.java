@@ -167,7 +167,7 @@ public final class ClaimsSection {
             row.claimNumber.setText(context().getString(R.string.claim_number, i + 1));
             row.claimTheirs.setText(claim.getString("answer"));
             row.claimCorrect.setText(correctAnswer);
-            row.claimDecision.setText(statusText(status));
+            row.claimDecision.setText(decisionText(status, open));
             show(row.claimButtons, open && ClaimRepository.PENDING.equals(status));
             row.claimAccept.setEnabled(correctAnswer != null);
             row.claimReject.setEnabled(correctAnswer != null);
@@ -238,6 +238,14 @@ public final class ClaimsSection {
 
     private static void show(View view, boolean visible) {
         view.setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    /** The same status as the finder sees it. */
+    @StringRes
+    private static int decisionText(@Nullable String status, boolean open) {
+        if (ClaimRepository.ACCEPTED.equals(status)) return R.string.claim_decision_accepted;
+        if (ClaimRepository.REJECTED.equals(status)) return R.string.claim_decision_rejected;
+        return open ? R.string.claim_decision_pending : R.string.claim_status_closed;
     }
 
     @StringRes

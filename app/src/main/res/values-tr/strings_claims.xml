@@ -27,6 +27,10 @@
     <string name="claim_accepted_title">Talep kabul edildi</string>
     <string name="claim_accepted_message">Sana ulaşabilmesi için e-postanı paylaş; oturum açan herkes görür. Eşyayı teslim edince teslim edildi olarak işaretle.</string>
     <string name="claim_status_closed">Bu eşya zaten teslim edildi.</string>
+    <!-- What the finder reads next to each claim. -->
+    <string name="claim_decision_pending">Kararını bekliyor.</string>
+    <string name="claim_decision_accepted">Bu talebi kabul ettin.</string>
+    <string name="claim_decision_rejected">Bu talebi reddettin.</string>
     <string name="claim_share_email">E-postamı paylaş</string>
     <string name="claim_later">Sonra</string>
     <string name="claim_load_failed">Talepler yüklenemedi. Bağlantını kontrol edip yeniden dene.</string>
