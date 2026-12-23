@@ -27,6 +27,10 @@
     <string name="claim_accepted_title">Claim accepted</string>
     <string name="claim_accepted_message">Share your email so they can contact you; everyone signed in will see it. Mark the item as returned once you have handed it over.</string>
     <string name="claim_status_closed">This item has already been returned.</string>
+    <!-- What the finder reads next to each claim. -->
+    <string name="claim_decision_pending">Waiting for your decision.</string>
+    <string name="claim_decision_accepted">You accepted this claim.</string>
+    <string name="claim_decision_rejected">You rejected this claim.</string>
     <string name="claim_share_email">Share my email</string>
     <string name="claim_later">Later</string>
     <string name="claim_load_failed">Could not load the claims. Check your connection and try again.</string>

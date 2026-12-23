@@ -51,7 +51,7 @@
 
     <!-- Lost-report form -->
     <string name="lost_form_title">Report a lost item</string>
-    <string name="lost_form_intro">Describe what you lost so other students can recognise it. Your email is not shown on the report.</string>
+    <string name="lost_form_intro">Describe what you lost so other students can recognise it. Your email is shown only if you choose it below.</string>
     <string name="lost_field_title">What did you lose?</string>
     <string name="lost_field_description">Description (colour, brand, marks)</string>
     <string name="lost_field_category">Category</string>
