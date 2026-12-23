@@ -42,7 +42,7 @@
     <string name="lost_delete_failed">تعذّر حذف بلاغك. تحقّق من اتصالك وحاول مرة أخرى.</string>
 
     <string name="lost_form_title">الإبلاغ عن غرض مفقود</string>
-    <string name="lost_form_intro">صِف ما فقدته ليتعرّف عليه الطلاب الآخرون. لا يظهر بريدك الإلكتروني في البلاغ.</string>
+    <string name="lost_form_intro">صِف ما فقدته ليتعرّف عليه الطلاب الآخرون. لا يظهر بريدك الإلكتروني إلا إذا اخترت ذلك أدناه.</string>
     <string name="lost_field_title">ماذا فقدت؟</string>
     <string name="lost_field_description">الوصف (اللون، العلامة التجارية، العلامات المميزة)</string>
     <string name="lost_field_category">التصنيف</string>
