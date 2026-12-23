@@ -42,7 +42,7 @@
     <string name="lost_delete_failed">İlanın silinemedi. Bağlantını kontrol edip tekrar dene.</string>
 
     <string name="lost_form_title">Kayıp eşya bildir</string>
-    <string name="lost_form_intro">Diğer öğrencilerin tanıyabilmesi için ne kaybettiğini anlat. E-postan ilanda gösterilmez.</string>
+    <string name="lost_form_intro">Diğer öğrencilerin tanıyabilmesi için ne kaybettiğini anlat. E-postan yalnızca aşağıda seçersen gösterilir.</string>
     <string name="lost_field_title">Ne kaybettin?</string>
     <string name="lost_field_description">Açıklama (renk, marka, belirgin izler)</string>
     <string name="lost_field_category">Kategori</string>
