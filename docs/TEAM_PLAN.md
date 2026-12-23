@@ -1,6 +1,6 @@
 # Three-person implementation plan
 
-The repository contains a shared starter, not the finished application. The owner invites teammates as collaborators. Each member owns Java logic, XML screens, integration, and tests for their feature.
+This is the plan the team started from. The finished app is described in the [README](../README.md). Each member owns Java logic, XML screens, integration, and tests for their feature.
 
 | Member | Owned package | First PR | Follow-up work |
 | --- | --- | --- | --- |
