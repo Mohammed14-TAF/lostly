@@ -180,6 +180,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/contact_button"
+            style="@style/Widget.MaterialComponents.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
@@ -207,6 +208,7 @@
         <!-- My own report only: FoundOwnerActions shows them. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/owner_returned_button"
+            style="@style/Widget.MaterialComponents.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
